@@ -1,0 +1,671 @@
+# WRS Skill Hub
+
+**Agent Toolkit:** [เครื่องมือใหม่จากคลิป 26 ธ.ค.](#reel-toolkit) · [Spec-Driven Development](#spec-driven-development) · [API & Integration](#api-integration)
+
+**Core Skills (ทุกโปรเจกต์):** [Task Observer และ Impeccable](#core-skills)
+
+**คลังเอกสาร:** [SOP & Documentation](#sop-documentation)
+
+**คลังออกแบบ:** [Meng To Skills: เว็บ 3D เกม และวิดีโอ](#mengto-skills)
+
+**จัดการ Agent และงานองค์กร:** [Skill Management & Sync](#skill-sync) · [Knowledge Work Plugins](#knowledge-work-plugins) · [Knowledge Management](#knowledge-management)
+
+**หมวดเพิ่มเติม:** [สื่อสารด้วยภาพ](#visual-communication) · [การตลาดและหา lead](#lead-research)
+
+ศูนย์รวมสกิลของโปรเจกต์ เก็บสกิลที่เขียนเองไว้ในคลังนี้ และอ้างอิงปลั๊กอินภายนอกจากต้นทางเพื่ออัปเดตง่าย
+
+**ข้ามไปที่:** [ผังสกิลทั้งหมด](#skill-map) · [พัฒนาโค้ด](#development) · [อ่านซอร์สและทำความเข้าใจแอป](#source-review) · [ตรวจแอปก่อนปล่อย](#release) · [เกมและพิกเซลอาร์ต](#creative) · [ค้นหาสกิล](#discovery) · [วิธีอัปเดต](#updates)
+
+**สถานะ:** **มีไฟล์ในคลัง** = มี SKILL.md ใน repo นี้ แต่ยังไม่ได้ติดตั้งในโปรเจกต์อื่น · **ตั้งค่า Claude Code** = ประกาศใน .claude/settings.json ยังไม่ได้ยืนยันว่าติดตั้งในเครื่อง · **อ้างอิง** = ลิงก์ต้นทาง เลือกติดตั้งเองเมื่อจะใช้ · **รอยืนยัน** = ยังยืนยันไม่ได้ว่าเป็นตัวเดียวกับแหล่งแนะนำ
+
+<a id="skill-map"></a>
+## ผังสกิลทั้งหมด
+
+```mermaid
+flowchart LR
+  root["WRS Skill Hub"]
+  root --> apihub["API & Integration"]
+  apihub --> publicapis["Public APIs · สารบัญ API สาธารณะ"]:::t
+  root --> knowledgehub["Knowledge Management · คลังความรู้"]
+  knowledgehub --> kmapp["Obsidian · แอปอ่านและจัดโน้ต"]:::t
+  knowledgehub --> kmwiki["LLM Wiki · แนวทางให้ AI ดูแลวิกิ"]:::r
+  knowledgehub --> kmskills["Obsidian Skills (7) · ชุดสกิลอ้างอิง"]:::r
+  kmskills --> kmmarkdown["obsidian-markdown · โน้ตและลิงก์"]:::r
+  kmskills --> kmbases["obsidian-bases · มุมมองและตัวกรอง"]:::r
+  kmskills --> kmcanvas["json-canvas · แผนภาพ"]:::r
+  kmskills --> kmcli["obsidian-cli · ค้นและแก้ Vault"]:::r
+  kmskills --> kmheadless["obsidian-headless · Sync/Publish"]:::r
+  kmskills --> kmdefuddle["defuddle · แปลงเว็บเป็น Markdown"]:::r
+  kmskills --> kmknap["knap · เทมเพลต Markdown"]:::r
+  root --> c0["SOP และเอกสาร"]
+  c0 --> n0["thai-org-sop-writer"]:::f
+  root --> c1["อ่านซอร์สแอป"]
+  c1 --> n1["explain-app-source"]:::f
+  root --> c2["ตรวจแอปก่อนปล่อย"]
+  c2 --> n2["release-preflight"]:::f
+  c2 --> n3["Playwright MCP"]:::t
+  c2 --> n4["Supabase MCP"]:::t
+  c2 --> n5["safe-anything"]:::t
+  c2 --> n6["Context7"]:::t
+  root --> c3["พัฒนาโค้ด"]
+  c3 --> sddguide["Spec-Driven Development · สเปกก่อนเขียนโค้ด"]:::r
+  sddguide --> sddkit["GitHub Spec Kit · constitution/spec/plan/tasks"]:::r
+  sddguide --> sddopen["OpenSpec · proposal/specs/design/tasks"]:::r
+  c3 --> claude56guide["Claude Code 5.6 Playbook · แนวทางตั้งค่าและตรวจงาน"]:::r
+  c3 --> n7["Matt Pocock Skills (39)"]:::p
+  c3 --> n8["Superpowers (15)"]:::p
+  c3 --> n9["Ponytail (7)"]:::r
+  c3 --> n10["Caveman (22)"]:::r
+  root --> c4["ค้นหาสกิล"]
+  c4 --> n11["Find Skills"]:::r
+  root --> imageprompts["Image Prompt Recipes · ตัวอย่างคำสั่งภาพ"]
+  imageprompts --> imageprompt0["/headshot · ภาพบุคคลสตูดิโอ"]:::r
+  imageprompts --> imageprompt1["/360view · ภาพวัตถุหลายมุม"]:::r
+  imageprompts --> imageprompt2["/blueprint · ไดอะแกรมโครงสร้าง"]:::r
+  imageprompts --> imageprompt3["/layers · แยกส่วนประกอบเป็นชั้น"]:::r
+  imageprompts --> imageprompt4["/magazinecover · หน้าปกนิตยสาร"]:::r
+  imageprompts --> photoexpand["/PhotoExpand · ขยายขอบภาพ"]:::r
+  imageprompts --> photog0["Photo Restoration"]
+  photog0 --> photog0n0["Remove background people · ลบคนด้านหลัง"]:::r
+  photog0 --> photog0n1["/openeyes · แก้ภาพตาหลับ"]:::r
+  photog0 --> photog0n2["Deblur / Unblur · ลดความเบลอ"]:::r
+  photog0 --> lowlightfix["/LowLightFix · แก้ภาพมืด"]:::r
+  photog0 --> photog0n3["Restore old photo · ซ่อมรูปเก่า"]:::r
+  photog0 --> photog0n4["Colorize · เติมสีภาพขาวดำ"]:::r
+  imageprompts --> photog1["Portrait & Lifestyle"]
+  photog1 --> photog1n0["/newhaircut · ลองทรงผม"]:::r
+  photog1 --> photog1n1["/suitup · ลองชุดสูท"]:::r
+  photog1 --> photog1n2["/streetfit · ลองชุดสตรีท"]:::r
+  photog1 --> photog1n3["/dreamcar · ภาพคู่รถในฝัน"]:::r
+  photog1 --> photog1n4["/tattoopreview · ลองรอยสัก"]:::r
+  photog1 --> photog1n5["/fitnessposter · โปสเตอร์ฟิตเนส"]:::r
+  root --> learningprompts["Learning & Visualization · Prompt สำหรับเรียนรู้"]
+  learningprompts --> interactivelearn["/interactivevisualizelearning · แบบจำลองโต้ตอบ"]:::r
+  imageprompts --> photog2["Couple Photography"]
+  photog2 --> photog2n0["Walking candid · คู่รักเดินแคนดิด"]:::r
+  photog2 --> photog2n1["Digicam flash · ภาพแฟลชดิจิแคม"]:::r
+  photog2 --> photog2n2["Wide selfie · เซลฟี่คู่มุมกว้าง"]:::r
+  photog2 --> photog2n3["Convex mirror · ภาพสะท้อนกระจกโค้ง"]:::r
+  photog2 --> photog2n4["Photobooth · ตู้ถ่ายรูปคู่"]:::r
+  photog2 --> photog2n5["/couplepolaroid · ภาพคู่สไตล์โพลารอยด์"]:::r
+  photog2 --> photog2n6["/prewedding · ภาพพรีเวดดิ้งจำลอง"]:::r
+  photog2 --> photog2n7["/anniversaryposter · โปสเตอร์วันครบรอบ"]:::r
+  photog2 --> photog2n8["/oldcouple · จำลองภาพคู่เมื่อสูงวัย"]:::r
+  photog2 --> photog2n9["/movieposter · ภาพคู่แนวโปสเตอร์ภาพยนตร์"]:::r
+  imageprompts --> photog3["Family Memories"]
+  photog3 --> photog3n0["/familyreunion · ภาพสมมติรวมครอบครัว"]:::r
+  photog3 --> photog3n1["/framedmemory · จำลองภาพเก่าในกรอบ"]:::r
+  photog3 --> photog3n2["/grownup · ภาพจำลองลูกตอนโต"]:::r
+  photog3 --> photog3n3["/fathersdaycard · การ์ดวันพ่อ"]:::r
+  photog3 --> photog3n4["/withdad · ภาพคู่พ่อและลูก"]:::r
+  photog3 --> photog3n5["/childhood · ภาพความทรงจำวัยเด็กกับพ่อ"]:::r
+  imageprompts --> photog4["Creative Concept"]
+  photog4 --> photog4n0["/bts · จำลองเบื้องหลังการถ่ายทำ"]:::r
+  photog4 --> photog4n1["/adcreative · ภาพโฆษณาครีเอทีฟ"]:::r
+  photog4 --> photog4n2["/impossibleangle · มุมกล้องเหนือจริง"]:::r
+  photog4 --> photog4n3["/surreal · ภาพเหนือจริง"]:::r
+  photog4 --> photog4n4["/ViralDoublexposure · ภาพซ้อนสองชั้น"]:::r
+  photog4 --> photog4n5["/PaparazziEditorial · ภาพสตรีทแบบ editorial"]:::r
+  photog4 --> photog4n6["/microworld · โลกจิ๋ว"]:::r
+  photog4 --> photog4n7["/zerogravityeditorial · แฟชั่นไร้แรงโน้มถ่วง"]:::r
+  imageprompts --> photog5["Visual Try-On & Interior"]
+  photog5 --> photog5n0["/repaint · ลองสีผนังห้อง"]:::r
+  photog5 --> photog5n1["/glasses · จำลองการลองแว่น"]:::r
+  photog5 --> photog5n2["/tvsize · จำลองขนาดทีวี"]:::r
+  photog5 --> photog5n3["/furnish · ตกแต่งห้องจำลอง"]:::r
+  imageprompts --> photog6["Fashion Styling"]
+  photog6 --> photog6n0["/outfitcheck · วิเคราะห์และทดลองชุด"]:::r
+  photog6 --> photog6n1["/personalcolor · ลองชุดโทนสีส่วนตัว"]:::r
+  photog6 --> photog6n2["/bagflatlay · จัดภาพกระเป๋าแบบ flat lay"]:::r
+  photog6 --> photog6n3["/lookbook · ภาพชุดแฟชั่นหลายลุค"]:::r
+  photog6 --> photog6n4["/makeuplook · จำลองลุคแต่งหน้า"]:::r
+  imageprompts --> photog7["Product Marketing"]
+  photog7 --> photog7n0["/ugcmaster · /ugcpro · ภาพพรีเซนเตอร์สินค้า AI"]:::r
+  photog7 --> photog7n1["/selfie · ภาพเซลฟี่นำเสนอสินค้า"]:::r
+  photog7 --> photog7n2["/infographic · อินโฟกราฟิกสินค้า"]:::r
+  photog7 --> photog7n3["/illustration · ภาพสินค้าแนว Illustration"]:::r
+  photog7 --> photog7n4["/newyearsale · โปสเตอร์โปรโมชันปีใหม่"]:::r
+  photog7 --> photog7n5["/newyeargift · ภาพแนะนำของขวัญปีใหม่"]:::r
+  photog7 --> photog7n6["/doubledaysale · โปสเตอร์แคมเปญวันเลขคู่"]:::r
+  photog7 --> photog7n7["/christmassale · โปสเตอร์โปรโมชันคริสต์มาส"]:::r
+  imageprompts --> foodphoto["Food Photography"]
+  foodphoto --> foodshot["/FoodShot · ภาพอาหาร"]:::r
+  root --> c5["สื่อสารด้วยภาพ"]
+  c5 --> n12["Show Me"]:::r
+  root --> c6["พัฒนาเกม"]
+  c6 --> n13["console-skill (11)"]:::r
+  c6 --> n14["pixelcore · รอยืนยัน"]:::r
+  c6 --> n15["awesome-gamedev-agent-skills (83)"]:::r
+  root --> c7["สร้าง Game Assets"]
+  c7 --> n16["pxl"]:::r
+  c7 --> n17["vex"]:::r
+  c7 --> n18["kiln"]:::r
+  c7 --> n19["loom"]:::r
+  c7 --> n20["chirp"]:::r
+  root --> c8["เว็บ 3D และวิดีโอ"]
+  c8 --> n21["MengTo/Skills (310)"]:::r
+  root --> c9["การตลาดและหา lead"]
+  c9 --> n22["Sellbird · แอป"]:::r
+  root --> c10["จัดการและ Sync สกิล"]
+  c10 --> n23["Skill Hub · อ้างอิง / archived"]:::r
+  root --> c11["งานองค์กรและ Cowork"]
+  c11 --> n24["Knowledge Work Plugins"]:::r
+  root --> core["Core Skills · ทุกโปรเจกต์"]
+  core --> taskobserver["Task Observer · เรียนรู้จากงาน"]:::r
+  core --> impeccable["Impeccable · คุณภาพ UI/UX"]:::r
+  root --> reels0["พัฒนาและจัดทีม Agent"]
+  reels0 --> reel0n0["Agency Agents · บทบาทผู้เชี่ยวชาญหลายฝ่าย"]:::r
+  reels0 --> reel0n1["Agent Skills · วงจร spec/plan/build/test/review/ship"]:::r
+  reels0 --> reel0n2["BMAD Method · วางแผน ออกแบบ และทดสอบระบบงานใหญ่"]:::r
+  root --> reels1["ประหยัดโควตาและจำบริบท"]
+  reels1 --> reel1n0["Headroom · บีบ logs และ tool outputs ก่อนเข้า LLM"]:::r
+  reels1 --> reel1n1["Claude-Mem · เก็บบทเรียนและบริบทข้าม session"]:::r
+  root --> reels2["ทำความเข้าใจโค้ดและไดอะแกรม"]
+  reels2 --> reel2n0["Graphify · สร้างกราฟความสัมพันธ์ของโค้ดและเอกสาร"]:::r
+  reels2 --> reel2n1["Understand Anything · สำรวจ codebase ผ่าน knowledge graph"]:::r
+  reels2 --> reel2n2["Diagram Design · HTML/SVG แก้ไขได้ · 54 แบบ"]:::r
+  reels2 --> reel2n3["REA · อ้างอิงการวิเคราะห์ซอฟต์แวร์ที่ได้รับอนุญาต"]:::r
+  root --> reels3["ค้นคว้าและจัดหมวดข้อมูล"]
+  reels3 --> reel3n0["Last 30 Days · สรุปข้อมูลและกระแสจาก 30 วันล่าสุด"]:::r
+  reels3 --> reel3n1["Agent Reach · ค้นและอ่านเนื้อหาสาธารณะที่เข้าถึงได้"]:::r
+  reels3 --> reel3n2["Laya · จัดประเภทข้อความ ให้คะแนน หรือตัดสินแบบ yes/no"]:::r
+  root --> reels4["สร้างสื่อและ UI"]
+  reels4 --> reel4n0["VoiceStudio · สร้างเสียงพูดและถอดเสียงบนเครื่อง"]:::r
+  reels4 --> reel4n1["HyperFrames · สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4"]:::r
+  reels4 --> reel4n2["Shaders · เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI"]:::r
+  root --> extras0["งานเขียนและการตลาด"]
+  extras0 --> extra0n0["Humanizer · เกลาภาษาให้กระชับเป็นธรรมชาติ"]:::r
+  extras0 --> extra0n1["Marketing Skills · SEO, CRO, copywriting และวัดผลการตลาด"]:::r
+  root --> extras1["ออกแบบ UI และเอกสาร"]
+  extras1 --> extra1n0["Taste Skill · จัด art direction และตรวจเว็บให้มีเอกลักษณ์"]:::r
+  extras1 --> extra1n1["UI UX Pro Max · เลือกสี ฟอนต์ layouts และ design system"]:::r
+  extras1 --> extra1n2["Archify · สร้างไดอะแกรมแบบโต้ตอบจากคำอธิบาย"]:::r
+  extras1 --> extra1n3["PPT Master · สร้าง PPTX ที่แก้ไขวัตถุได้จากเอกสาร"]:::r
+  extras1 --> extra1n4["Anthropic Skills · ตัวอย่าง skills สำหรับ Word, PDF, PowerPoint และ Excel"]:::r
+  root --> extras2["Local AI Models — ไม่ใช่ Skill"]
+  extras2 --> extra2n0["Inkling 2 Mini · โมเดล open weights รับข้อความและภาพ ตอบข้อความ รัน local ได้"]:::r
+  classDef f fill:#378add,stroke:#185fa5,color:#ffffff
+  classDef p fill:#7f77dd,stroke:#534ab7,color:#ffffff
+  classDef r stroke-dasharray:5 4
+  classDef t stroke-dasharray:1 3
+```
+
+**สีน้ำเงิน** = มีไฟล์ในคลัง · **สีม่วง** = ตั้งค่า Claude Code · **เส้นประ** = อ้างอิง · **เส้นจุด** = เครื่องมือประกอบ · ตัวเลขในวงเล็บ = จำนวนสกิลย่อยที่ต้นทาง ณ 24 ธ.ค. 2569
+
+รายชื่อสกิลย่อยทั้งหมดอยู่ใน [ผังแบบละเอียด](docs/skills-home-diagram.html) ดาวน์โหลดแล้วเปิดในเบราว์เซอร์ เปิดปิดหมวดและค้นหาชื่อได้ (GitHub แสดงไฟล์นี้เป็นโค้ด)
+
+<a id="image-prompt-recipes"></a>
+## Image Prompt Recipes — ตัวอย่างคำสั่งสร้างภาพ
+
+**อ้างอิง Prompt ไม่ใช่ Skill หรือคำสั่งระบบที่ยืนยันแล้ว** · ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/2169608350628768/) แสดงชื่อคำสั่ง 5 แบบ ส่วนชุด 150+ Prompt ที่แจกทาง DM ยังไม่ได้รับ ด้านล่างเป็น Prompt ที่เขียนขึ้นใหม่ตามแนวคิดในคลิป ไม่ใช่ข้อความต้นฉบับหรือการรับรองว่าจะได้ภาพเหมือนตัวอย่าง
+
+| ชื่อในคลิป | นิยาม | Prompt ตัวอย่างสำหรับคัดลอก |
+|---|---|---|
+| `/headshot` | ภาพบุคคลสตูดิโอ | ใช้ภาพบุคคลที่แนบเป็นต้นแบบ สร้างภาพ headshot ระดับไหล่ขึ้นไป แสงสตูดิโอนุ่ม พื้นหลังเรียบ คงใบหน้าและเอกลักษณ์เดิม |
+| `/360view` | ภาพวัตถุหลายมุม | สร้างภาพ turntable sheet จากวัตถุในภาพอ้างอิง มุมหน้า ข้าง หลัง และมุมเฉียง รักษารูปทรง สี และสัดส่วนเดียวกัน; มุมที่มองไม่เห็นเป็นการตีความ |
+| `/blueprint` | ไดอะแกรมโครงสร้าง | สร้างภาพแผนผังโครงสร้างแบบ blueprint จากภาพที่แนบ พร้อมป้ายกำกับส่วนที่สังเกตได้ ระบุส่วนที่สมมติ ไม่อ้างขนาดจริงถ้าไม่มีข้อมูล |
+| `/layers` | แยกส่วนประกอบเป็นชั้น | จัดภาพแบบ exploded/layered view แยกส่วนประกอบที่เห็นได้อย่างมีลำดับ คงสีและรูปทรงเดิม ไม่อ้างองค์ประกอบภายในที่ยืนยันไม่ได้ |
+| `/magazinecover` | หน้าปกนิตยสาร | ออกแบบหน้าปกนิตยสารจากภาพแนบ จัดลำดับหัวเรื่องและพื้นที่ข้อความ ใช้ชื่อและคำโปรยที่ผู้ใช้กำหนด ไม่เติมโลโก้หรือข้อความอ้างข้อเท็จจริงเอง |
+| `/PhotoExpand` | ขยายขอบภาพ (Outpainting) | ขยายผืนภาพตามอัตราส่วนที่ระบุ เติมฉากต่อเนื่องตามแสง สีและมุมกล้อง คงภาพต้นฉบับและตัวแบบ ไม่อ้างบริเวณที่สร้างใหม่เป็นภาพจริง |
+
+ที่มาเพิ่มเติมสำหรับ /PhotoExpand, /Unblur, /LowLightFix และ /FoodShot: [Ai ตัดต่อคลิปนี้ให้หน่อย](https://www.facebook.com/reel/1115455401290948/) · ตรวจ 27 ธ.ค. 2569 · เป็นชื่อเรียก Prompt ไม่ใช่คำสั่งระบบ; ตัวอย่างเขียนขึ้นใหม่
+
+แนบภาพที่มีสิทธิ์ใช้และระบุสิ่งที่ห้ามเปลี่ยนก่อนส่ง Prompt; สำหรับ blueprint หรือ 360view ที่ต้องการข้อมูลเชิงวิศวกรรม ให้ใช้แบบวัด/โมเดลจริงเพิ่มเติม ไม่ใช้ภาพสังเคราะห์แทนข้อมูลวัดจริง
+
+### Photo Restoration
+
+ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/1740939167591947/) · ชื่อแบบที่ไม่ขึ้นต้น / เป็นชื่อเรียกในคลัง ไม่ได้ยืนยันคำสั่งในคลิป · ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่ชุดแจกทาง DM
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `Remove background people` | ลบคนด้านหลัง | ลบเฉพาะคนที่ผู้ใช้ระบุด้านหลัง เติมฉากให้ต่อเนื่อง รักษาบุคคลหลัก แสง และองค์ประกอบเดิม |
+| `/openeyes` | แก้ภาพตาหลับ | แก้เฉพาะดวงตาที่ปิดให้เปิดเป็นธรรมชาติ ใช้ภาพอ้างอิงใบหน้าเพิ่มเติมหากมี รักษาเอกลักษณ์ ท่าทาง และแสงเดิม |
+| `Deblur` / `/Unblur` | ลดความเบลอ | เพิ่มความชัดอย่างพอดี ลด noise และขอบฟุ้ง ไม่แต่งรายละเอียดที่ไม่ปรากฏให้เป็นข้อเท็จจริง |
+| `/LowLightFix` | ปรับภาพแสงน้อย | ยกคืนรายละเอียดเงาที่มีอยู่ ปรับ white balance ลด noise และรักษาสีผิว ไฮไลต์ ตัวแบบและรายละเอียดจริง ไม่ทำให้ภาพกลางคืนดูเป็นกลางวันโดยไม่ขอ |
+| `Restore old photo` | ซ่อมรูปเก่า | ลดรอยขีด คราบ และส่วนชำรุด รักษาองค์ประกอบ สีเดิม และใบหน้าตามข้อมูลที่เห็นได้ |
+| `Colorize` | เติมสีภาพขาวดำ | เติมสีอย่างสมจริงตามยุคและสภาพแสง รักษาโครงสร้างเดิม ระบุว่าสีที่ไม่ได้อ้างอิงเป็นการตีความ |
+
+### Food Photography — ภาพอาหาร
+
+ที่มา: [Ai ตัดต่อคลิปนี้ให้หน่อย](https://www.facebook.com/reel/1115455401290948/) · Prompt ตัวอย่างเขียนใหม่ ไม่ใช่คำสั่งระบบ
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/FoodShot` | ภาพอาหารแบบเมนู | ใช้รูปอาหารอ้างอิง จัดแสงนุ่ม โทนสีธรรมชาติ เน้นเนื้อสัมผัสและจานอาหาร รักษาวัตถุดิบ ปริมาณ และหน้าตาจริง ไม่เติมเครื่องปรุงหรือเพิ่มชิ้นอาหารที่ไม่ได้มีอยู่ |
+
+### Portrait & Lifestyle
+
+ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/2908771572855743/) · ชื่อแบบ / ตามคำบรรยายคลิป · ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่ชุดแจกทาง DM
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/newhaircut` | ลองทรงผม | สร้างภาพลองทรงผมตามทรงที่ระบุ ใช้ใบหน้าเดิม รักษาสัดส่วนและแสง ไม่เปลี่ยนรายละเอียดอื่น |
+| `/suitup` | ลองชุดสูท | เปลี่ยนเสื้อผ้าเป็นชุดสูทที่ระบุ ให้ขนาดพอดีตัว คงใบหน้า ท่าทาง และพื้นหลังเดิม |
+| `/streetfit` | ลองชุดสตรีท | เปลี่ยนเสื้อผ้าเป็น streetwear ที่ระบุ ให้สี วัสดุ และเงาสมจริง โดยคงใบหน้าและรูปร่างเดิม |
+| `/dreamcar` | ภาพคู่รถในฝัน | สร้างภาพสมมติของบุคคลในภาพคู่กับรถรุ่นและสีที่ระบุ จัดแสงและฉากให้กลมกลืน ไม่สื่อว่าเป็นหลักฐานการครอบครองรถ |
+| `/tattoopreview` | ลองรอยสัก | วางลายสักตัวอย่างที่ผู้ใช้ให้บนตำแหน่งผิวที่กำหนด ปรับตามมุมและแสง เป็นภาพจำลองเท่านั้น |
+| `/fitnessposter` | โปสเตอร์ฟิตเนส | จัดภาพบุคคลเป็นโปสเตอร์กีฬา ใช้ข้อความและโทนที่กำหนด คงเอกลักษณ์ ไม่เปลี่ยนรูปร่างโดยไม่ขอ |
+
+### Couple Photography
+
+ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/4781149152170441/) · ชื่อด้านล่างเป็นชื่อเรียกในคลังตาม 5 สไตล์ที่คลิปอธิบาย ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่ชุดแจกทาง DM ใช้ภาพอ้างอิงของบุคคลที่ยินยอมและนำภาพที่สร้างไปใช้อย่างไม่ทำให้เข้าใจผิด
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| Walking candid | คู่รักเดินแคนดิด | ใช้ภาพอ้างอิงของทั้งสอง สร้างภาพเดินเคียงกัน มองหน้ากันเป็นธรรมชาติ มุมกล้อง 35mm แสงแดดนุ่ม มี motion blur เบา ๆ ที่ฉากหลัง |
+| Digicam flash | ภาพแฟลชดิจิแคม | สร้างภาพคู่สไตล์กล้องดิจิทัลยุค 2000 แฟลชตรง โทนสีเป็นธรรมชาติ มี grain เล็กน้อย จัดท่าทางสบาย ๆ |
+| Wide selfie | เซลฟี่คู่มุมกว้าง | สร้างภาพถ่ายคู่แบบเซลฟี่ระยะใกล้ เลนส์มุมกว้าง เส้นเพอร์สเปกทีฟสมจริง คงรายละเอียดใบหน้าทั้งสอง |
+| Convex mirror | ภาพสะท้อนกระจกโค้ง | สร้างภาพคู่ผ่านกระจกนูน ให้เงาสะท้อนและสัดส่วนตามความโค้ง ฉากรอบตัวสอดคล้องกัน ไม่สร้างคนเพิ่ม |
+| Photobooth | ตู้ถ่ายรูปคู่ | สร้างแถบโฟโต้บูธ 4 ช่อง ท่าทางแตกต่างกันแต่คงใบหน้า เสื้อผ้า แสง และฉากเดียวกัน รูปแบบจัดพิมพ์เรียบง่าย |
+
+#### Couple Celebrations — ภาพคู่และโอกาสพิเศษ
+
+ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/1843882903887014/) · ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่ชุดแจกทาง DM
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/couplepolaroid` | ภาพคู่สไตล์โพลารอยด์ | สร้างภาพถ่ายคู่จากภาพอ้างอิงที่ได้รับอนุญาต แบบกล้อง instant film มีขอบขาว แสงนุ่มและ grain เล็กน้อย คงใบหน้าและเอกลักษณ์ทั้งคู่ |
+| `/prewedding` | ภาพพรีเวดดิ้งจำลอง | จัดฉากพรีเวดดิ้งสมมติในสถานที่และชุดที่ผู้ใช้ต้องการ จัดแสงโรแมนติกและท่าทางเป็นธรรมชาติ คงบุคคลเดิม ไม่อ้างว่าเคยถ่ายจริง |
+| `/anniversaryposter` | โปสเตอร์วันครบรอบ | ออกแบบโปสเตอร์จากภาพคู่ ใส่ชื่อ วันที่ และข้อความที่ผู้ใช้กำหนด ตรวจตัวสะกดและจัดพื้นที่ข้อความให้ชัด |
+| `/oldcouple` | จำลองภาพคู่เมื่อสูงวัย | สร้างภาพคู่จำลองเมื่อทั้งสองอายุสูงขึ้นตามอายุที่ระบุ คงลักษณะเด่นของบุคคล ไม่อ้างว่าทำนายหน้าตาจริงได้ |
+| `/movieposter` | ภาพคู่แนวโปสเตอร์ภาพยนตร์ | สร้างโปสเตอร์ภาพยนตร์สมมติจากภาพคู่ เลือกอารมณ์ภาพและแสงตามแนวเรื่อง ใช้ชื่อเรื่องและข้อความที่ผู้ใช้ระบุ ไม่สื่อว่าเป็นภาพยนตร์จริง |
+
+### Family Memories
+
+ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/1638739908032058/) · ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่ชุดแจกทาง DM
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/familyreunion` | ภาพสมมติรวมครอบครัว | สร้างภาพที่ระลึกจากรูปเก่าและภาพบุคคลเพิ่มเติมที่ได้รับอนุญาต วางบุคคลใหม่ให้ขนาด แสง โทน และท่าทางกลมกลืน เก็บต้นฉบับแยกและระบุว่าเป็นภาพประกอบใหม่ ไม่ใช่ภาพเหตุการณ์จริง |
+| `/framedmemory` | จำลองภาพเก่าในกรอบ | ใช้ภาพครอบครัวต้นฉบับเป็นภาพในกรอบบนโต๊ะไม้ จัดแสงธรรมชาติ ขอบกรอบและของตกแต่งเรียบง่าย ไม่แก้ใบหน้าหรือเนื้อหาภายในภาพ |
+
+รายการเดิมที่ซ้ำ: `/restorephoto` ใช้แนวทาง Restore old photo; เติมสีใช้ Colorize ใน Photo Restoration ด้านบน ไม่เพิ่มรายการซ้ำ
+
+#### Father & Child — ภาพพ่อและลูก
+
+ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/1432042415354400/) · 5 ชื่อในคลิป โดย `/restore` ใช้แนวทาง Restore old photo เดิม ไม่เพิ่มซ้ำ ตัวอย่างด้านล่างเขียนขึ้นใหม่ตามแนวคิด ไม่ใช่ Prompt เต็มที่แจกทาง DM
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/grownup` | ภาพจำลองลูกตอนโต | ใช้ภาพอ้างอิงวัยเด็ก สร้างภาพจำลองเมื่อโตเป็นผู้ใหญ่ตามอายุที่ระบุ คงเอกลักษณ์ใบหน้าและลักษณะเด่น ระบุผลลัพธ์ว่าเป็นการคาดภาพ ไม่ใช่ภาพจริง |
+| `/fathersdaycard` | การ์ดวันพ่อ | สร้างการ์ดวันพ่อจากภาพพ่อที่แนบ จัดโทนอบอุ่นและพื้นที่ข้อความ ใช้คำอวยพรที่ผู้ใช้ระบุ ตรวจคำภาษาไทยให้ถูกต้อง ไม่เปลี่ยนใบหน้า |
+| `/withdad` | ภาพคู่พ่อและลูก | นำรูปพ่อและรูปลูกที่ได้รับอนุญาตมาจัดเป็นภาพคู่สมมติ ท่าทางธรรมชาติ แสงและขนาดกลมกลืน คงลักษณะบุคคล ระบุว่าเป็นภาพประกอบใหม่ |
+| `/childhood` | ภาพความทรงจำวัยเด็กกับพ่อ | ใช้รูปพ่อและภาพเด็กอ้างอิง สร้างฉากความทรงจำ เช่น เด็กนั่งบนบ่าพ่ออย่างปลอดภัย แสงอบอุ่น คงใบหน้าและวัยตามต้นฉบับ ระบุว่าฉากเป็นภาพจำลอง |
+
+### Creative Concept
+
+ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/1884911455806141/) · ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่ชุดแจกทาง DM
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/bts` | จำลองเบื้องหลังการถ่ายทำ | ใช้ภาพต้นแบบสร้างฉากสมมติแบบเบื้องหลังงานถ่ายทำ เห็นกล้อง ไฟ และทีมงานในฉากที่จัดขึ้นตามบริบท คงบุคคลหลัก ไม่อ้างว่าเกิดขึ้นจริง |
+| `/adcreative` | ภาพโฆษณาครีเอทีฟ | จัดภาพสินค้าอ้างอิงเป็นโฆษณา โฟกัสตัวสินค้า พื้นที่ข้อความและแสงสตูดิโอ คงรูปทรง ฉลากและ CI ใช้ข้อความที่ได้รับอนุมัติ ไม่แต่งคุณสมบัติสินค้า |
+| `/impossibleangle` | มุมกล้องเหนือจริง | สร้างภาพอ้างอิงจากมุมกล้องที่จินตนาการ เช่น มุมจากภายในหรือมุมลอยสูง ระบุว่าเป็นภาพสร้างสรรค์ ไม่ใช้เป็นหลักฐานโครงสร้างจริง |
+| `/surreal` | ภาพเหนือจริง | สร้างงานภาพเหนือจริงจากหัวเรื่องอ้างอิง ผสมสภาพแวดล้อมที่เป็นไปไม่ได้ด้วยแสงและองค์ประกอบสอดคล้องกัน ให้คงจุดเด่นที่ระบุ |
+
+รายการเดิมที่ซ้ำ: `/explodeview` ใช้แนวทาง `/layers` ด้านบน ไม่เพิ่มรายการซ้ำ
+
+#### Editorial & Fantasy — ภาพแฟชั่นและจินตนาการ
+
+ที่มา: [คลิป NextGen AI Media](https://www.facebook.com/reel/1412586288596922/) · ชื่อแบบตามที่แสดงในคลิป ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่คำสั่งระบบที่ยืนยันแล้วหรือ Prompt เต็มของเจ้าของคลิป
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/ViralDoublexposure` | ภาพซ้อนสองชั้น | สร้างภาพ double exposure จากภาพบุคคลที่แนบและฉากที่ระบุ ผสานเงาร่างกับวิวเมืองหรือธรรมชาติด้วยแสงสีต่อเนื่อง ใบหน้าหลักยังชัดและเป็นคนเดิม |
+| `/PaparazziEditorial` | ภาพสตรีทแบบ editorial | สร้างภาพบุคคลในสไตล์ street editorial แสงธรรมชาติหรือแฟลช ท่าทางแคนดิด พื้นหลังมีมิติ คงใบหน้าและโครงสร้างเดิม ใช้เป็นภาพจัดฉากสมมติ ไม่อ้างว่าเป็นข่าวหรือภาพแอบถ่ายจริง |
+| `/microworld` | โลกจิ๋ว | เปลี่ยนฉากภาพอ้างอิงเป็นโลกจำลองขนาดเล็ก เพิ่มคนจิ๋วและองค์ประกอบ miniature อย่างมีสัดส่วน แสงและเงากลมกลืน คงตัวบุคคลหลักไว้ |
+| `/zerogravityeditorial` | แฟชั่นไร้แรงโน้มถ่วง | สร้างฉากแฟชั่นเหนือจริงที่ตัวแบบและพร็อพลอยตัวอย่างนุ่มนวล ใช้แสงและองค์ประกอบภาพ editorial คงรูปร่างใบหน้าของคนต้นแบบ ระบุเป็นภาพสร้างสรรค์ |
+
+### Visual Try-On & Interior
+
+ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/1482002963819994/) · ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่ชุดแจกทาง DM
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/repaint` | ลองสีผนังห้อง | ใช้ภาพห้องต้นแบบ สร้างภาพเปรียบเทียบสีผนัง 3 สีที่ระบุ เปลี่ยนเฉพาะผนัง คงเฟอร์นิเจอร์ แสงและมุมกล้องเดิม สีภาพเป็นการจำลอง |
+| `/glasses` | จำลองการลองแว่น | ใช้ภาพคนต้นแบบ ลองกรอบแว่นและสีเลนส์ที่ระบุ คงใบหน้า มุมกล้องและแสง ตรวจความพอดีจากขนาดกรอบจริงก่อนซื้อ |
+| `/tvsize` | จำลองขนาดทีวี | จำลองทีวีหลายขนาดในภาพห้องเดียวกัน ใช้ความกว้างผนังที่วัดจริงและขนาดรุ่นทีวีเป็นสัดส่วนอ้างอิง ถ้าไม่มีขนาด ให้ระบุว่าเป็นภาพคร่าว ๆ |
+| `/furnish` | ตกแต่งห้องจำลอง | ออกแบบห้องจากภาพจริงตามสไตล์ที่ระบุ เช่น โมเดิร์น จีน ไทย หรือหรูโทนทอง คงประตู หน้าต่าง และโครงสร้างเดิม ใช้ขนาดห้องจริงประกอบก่อนซื้อเฟอร์นิเจอร์ |
+
+### Fashion Styling
+
+ที่มา: [คลิป Qi AI & Tech](https://www.facebook.com/reel/968189716361749/) · ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่ชุดแจกทาง DM
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/outfitcheck` | วิเคราะห์และทดลองชุด | ใช้ภาพชุดต้นแบบ แสดงทางเลือกเสื้อผ้า 3 ลุค ตามโอกาสและโทนที่ผู้ใช้ระบุ คงตัวบุคคล แนะนำจากสัดส่วนเสื้อผ้า ไม่ตัดสินรูปร่าง |
+| `/personalcolor` | ลองชุดโทนสีส่วนตัว | จำลองผ้าหรือเสื้อหลายสีข้างใบหน้าในแสงเดียวกัน คงสีผิวเดิม จัดภาพเทียบกัน ระบุว่าเป็นการลองสีจากภาพ ไม่ใช่ผลวิเคราะห์สีผิวแม่นยำ |
+| `/bagflatlay` | จัดภาพกระเป๋าแบบ flat lay | ใช้ภาพกระเป๋าและของที่ระบุ จัดวางมุมเหนือศีรษะบนพื้นหลังเรียบ แสงอ่อน คงรายละเอียดและตราสินค้าที่มีจริง |
+| `/lookbook` | ภาพชุดแฟชั่นหลายลุค | สร้าง lookbook หลายเฟรม เปลี่ยนชุดตามที่ระบุ คงใบหน้า รูปร่าง แสง และธีมเดียวกัน จัดภาพให้เปรียบเทียบเสื้อผ้าได้ |
+| `/makeuplook` | จำลองลุคแต่งหน้า | ใช้ภาพใบหน้าที่แนบ ลองการแต่งหน้าสามโทนที่ระบุ คงลักษณะใบหน้าและสีผิว ไม่เปลี่ยนรูปร่างหรือผิวเกินคำขอ |
+
+รายการเดิมที่ซ้ำ: `/magcover` ใช้แนวทาง `/magazinecover` ด้านบน ไม่เพิ่มแถวซ้ำ
+
+### Product Marketing — ภาพนำเสนอสินค้า
+
+ที่มา: [NextGen AI Media — UGC Master](https://www.facebook.com/reel/2380756502712047/) · [NextGen AI Media — ภาพสินค้า](https://www.facebook.com/reel/1748854886847945/) · Prompt ตัวอย่างเขียนใหม่ ไม่ใช่คำสั่งระบบที่ยืนยันแล้ว รวมชื่อ `/ugcmaster` และ `/ugcpro` เป็นแนวทางเดียว
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/ugcmaster · /ugcpro` | ภาพพรีเซนเตอร์สินค้า AI | สร้างภาพโฆษณาแบบ UGC จำลอง โดยใช้ภาพสินค้าต้นฉบับและพรีเซนเตอร์สมมติหรือบุคคลที่ยินยอม คงฉลาก รูปร่างและขนาดสินค้า ให้เห็นชัดว่าเป็นภาพโฆษณาที่สร้างด้วย AI ไม่อ้างว่าพรีเซนเตอร์เคยใช้หรือรับรองสินค้า |
+| `/selfie` | ภาพเซลฟี่นำเสนอสินค้า | สร้างภาพจำลองพรีเซนเตอร์ถือสินค้าด้วยมุมเซลฟี่ธรรมชาติ ใช้ฉากและแสงสมจริง คงรายละเอียดบรรจุภัณฑ์ ใช้ข้อความเปิดเผยว่าเป็นภาพ AI ไม่ทำเป็นรีวิวลูกค้าจริง |
+| `/infographic` | อินโฟกราฟิกสินค้า | จัดภาพสินค้าที่มีสิทธิ์ใช้เป็นอินโฟกราฟิก แสดงเฉพาะข้อมูลผลิตภัณฑ์ วิธีใช้ ข้อควรระวัง และข้อความตามเอกสารที่ผู้ใช้ยืนยัน ตรวจตัวสะกดและตัวเลขก่อนเผยแพร่ ไม่คิดคำกล่าวอ้างหรือผลลัพธ์เอง |
+| `/illustration` | ภาพสินค้าแนว Illustration | จัดองค์ประกอบสินค้าให้เด่นด้วยรูปทรง แสง สีและกราฟิกที่สอดคล้อง CI ต้นฉบับ คงรูปร่าง ฉลาก และชื่อสินค้าจริง ไม่เติมสรรพคุณหรือส่วนประกอบที่ไม่ได้ยืนยัน |
+
+#### Seasonal Campaigns — โปรโมชันตามเทศกาล
+
+ที่มา: [คลิป NextGen AI Media](https://www.facebook.com/reel/1666086581669205/) · ตัวอย่าง Prompt เขียนใหม่ ไม่ใช่คำสั่งระบบที่ยืนยันแล้ว
+
+| ชื่อ | นิยาม | Prompt ตัวอย่าง |
+|---|---|---|
+| `/newyearsale` | โปสเตอร์โปรโมชันปีใหม่ | ออกแบบภาพสินค้าธีมปีใหม่ ใช้สีและลวดลายตาม CI ให้สินค้าเด่น ใช้ปี ราคา ส่วนลด วันสิ้นสุด และเงื่อนไขที่ผู้ใช้ยืนยันเท่านั้น เว้นช่องข้อมูลที่ขาด |
+| `/newyeargift` | ภาพแนะนำของขวัญปีใหม่ | วางสินค้าต้นแบบในฉากของขวัญปีใหม่ ริบบิ้นและแสงอบอุ่น คงฉลากและขนาดจริง ใช้ข้อความที่ได้รับอนุมัติ ไม่สื่อว่ามีของแถมหากไม่ได้ยืนยัน |
+| `/doubledaysale` | โปสเตอร์แคมเปญวันเลขคู่ | ออกแบบภาพโปรโมชัน 9.9/10.10/11.11/12.12 ตามวันที่ผู้ใช้ระบุ ตัวเลขและข้อเสนออ่านง่าย คง CI และฉลาก ห้ามสร้างราคาเดิม ส่วนลด ส่งฟรี หรือเงื่อนไขที่ไม่มีข้อมูล |
+| `/christmassale` | โปสเตอร์โปรโมชันคริสต์มาส | สร้างภาพโฆษณาธีมคริสต์มาส ใช้ต้นคริสต์มาส ของขวัญ แสงเทศกาลตาม CI โดยไม่เปลี่ยนสินค้า ใช้ราคาและคำกล่าวอ้างเฉพาะที่ผู้ใช้ยืนยัน |
+
+<a id="learning-prompts"></a>
+## Learning & Visualization — Prompt สำหรับเรียนรู้
+
+**อ้างอิง Prompt ไม่ใช่ Skill ที่ติดตั้ง** · ที่มา [ลี่ลองให้ — Your Tech Mate](https://www.facebook.com/reel/2200478564235643/) · ตัวอย่าง Prompt เขียนขึ้นใหม่ ไม่รับรองว่าจะเรียนเร็วขึ้นตามตัวเลขที่คลิปกล่าว
+
+- `/interactivevisualizelearning` — เรียนรู้ด้วยภาพและตัวควบคุมแบบโต้ตอบ : อธิบาย [หัวข้อ] ตามระดับของผู้เรียน ทำภาพแผนผังหรือแบบจำลองที่ปรับตัวแปรได้ แสดงผลและเหตุผลเมื่อเปลี่ยนค่า แยกสมมติฐานจากข้อเท็จจริง ปิดด้วยคำถามทบทวน 3 ข้อ และเฉลยเมื่อผู้เรียนตอบ
+- `/blueprint` (มีใน [Image Prompt Recipes](#image-prompt-recipes) แล้ว) — ประยุกต์กับการเรียนรู้โดยขอแผนภาพขั้นตอน เช่น คู่มือประกอบคอมพิวเตอร์ ใช้ต้นฉบับที่เชื่อถือได้และตรวจข้อความกับลำดับขั้นตอนก่อนนำไปสอน
+
+<a id="api-integration"></a>
+## API & Integration — ค้นหา API สำหรับพัฒนาฟีเจอร์
+
+- [Public APIs](https://github.com/public-apis/public-apis) — **ยืนยันว่าตรงกับคลิป · อ้างอิง ไม่ใช่ Skill ที่ติดตั้ง** สารบัญ API สาธารณะที่ชุมชนรวบรวมแยกหมวด เช่น สภาพอากาศ แผนที่ ข้อมูลเปิด ข่าว สกุลเงิน และเครื่องมือพัฒนา มีตาราง Auth, HTTPS และ CORS รวมถึงรายการ MCP Servers แยกต่างหาก. [คลิป Readme 1st TH — AI ฟรี EP.6](https://www.youtube.com/shorts/OAg8iUGscpk) และลิงก์จากผู้สร้างที่ผู้ใช้ยืนยัน · ตรวจต้นทาง 27 ธ.ค. 2569.
+- **วิธีใช้กับ Claude Code / Codex:** ค้น API ตามความต้องการในสารบัญ จากนั้นเปิดเอกสารทางการของเจ้าของ API ตรวจ endpoint, auth, โควตา, ราคา, license/สิทธิ์เชิงพาณิชย์, HTTPS/CORS และข้อมูลที่ส่งออก. เลือก API เท่าที่จำเป็น ระบุ timeout, rate limit, error handling และ fallback ใน spec แล้วทดสอบด้วยข้อมูลจำลองก่อนเชื่อมจริง.
+- **ข้อควรระวัง:** คลังรวมรายการไม่ใช่ผู้ให้บริการ API และสัญญาอนุญาตของ repo ไม่ครอบคลุมบริการภายนอกทั้งหมด; No auth ไม่ได้แปลว่าไม่จำกัดหรือใช้ในเชิงพาณิชย์ได้ทุกกรณี. จำนวนรายการและเงื่อนไขเปลี่ยนได้ ห้ามฝัง API keys ใน frontend หรือ Git, ส่งข้อมูลบริษัท/ลูกค้าออกภายนอก หรือเปิด MCP โดยไม่ตรวจสิทธิ์และได้รับอนุมัติที่เกี่ยวข้อง.
+- เก็บลิงก์ต้นทางเพื่ออัปเดตง่าย ไม่คัดลอกรายการ API ทั้งหมด ไม่เรียก endpoint หรือเปิดบริการจากคลังนี้ และไม่เปลี่ยนโปรเจกต์อื่น.
+
+<a id="spec-driven-development"></a>
+## Spec-Driven Development (SDD) — พัฒนาจากข้อกำหนดก่อนเขียนโค้ด
+
+ที่มา: [Yo Lets AI — สรุป SDD](https://www.youtube.com/shorts/Lu6MnzUFfVA) · [ไฟล์ประกอบคอร์ส DeepLearning.AI × JetBrains](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files) · [หน้าคอร์ส](https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/) · ตรวจต้นทาง 27 ธ.ค. 2569 · **อ้างอิง ไม่ได้ติดตั้ง**
+
+SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เดี่ยว: ให้ Agent และเจ้าของโปรเจกต์ตกลงเรื่องเป้าหมาย ขอบเขต ข้อกำหนด และเกณฑ์ยอมรับก่อนเริ่มแก้โค้ด แล้วเก็บไว้ใน repo เพื่อส่งต่องานข้าม session หรือข้าม Agent ได้โดยไม่ต้องเดาจากแชตเดิม.
+
+### Workflow ที่นำไปปรับใช้ได้
+
+1. ระบุข้อตกลงโปรเจกต์ เช่น mission.md (เป้าหมาย), tech-stack.md (เทคโนโลยีและข้อจำกัด), roadmap.md (ลำดับงาน); ใช้เอกสารเดิม เช่น GDD, URS หรือ AGENTS.md ถ้ามีอยู่แล้ว ไม่สร้างสำเนาที่ขัดกัน.
+2. เลือกหนึ่งฟีเจอร์หรือการเปลี่ยนแปลงต่อรอบ: ระบุ requirements, สิ่งที่ไม่ทำ, แผน, acceptance criteria/validation และให้เจ้าของยืนยันประเด็นที่ยังไม่ชัด.
+3. ลงมือเป็นขั้นเล็กใน branch หรือ worktree ที่เหมาะสม; ให้ Claude Code/Codex อ่านสเปกและข้อกำหนดเดิมก่อนเริ่ม, ทดสอบตามเกณฑ์ที่บันทึกไว้, เก็บหลักฐานผลผ่าน/ไม่ผ่าน ตรวจ diff และ review ก่อน merge ตามสิทธิ์และกติกา repo.
+4. อัปเดต roadmap และสเปกเมื่อเป้าหมายเปลี่ยน; แยกบทเรียนที่ใช้ซ้ำเป็น Skill ผ่าน Task Observer หลังทบทวน ไม่เก็บข้อมูลลับหรือเปลี่ยนขอบเขตงานเอง.
+
+| เครื่องมือ | นิยามและเวลาที่ใช้ | สถานะ |
+|---|---|---|
+| [GitHub Spec Kit](https://github.com/github/spec-kit) | ชุด CLI, workflow และสกิลสำหรับ constitution, specification, plan, tasks, implementation และตรวจผล; เหมาะกับการกำหนดกระบวนการและหลักฐานชัดเจน | อ้างอิง ยังไม่ติดตั้ง |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | ชุด CLI และสกิลทำ specification แบบแบ่งราย change พร้อม proposal, specs, design และ tasks; ปรับแผนได้ก่อนลงมือและจัดเก็บการเปลี่ยนแปลงหลังตรวจเสร็จ | อ้างอิง ยังไม่ติดตั้ง |
+
+**แนะนำสำหรับ WRS Skill Hub:** เลือกเพียงหนึ่ง framework ต่อโปรเจกต์ ไม่ลงทั้งสองพร้อมกันโดยไม่มีเหตุผล; งานใหม่/งานที่ต้อง trace ข้อกำหนดชัดใช้ Spec Kit เป็นตัวเลือก, งานเดิมที่ปรับทีละฟีเจอร์พิจารณา OpenSpec. ใช้ร่วมกับ Matt Pocock Skills/Superpowers สำหรับแตกงานและ TDD, Task Observer สำหรับบทเรียน, Impeccable เฉพาะงาน UI, Release Preflight ก่อนปล่อย. ไม่แทนการอนุมัติ QA หรือการประเมินความเสี่ยง และไม่ติดตั้ง CLI, scripts, MCP, hooks, telemetry หรือเปลี่ยนโปรเจกต์จากการเพิ่มรายการอ้างอิงนี้. ตรวจคู่มือเวอร์ชันล่าสุดของต้นทางก่อนทดลองบน repo สำรอง.
+
+<a id="claude-code-playbook"></a>
+## Claude Code 5.6 Playbook — แนวทางตั้งค่าและตรวจงาน
+
+**อ้างอิงแนวทาง ไม่ใช่ปลั๊กอินหรือ SKILL.md** · คลิป [ลี่ลองให้ — Your Tech Mate](https://www.facebook.com/reel/3639119889597939/) แสดงบทความสองฉบับจาก Claude แต่ไม่ได้เผย Prompt ฉบับเต็มต่อสาธารณะ จึงไม่อ้างว่าเป็น Prompt เดียวกับในคลิป
+
+- [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) — ตรวจคำสั่งเก่าและกฎซ้ำซ้อน เก็บข้อกำหนดเฉพาะโปรเจกต์ไว้ใน CLAUDE.md/AGENTS.md ใช้ checks และ CI ที่วัดผลได้ จำกัดสิทธิ์และแยกงานเสี่ยงออกจาก production
+- [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) — บอกเป้าหมายและเกณฑ์ผ่านให้ชัด ส่งภาพอ้างอิงที่มีสิทธิ์ กำหนดขอบเขตและงบเวลาทดสอบ ตรวจผลจริงก่อนรายงาน และรับ feedback เป็นรอบ
+- ใช้เป็นคู่มือประกอบ Core Skills; ตรวจแบบ read-only ก่อน แล้วเสนอรายการแก้ไขให้เจ้าของอนุมัติ ไม่เปลี่ยนสิทธิ์, hooks, CI, การตั้งค่า global หรือ repo อื่นอัตโนมัติ
+
+<a id="reel-toolkit"></a>
+## Agent Toolkit — จากคลิป 26 ธ.ค. 2569
+
+สถานะทั้งหมด: **อ้างอิง ไม่ได้ติดตั้ง** · เก็บลิงก์ต้นทางเพื่ออัปเดตง่าย ไม่เปิด hooks, proxy, MCP, บัญชี หรือ Cloud Sync อัตโนมัติ และไม่เปลี่ยนการตั้งค่าของโปรเจกต์จริง
+
+### พัฒนาและจัดทีม Agent
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [Agency Agents](https://github.com/msitarzewski/agency-agents) | บทบาทผู้เชี่ยวชาญหลายฝ่าย | ชุด Agent profiles |
+| [Agent Skills](https://github.com/addyosmani/agent-skills) | วงจร spec/plan/build/test/review/ship | ชุด Skills · รอยืนยันตัวในคลิป |
+| [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | วางแผน ออกแบบ และทดสอบระบบงานใหญ่ | framework / skills |
+
+### ประหยัดโควตาและจำบริบท
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [Headroom](https://github.com/headroomlabs-ai/headroom) | บีบ logs และ tool outputs ก่อนเข้า LLM | เครื่องมือ proxy/SDK · ตรวจข้อมูลและ telemetry ก่อนใช้ |
+| [Claude-Mem](https://github.com/thedotmack/claude-mem) | เก็บบทเรียนและบริบทข้าม session | plugin · ตรวจ hooks, retention, sync และ privacy |
+
+### ทำความเข้าใจโค้ดและไดอะแกรม
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [Graphify](https://github.com/Graphify-Labs/graphify) | สร้างกราฟความสัมพันธ์ของโค้ดและเอกสาร | skill/CLI · จำกัดขอบเขตไฟล์ |
+| [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) | สำรวจ codebase ผ่าน knowledge graph | plugin · ตรวจการส่งข้อมูลไป LLM |
+| [Diagram Design](https://github.com/cathrynlavery/diagram-design) | ไดอะแกรม HTML/SVG ไฟล์เดียว แก้ไขได้ ตาม CI; ต้นทางระบุ 54 ประเภท (27 ธ.ค. 2569) | skill · อ้างอิง ยังไม่ติดตั้ง · [คลิป AiLearning by Jui](https://www.youtube.com/shorts/spdLH2ULBQs) ยืนยันตรงต้นทาง |
+| [REA](https://github.com/morluto/rea) | อ้างอิงการวิเคราะห์ซอฟต์แวร์ที่ได้รับอนุญาต | เครื่องมือ · ใช้ Explain App Source สำหรับอ่านซอร์สที่ได้รับอนุญาต; ไม่ติดตั้งหรือเปิดใช้ REA |
+
+**แนวทางเรียก Diagram Design:** ระบุหัวข้อ ประเภทผัง (เช่น flowchart/architecture/sequence) ข้อมูลที่ต้องแสดง กลุ่มผู้อ่าน สัดส่วนภาพ จุดเน้น และรูปแบบส่งมอบ (HTML/SVG หรือ PNG ตามความต้องการ) ตรวจความถูกต้องของรายละเอียดและการอ่านบนมือถือก่อนส่งออก ไม่ใช่คำสั่ง ChatGPT ระบบ; ใช้ `/diagram-design` เมื่อ Agent ที่รองรับติดตั้งและเปิดใช้งานแล้ว.
+
+### ค้นคว้าและจัดหมวดข้อมูล
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [Last 30 Days](https://github.com/mvanhorn/last30days-skill) | สรุปข้อมูลและกระแสจาก 30 วันล่าสุด | skill · ตรวจแหล่งและวันที่ |
+| [Agent Reach](https://github.com/Panniantong/Agent-Reach) | ค้นและอ่านเนื้อหาสาธารณะที่เข้าถึงได้ | CLI · ไม่ข้ามสิทธิ์หรือส่ง credentials |
+| [Laya](https://github.com/NandhaKishorM/laya) | จัดประเภทข้อความ ให้คะแนน หรือตัดสินแบบ yes/no | decision engine · ทดสอบกับข้อมูลจำลองก่อน |
+
+### สร้างสื่อและ UI
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [VoiceStudio](https://github.com/debpalash/VoiceStudio) | สร้างเสียงพูดและถอดเสียงบนเครื่อง | แอป · ใช้เสียงที่ได้รับความยินยอมและตรวจสิทธิ์โมเดล |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก |
+| [Shaders](https://github.com/shader-effects-inc/shaders) | เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI | library/skill · ตรวจ compatibility และ performance |
+
+รายการเดิมที่พบซ้ำ: [Matt Pocock Skills, Ponytail, Caveman](#development) ไม่เพิ่มซ้ำ · Agent Skills ของ Addy Osmani เป็นแหล่งที่ตรงกับคำอธิบาย แต่ยังไม่เห็นชื่อเจ้าของในคลิป จึงติดป้ายรอยืนยัน
+
+ที่มา: [Boom Big Nose — 7 repos](https://www.facebook.com/reel/1810149986984634/) · [Agency Agents](https://www.facebook.com/reel/1630937184985779/) · [Dotpan — 10 ตัวช่วย](https://www.facebook.com/reel/1645151630351865/)
+
+### งานเขียนและการตลาด
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [Humanizer](https://github.com/blader/humanizer) | เกลาภาษาให้กระชับเป็นธรรมชาติ | skill · รักษาข้อเท็จจริงและความหมาย |
+| [Marketing Skills](https://github.com/coreyhaines31/marketingskills) | SEO, CRO, copywriting และวัดผลการตลาด | ชุด skills |
+
+### ออกแบบ UI และเอกสาร
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | จัด art direction และตรวจเว็บให้มีเอกลักษณ์ | skill · ใช้คู่กับ CI และ Impeccable |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | เลือกสี ฟอนต์ layouts และ design system | skill |
+| [Archify](https://github.com/tt-a1i/archify) | สร้างไดอะแกรมแบบโต้ตอบจากคำอธิบาย | skill · ตรวจความถูกต้องของแผนภาพ |
+| [PPT Master](https://github.com/hugohe3/ppt-master) | สร้าง PPTX ที่แก้ไขวัตถุได้จากเอกสาร | skill/workflow · ตรวจ dependencies และแม่แบบ CI |
+| [Anthropic Skills](https://github.com/anthropics/skills) | ตัวอย่าง skills สำหรับ Word, PDF, PowerPoint และ Excel | ชุด skills · แยกจาก Cowork plugins; ตรวจ license รายสกิล |
+
+### Local AI Models — ไม่ใช่ Skill
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | โมเดล open weights รับข้อความและภาพ ตอบข้อความ รัน local ได้ | โมเดล · ตรวจ RAM/VRAM และเงื่อนไขก่อนใช้; ยังไม่ได้ติดตั้ง |
+
+รายการซ้ำจากคลิปล่าสุด: [Impeccable](#core-skills), Diagram Design และ HyperFrames (ดูด้านบน) ไม่เพิ่มรายการซ้ำ · รายการใหม่จากคลิป Dotpan ใช้ repo ต้นทางที่ตรงชื่อและหน้าที่; ชื่อเจ้าของในคลิปยังไม่ได้ยืนยันทุกตัว
+
+ที่มาเพิ่มเติม: [Inkling 2 Mini — Boom Big Nose](https://www.facebook.com/reel/1334881782098724/) · [Dotpan — 10 ปลั๊กอิน](https://www.facebook.com/reel/1458639248927061/) · [ประกาศโมเดลจาก Thinking Machines Lab](https://thinkingmachines.ai/news/inkling-2-mini/)
+
+<a id="knowledge-management"></a>
+## Knowledge Management — จัดการคลังความรู้ด้วย Obsidian และ LLM Wiki
+
+แหล่งแนะนำ: [Yo Lets AI — Obsidian vs LLM Wiki](https://www.youtube.com/shorts/2yfkp_NMkEM) · ตรวจต้นทาง 26 ธ.ค. 2569 · **อ้างอิง ยังไม่ได้ติดตั้งหรือเชื่อม Vault**
+
+| รายการ | นิยามและการใช้งาน | ประเภท |
+|---|---|---|
+| [Obsidian](https://obsidian.md/) | แอปจัดโน้ต Markdown ใน Vault บนเครื่อง เชื่อมโน้ตและดูกราฟความสัมพันธ์ | แอป |
+| [LLM Wiki — Andrej Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | แนวทางให้ AI สร้างและบำรุงวิกิ Markdown จากแหล่งข้อมูลดิบอย่างต่อเนื่อง พร้อมสารบัญ แหล่งอ้างอิง และการตรวจความขัดแย้ง | แนวทาง ไม่ใช่แอปหรือสกิลติดตั้ง |
+| [Obsidian Skills](https://github.com/obsidianmd/obsidian-skills) | ชุดสกิลทางการสำหรับ Agent หลายตัว รวม Claude Code และ Codex; ลิงก์เก่า kepano/obsidian-skills เปลี่ยนไปยังต้นทางนี้ | ชุด 7 สกิลอ้างอิง |
+
+### Obsidian Skills — นิยาม 7 สกิล
+
+| Skill | ใช้ทำอะไร |
+|---|---|
+| obsidian-markdown | เขียนและแก้โน้ต Markdown, wikilinks, properties และ callouts |
+| obsidian-bases | จัดมุมมองและตัวกรองข้อมูลโน้ตในไฟล์ .base |
+| json-canvas | สร้างและแก้แผนภาพ .canvas เชื่อมโหนดและกลุ่ม |
+| obsidian-cli | ค้นหา อ่านและจัดการ Vault ผ่าน CLI ที่ได้รับสิทธิ์ |
+| obsidian-headless | ใช้ Sync และ Publish ผ่าน CLI โดยไม่ต้องเปิดแอป Desktop |
+| defuddle | แปลงเนื้อหาหน้าเว็บสาธารณะเป็น Markdown ที่อ่านง่าย |
+| knap | สร้างเอกสาร Markdown จากเทมเพลตและ JSON/CSV |
+
+**แนวทางสำหรับ WRS Skill Hub:** เก็บคลังสกิลและ Git เป็นแหล่งอ้างอิงเดิม; หากจะสร้าง Wiki ให้แยก Vault ทดลองส่วนตัวก่อน ใช้ raw/ เก็บต้นฉบับที่ได้รับอนุญาตแบบอ่านอย่างเดียว, wiki/ เก็บสรุปที่ AI สร้างพร้อมลิงก์หลักฐาน, index.md ค้นหา, log.md บันทึกการปรับปรุง. กำหนดกติกา ingest/query/lint ใน AGENTS.md หรือ CLAUDE.md ให้ตรวจข้อมูลเก่า ความขัดแย้ง ลิงก์เสีย และสิทธิ์ก่อนเขียน. ใช้ Obsidian เปิดอ่าน/ทบทวนวิกิ; ไม่ถือว่าวิกิ AI แทนเอกสารควบคุม ISO หรือ SOP ที่อนุมัติแล้ว.
+
+**เตรียมสำหรับใช้งานภายหลัง:** ตรวจ [คู่มือ CLI](https://obsidian.md/help/cli) และ [สารบัญการติดตั้ง/อัปเดตของต้นทาง](https://github.com/obsidianmd/obsidian-skills#installation) ก่อนเลือกสกิลให้แต่ละ Agent. Obsidian CLI ต้องใช้แอปและตั้งค่า CLI ตามคู่มือ; ห้ามเปิด Sync/Publish, เชื่อมบัญชี, ส่งข้อมูลบริษัทหรือเขียนทับเอกสารต้นฉบับโดยอัตโนมัติ. ยังไม่ได้ติดตั้งหรือเปลี่ยนโปรเจกต์อื่น.
+
+<a id="core-skills"></a>
+## Core Skills — มาตรฐานร่วมทุกโปรเจกต์
+
+กำหนดทั้งสองเป็นสกิลหลักที่โปรเจกต์ปัจจุบันและโปรเจกต์ใหม่ควรมีให้เรียกใช้ โดยคงกติกาเฉพาะของแต่ละโปรเจกต์ไว้ สถานะปัจจุบัน: **อ้างอิง/กำหนดเป็น Core แล้ว · ยังไม่ยืนยันการติดตั้งหรือเปิดใช้ในโปรเจกต์จริง**
+
+| สกิล | นิยามและเวลาที่ใช้ | แหล่ง |
+|---|---|---|
+| Task Observer | เรียนรู้จากคำแก้ไข ข้อผิดพลาด และรูปแบบงานซ้ำ บันทึกข้อสังเกต เสนอปรับสกิลหรือสร้างสกิลใหม่ให้เจ้าของตรวจอนุมัติ ใช้กับงานหลายขั้นตอนทุกโปรเจกต์ | [ต้นทาง Eoghan Henn / rebelytics (CC BY 4.0)](https://github.com/rebelytics/one-skill-to-rule-them-all) · [Codex adaptation (รุ่นฐานเก่ากว่า)](https://github.com/AllstarGER/one-skill-to-rule-them-all) |
+| Impeccable | กำหนดทิศทางตรวจและเกลา UI/UX เช่น typography, spacing, accessibility, responsive, critique, audit และ polish ใช้ทุกโปรเจกต์ที่มีหน้าจอหรือชิ้นงาน UI; ไม่บังคับรันในงาน backend/CLI ที่ไม่มี UI | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [คู่มือต้นทาง](https://impeccable.style/) |
+
+### แนวทางนำไปใช้ร่วมกัน
+
+1. ติดตั้งระดับผู้ใช้แยกตาม Agent ที่ใช้จริง เพื่อไม่ต้องคัดลอกทุก repo; ตรวจเวอร์ชัน ไฟล์ประกอบ scripts และ hooks ก่อนติดตั้ง และทดลองในโปรเจกต์ตัวอย่างก่อนเปิดใช้จริง
+2. Task Observer: อ่าน [User Guide](https://github.com/rebelytics/one-skill-to-rule-them-all/blob/main/USER-GUIDE.md) และติดตั้ง bundle ฉบับเต็ม ไม่คัดเฉพาะ SKILL.md; เพิ่มกติกา activation ใน CLAUDE.md/AGENTS.md ตามคู่มือของ Agent ที่เลือก ตรวจด้วยเซสชันใหม่ที่ไม่ได้เอ่ยชื่อสกิลโดยตรง การติดตั้งอย่างเดียวไม่ยืนยันว่า observer ทำงาน
+3. Impeccable: ต้นทางมี `npx impeccable install` ให้เลือก global scope และ Agent; อัปเดตผ่าน `npx impeccable update` หลังตรวจเวอร์ชัน เปิด design hook เฉพาะที่ตรวจสอบและอนุมัติแล้ว รักษา CI/design system ของโปรเจกต์ ใช้ critique/audit ก่อนแก้และตรวจหน้าจอจริงหลังแก้
+4. แยก observation log ของงานบริษัทกับงานส่วนตัว เก็บเฉพาะบทเรียนที่ไม่เปิดเผยความลับ credentials ข้อมูลลูกค้า หรือซอร์สที่ไม่อนุญาต; ไม่ส่ง log หรืออัปโหลดข้อสังเกตอัตโนมัติ ไม่ให้ observer แก้สกิลหรือ push เองจนเจ้าของทบทวน
+5. ให้กติกานี้เป็น baseline สำหรับทุกโปรเจกต์; ไม่เปลี่ยนโปรเจกต์หรือค่าตั้งเดิมจากการเพิ่มรายการในคลังนี้
+
+<a id="skill-sync"></a>
+## Skill Management & Sync — จัดการสกิลข้าม Agent
+
+- [Skill Hub — thesash](https://github.com/thesash/skill-hub) — **อ้างอิง ยังไม่ติดตั้ง · archived 2 ต.ค. 2569** เครื่องมือ CLI รวม SKILL.md ที่เดียวและเชื่อมด้วย symlink ให้ Claude Code, Codex และ Clawdbot เลือกสกิลเป็นราย Agent ได้
+- ต้นทางระบุ `skill-hub init`, `skill-hub new <name>`, `skill-hub set <agent> <skills>` และ `skill-hub sync [agent]` สำหรับจัดการภายในเครื่องเดียว ไม่ใช่ระบบ GitHub auto-sync ข้ามเครื่อง; ใช้ Git แยกต่างหาก
+- รองรับการติดตั้งตาม README บน macOS และ shell; Windows native ยังไม่ยืนยัน อย่าใช้ `set ... all` กับคลังจริงก่อนสำรองข้อมูลและทดลองในโฟลเดอร์จำลอง เพราะ sync อาจแทนที่โฟลเดอร์สกิลเดิม และต้นทางระบุว่า uninstall ยังไม่ได้ทดสอบ
+- แนะนำเก็บเป็นแนวทางออกแบบก่อน ไม่เพิ่ม symlink หรือเปลี่ยนการตั้งค่า Agent จากคลังนี้
+
+<a id="knowledge-work-plugins"></a>
+## Enterprise & Knowledge Work — งานองค์กรและ Claude Cowork
+
+[Anthropic Knowledge Work Plugins](https://github.com/anthropics/knowledge-work-plugins) — **อ้างอิง ยังไม่ติดตั้ง** ชุดปลั๊กอินของ Anthropic สำหรับ Cowork และ Claude Code โดยรวมสกิล คำสั่ง และ MCP ตามหน้าที่; ไม่ถือว่าปลั๊กอินทั้งชุดใช้ได้กับ Codex โดยตรง
+
+| Plugin | งานที่เหมาะ |
+|---|---|
+| [Productivity](https://github.com/anthropics/knowledge-work-plugins/tree/main/productivity) | งานค้าง ปฏิทิน และแผนงานประจำวัน |
+| [Sales](https://github.com/anthropics/knowledge-work-plugins/tree/main/sales) | วิเคราะห์ลูกค้า เตรียมประชุม และจัดการโอกาสขาย |
+| [Customer Support](https://github.com/anthropics/knowledge-work-plugins/tree/main/customer-support) | คัดกรองทิกเก็ต ร่างคำตอบ และจัดฐานความรู้ |
+| [Product Management](https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management) | ข้อกำหนดผลิตภัณฑ์ Roadmap และวิจัยผู้ใช้ |
+| [Marketing](https://github.com/anthropics/knowledge-work-plugins/tree/main/marketing) | เนื้อหา แคมเปญ และคู่แข่ง |
+| [Legal](https://github.com/anthropics/knowledge-work-plugins/tree/main/legal) | ร่างและตรวจสัญญา NDA และข้อมูล compliance สำหรับผู้เชี่ยวชาญทบทวน |
+| [Finance](https://github.com/anthropics/knowledge-work-plugins/tree/main/finance) | กระทบยอด วิเคราะห์งบ และเตรียมหลักฐาน audit |
+| [Data](https://github.com/anthropics/knowledge-work-plugins/tree/main/data) | SQL วิเคราะห์ข้อมูล และ Dashboard |
+| [Enterprise Search](https://github.com/anthropics/knowledge-work-plugins/tree/main/enterprise-search) | ค้นข้อมูลจากอีเมล แชต และเอกสารที่มีสิทธิ์ |
+| [Bio Research](https://github.com/anthropics/knowledge-work-plugins/tree/main/bio-research) | ค้นวรรณกรรมและจัดข้อมูลวิจัยชีวภาพ |
+| [Cowork Plugin Management](https://github.com/anthropics/knowledge-work-plugins/tree/main/cowork-plugin-management) | สร้างและปรับปลั๊กอินให้เหมาะกับองค์กร |
+| [Engineering](https://github.com/anthropics/knowledge-work-plugins/tree/main/engineering) | รีวิวโค้ด สถาปัตยกรรม เหตุขัดข้อง และเอกสารเทคนิค |
+| [Operations](https://github.com/anthropics/knowledge-work-plugins/tree/main/operations) | SOP กระบวนการ ผู้ขาย การเปลี่ยนแปลงและ compliance |
+| [Human Resources](https://github.com/anthropics/knowledge-work-plugins/tree/main/human-resources) | สรรหา onboarding และนโยบาย HR |
+| [Design](https://github.com/anthropics/knowledge-work-plugins/tree/main/design) | UX/UI, design system และ accessibility |
+| [Small Business](https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business) | เวิร์กโฟลว์ธุรกิจขนาดเล็ก |
+| [PDF Viewer](https://github.com/anthropics/knowledge-work-plugins/tree/main/pdf-viewer) | เปิดและทำหมายเหตุใน PDF |
+
+แนะนำสำหรับ ITD และงาน ISO: Operations + Engineering + Data + Productivity + Enterprise Search โดยเลือกเฉพาะงานและตรวจสิทธิ์ก่อนเชื่อมระบบจริง; ไม่ใช้แทน QA หรือผู้อนุมัติ ไม่เปิด MCP/เชื่อมข้อมูลบริษัทจากคลังนี้
+
+อัปเดต: ตรวจ [Marketplace และไฟล์ manifest ต้นทาง](https://github.com/anthropics/knowledge-work-plugins/blob/main/.claude-plugin/marketplace.json) ก่อนเลือกติดตั้งรายปลั๊กอินผ่าน Cowork หรือ Claude Code; ตรวจคำสั่ง hooks และ MCP ก่อนอนุญาต
+
+<a id="development"></a>
+## พัฒนาโค้ดและวิธีทำงาน
+
+| ชื่อ | งานที่เหมาะ | สถานะ |
+|---|---|---|
+| [Matt Pocock Skills](https://github.com/mattpocock/skills) | ออกแบบงาน แตกโจทย์ และ TDD | ตั้งค่า Claude Code จาก marketplace ทางการ |
+| [Superpowers](https://github.com/obra/superpowers) | วางแผน ลงมือ ทดสอบ และทบทวนโค้ด | ตั้งค่า Claude Code จาก marketplace ทางการ |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | ลดความซับซ้อนและเลือกวิธีที่เรียบง่าย | อ้างอิง · [คู่มือต้นทาง](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md) |
+| [Caveman](https://github.com/JuliusBrussee/caveman) | ตอบให้สั้นลง | อ้างอิง · คลังนี้ไม่ได้ตั้ง local proxy |
+
+<a id="source-review"></a>
+## อ่านซอร์สและทำความเข้าใจแอป
+
+- [Explain App Source](skills/explain-app-source/SKILL.md) — **มีไฟล์ในคลัง** สรุปโครงสร้างและตามฟีเจอร์จากหน้าจอไปถึงส่วนประมวลผล พร้อมอ้างไฟล์และบรรทัด แบบอ่านอย่างเดียว ไม่แตะไบนารีและไม่เปิด MCP
+
+<a id="release"></a>
+## ตรวจแอปก่อนปล่อย
+
+- [Release Preflight](skills/release-preflight/SKILL.md) — **มีไฟล์ในคลัง** สำหรับตรวจซอร์สเชิงป้องกันและ smoke test ใน staging ที่ได้รับอนุญาต จาก [AI ฟรี EP.46](https://www.youtube.com/shorts/L2zrtkGWoGQ)
+- **อ้างอิงเครื่องมือ:** [Playwright MCP](https://github.com/microsoft/playwright-mcp) ทดสอบหน้าจอ · [Supabase MCP](https://supabase.com/docs/guides/ai-tools/mcp) ตรวจโปรเจกต์ทดสอบแบบอ่านอย่างเดียว · [safe-anything](https://github.com/erkamyaman/safe-anything) สแกนซอร์ส · [Context7](https://github.com/upstash/context7) เปิดเอกสารไลบรารี ไม่ได้เปิดหรือเชื่อม MCP จากคลังนี้
+
+<a id="creative"></a>
+## เกม 2D และพิกเซลอาร์ต
+
+- **พอร์ตเกม PS2:** [console-skill](https://github.com/Jakeschincariol/console-skill) — **อ้างอิง ไม่ได้ติดตั้ง** ชุด 11 สกิลสำหรับพอร์ตเกม PS2 ที่มีสิทธิ์ใช้ไปยัง PC เช่น กราฟิก เสียง จอย ระบบเซฟ และทดสอบการเล่น ตรงกับชื่อบทบาททั้ง 11 ที่ขึ้นใน [คลิป LazyProductive](https://www.facebook.com/share/r/19q7j8xbUF/) เป็นงานพอร์ตเกมเดิม ไม่ใช่สกิลสร้างเกมใหม่แบบ pixelcore
+
+- [pixelcore](https://github.com/xikhar/pixelcore) — **อ้างอิง · รอยืนยันว่าเป็นตัวในคลิป** สกิลทำเกม 2D และแอนิเมชันพิกเซลอาร์ต มีเอ็นจินและเครื่องมือเรนเดอร์ในชุด [ดูคู่มืออัปเดตของผู้สร้าง](https://github.com/xikhar/pixelcore#install)
+- [คลิป Triple Next](https://youtube.com/shorts/H5CjM-pAy3E?si=6BzHC8KcDaVwGrqV) อธิบายงานเกมและแอนิเมชันพิกเซล แต่คำอธิบายและคอมเมนต์ที่เปิดอ่านไม่ได้ระบุชื่อ repo จึงยังไม่ถือว่า pixelcore เป็นตัวเดียวกัน และยังไม่ได้ติดตั้ง
+
+<a id="gamedev-agent-skills"></a>
+### พัฒนาเกม 2D/3D และ Playtest — GameDev Agent Skills
+
+- [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) — **อ้างอิง ไม่ได้ติดตั้ง** ตรวจต้นทางแล้ว: คลัง 82 สกิล รองรับ 12 เอนจิน รวมถึง Godot, Unity, Unreal และ three.js ใช้กับ Claude Code, Codex และ Cursor
+- เลือกตามงานจาก [สารบัญต้นทาง](https://github.com/gamedev-skills/awesome-gamedev-agent-skills#catalog): `router` เลือกสกิลตามเอนจินเดิม, `game-loop` ทำต้นแบบและทดสอบ, `game-docs` ดูแลเอกสารออกแบบ, `create-game-assets` จัดสไตล์ภาพ, `game-ai` ช่วยด้าน NPC และการหาเส้นทาง, `game-ui-ux` ดูแล HUD และ `performance-optimization` ช่วยวัดและปรับประสิทธิภาพ
+- สำหรับ RTS: เริ่มจาก GDD ที่ยืนยันแล้วและเลือกสกิลเฉพาะเอนจินที่โปรเจกต์ใช้จริง; การเล่นหลายคนและการทดสอบต้องมีกรณีตรวจเฉพาะโปรเจกต์ ไม่ถือว่าชุดนี้สร้างเกม RTS ให้เสร็จเอง คงข้อกำหนดเดิมและจำกัดรอบทดสอบก่อนใช้ Game Loop
+- วิธีอัปเดต: เก็บลิงก์ต้นทางและเลือกเฉพาะสกิลที่ผ่านการตรวจเมื่อจะใช้ ไม่เพิ่มปลั๊กอินหรือแก้การตั้งค่าโปรเจกต์จากคลังนี้
+
+<a id="game-assets"></a>
+### สร้าง Game Assets — ภาพ 2D/3D, วัสดุ และเสียง (uilianks)
+
+ตรวจ GitHub ต้นทางครบทั้งห้าชุด: เก็บเป็น **อ้างอิง ไม่ได้ติดตั้งหรือทดสอบ CLI**
+
+| เครื่องมือ | งาน | ผลลัพธ์ที่ต้นทางรองรับ |
+|---|---|---|
+| [pxl](https://github.com/uilianks/pxl) | ภาพพิกเซลและแอนิเมชัน | PNG, GIF, sprite strip; fork จาก [claude-pxl](https://github.com/crsolver/claude-pxl) |
+| [vex](https://github.com/uilianks/vex) | ภาพเวกเตอร์ 2D และแอนิเมชัน | SVG, PNG, sprite atlas |
+| [kiln](https://github.com/uilianks/kiln) | โมเดล low-poly/voxel | GLB และภาพเรนเดอร์ Blender |
+| [loom](https://github.com/uilianks/loom) | พื้นผิว seamless และวัสดุ PBR | แผนที่สี ความขรุขระ normal และอื่น ๆ |
+| [chirp](https://github.com/uilianks/chirp) | เพลงและเสียงประกอบเกม | WAV, OGG, เพลงวนซ้ำ และ audio sprite |
+
+สำหรับเกม RTS พิกเซล 3D: แนะนำทดลอง kiln กับโมเดลอาคารหนึ่งชิ้น, pxl กับไอคอนหรือ sprite ตัวอย่าง, loom กับพื้นผิว และ chirp กับเสียง UI ก่อนรวมเป็นชุดใหญ่; ใช้ vex สำหรับ UI เวกเตอร์ตามความเหมาะสม ตรวจขนาด สไตล์ ความคมและการนำเข้าเอนจินจริง ไม่ใช่เปลี่ยนเอนจินเกมหรือ GDD เดิม
+
+วิธีอัปเดต: อ่าน README และ SKILL.md จากแต่ละ repo; ตรวจ dependencies และสิทธิ์ก่อนติดตั้งเฉพาะงาน
+
+<a id="sop-documentation"></a>
+## SOP & Documentation — คู่มือการทำงานและเอกสารคุณภาพ
+
+- [Thai Org SOP Writer](skills/thai-org-sop-writer/SKILL.md) — **มีไฟล์ในคลัง** ร่างและปรับ SOP ภาษาไทยด้วยโครงสร้าง 7 หัวข้อแบบสอนงานจริง เขียนกระชับ ใช้คำกริยาและเงื่อนไขถ้า…ให้… พร้อมเช็กลิสต์ก่อนจบงาน ไม่สมมติขั้นตอนหรือผู้อนุมัติที่ไม่มีข้อมูล
+- รองรับแนวทางร่างและตรวจความครบถ้วนเบื้องต้นสำหรับ **ISO 9001** (ระบบคุณภาพ), **ISO 13485** (เครื่องมือแพทย์), **ISO/IEC 17025** (ห้องปฏิบัติการทดสอบ/สอบเทียบ), และ **ISO/IEC 27001** (ความมั่นคงสารสนเทศ) โดยแยกตารางเทียบข้อกำหนดตามฉบับและขอบเขตจริง พร้อมลิงก์ไปยัง ISO ใน SKILL.md ไม่ใช่การรับรองความสอดคล้อง ให้ QA/เจ้าของมาตรฐานทบทวนก่อนออกใช้
+
+<a id="discovery"></a>
+## ค้นหาสกิลใหม่
+
+- [Find Skills จาก Vercel](https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md) — **อ้างอิง** ค้นหาสกิลตามงานที่ต้องทำ ตรวจเจ้าของและสิทธิ์ของสกิลก่อนติดตั้ง
+
+```sh
+npx skills add vercel-labs/skills --skill find-skills -a claude-code
+npx skills find "คำค้น"
+npx skills update
+```
+
+เรียกจากโปรเจกต์ที่ต้องการ ไม่ต้องใส่ -g ถ้าไม่ต้องการใช้ทุกโปรเจกต์ คำสั่ง update ใช้กับสกิลที่ลงผ่าน Skills CLI ไม่ใช่ปลั๊กอิน Claude Code
+
+<a id="updates"></a>
+## วิธีใช้และอัปเดต
+
+1. **สกิลในคลัง:** ดู [วิธีเพิ่มและอ้างอิงสกิล](skills/README.md) เก็บไฟล์ในรูปแบบ skills/<ชื่อสกิล>/SKILL.md
+2. **ปลั๊กอิน Claude Code:** เปิด repo นี้แล้วตรวจ /plugin ถ้าแอปถาม ให้ตรวจปลั๊กอินก่อนอนุมัติ [ไฟล์ตั้งค่า](.claude/settings.json) ระบุเฉพาะ Matt Pocock Skills กับ Superpowers ปกติ marketplace ทางการเปิด auto-update; หากต้องการอัปทันทีให้เลือก **Installed → Update now** แล้วใช้ /reload-plugins หรือเริ่มเซสชันใหม่ [คู่มือ Claude Code](https://code.claude.com/docs/en/plugins/install)
+3. **Ponytail และ Caveman:** เลือกติดตั้งเฉพาะโปรเจกต์ที่ต้องการและตรวจ hooks ก่อนเปิดใช้ หากต้องการอัปเดตเองให้ใช้ /plugin → **Marketplaces → Update marketplace** หรือเปิด auto-update เป็นราย marketplace
+4. **โปรเจกต์อื่น:** การตั้งค่าของคลังนี้ไม่ส่งต่ออัตโนมัติ ให้ผสานเฉพาะรายการที่ต้องการกับการตั้งค่าเดิม อย่าทับไฟล์เดิมทั้งไฟล์
+
+<a id="visual-communication"></a>
+## สื่อสารด้วยภาพและรีวิวงาน
+
+- [Show Me — HumanLayer](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md) — **อ้างอิงสกิล** สำหรับอธิบายด้วยภาพ เช่น ไดอะแกรม โครงสร้างไฟล์ และตัวอย่าง HTML แบบสั้น เรียกเมื่อต้องการให้แสดงภาพประกอบ ไม่ได้ติดตั้งในคลังนี้
+- ที่มา: [Reel ของ spksoft](https://www.facebook.com/share/v/1A9JS9q4rq/) อ้างถึง [ทอล์ก 12 Rules for a Software Factory ของ Dex Horthy](https://ai.engineer/talks/-NFMsM2y0Vk-12-rules-software-factory-that-doesnt-ship) ซึ่งพูดถึง Show Me โดยตรง ตัวทอล์กเป็นแนวทางทำงาน ไม่ใช่สกิลที่ต้องติดตั้งทั้งชุด
+
+<a id="mengto-skills"></a>
+## ออกแบบเว็บ 3D เกม และวิดีโอ: Meng To Skills
+
+- [MengTo/Skills](https://github.com/MengTo/Skills) — **ยืนยันว่าตรงกับคลิป · อ้างอิง ไม่ได้ติดตั้ง** คลังสกิลสำหรับ Codex, Claude Code และ Cursor จาก [คลิปไม่ใช่ข่าวสด](https://youtube.com/shorts/iPw9WTogROw?si=Ui41vPzO2c0uhlMI)
+- **เว็บและ UI:** [ชุด Cinder Flight](https://github.com/MengTo/Skills#cinder-flight-landing-page-skills) สำหรับหน้าเว็บและเอฟเฟกต์ภาพ · **3D/Three.js:** [ชุด Room 07](https://github.com/MengTo/Skills#room-07--five-threejs-skills) สำหรับฉากและวัตถุโต้ตอบ
+- **เกม 2D และพิกเซลอาร์ต:** [ชุด Halcyon](https://github.com/MengTo/Skills#halcyon-pixel-game-skills) สำหรับเกม พิกเซลเชดเดอร์ และฉากหลังเคลื่อนไหว · **วิดีโอ:** [Plan a YouTube Tutorial](https://github.com/MengTo/Skills/blob/main/agent-skills/video-editing/plan-youtube-tutorial/SKILL.md) สำหรับวางบทและสตอรีบอร์ด
+- วิธีใช้และอัปเดต: เปิด [สารบัญสกิลต้นทาง](https://github.com/MengTo/Skills/tree/main/agent-skills) แล้วเลือกอ่านเฉพาะ `SKILL.md` ที่ตรงงาน ลิงก์อ้างอิงตามต้นทาง จึงไม่ต้องคัดลอกหรือซิงก์ทั้งชุด
+
+<a id="lead-research"></a>
+## การตลาดและหา lead
+
+- [Sellbird (เดิมชื่อ Harvey)](https://github.com/ethanplusai/sellbird) — **ยืนยันว่าตรงกับคลิป · อ้างอิง ไม่ได้ติดตั้ง** [Reel ของ Kamchai](https://www.facebook.com/reel/984434624221483/?fs=e&fs=e) แสดงชื่อ repo `ethanplusai/harvey` และ README ต้นทางยืนยันว่าเปลี่ยนชื่อเป็น Sellbird เป็นแอปหา lead และ outreach ไม่ใช่ SKILL.md เดี่ยว
+- คลังนี้ไม่ได้เปิดระบบส่งอีเมล เชื่อมบัญชี หรือเก็บรายชื่อ ใช้เป็นแหล่งอ้างอิงเท่านั้น
