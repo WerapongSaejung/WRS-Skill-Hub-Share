@@ -164,6 +164,8 @@ flowchart LR
   reels2 --> reel2n0["Graphify · สร้างกราฟความสัมพันธ์ของโค้ดและเอกสาร"]:::r
   reels2 --> reel2n1["Understand Anything · สำรวจ codebase ผ่าน knowledge graph"]:::r
   reels2 --> reel2n2["Diagram Design · HTML/SVG แก้ไขได้ · 54 แบบ"]:::r
+  reels2 --> reel2git1["Gitingest · รวมซอร์สเป็นข้อความให้ AI"]:::t
+  reels2 --> reel2git2["GitDiagram · สร้างผังสถาปัตยกรรมจาก Repo"]:::t
   reels2 --> reel2n3["REA · อ้างอิงการวิเคราะห์ซอฟต์แวร์ที่ได้รับอนุญาต"]:::r
   root --> reels3["ค้นคว้าและจัดหมวดข้อมูล"]
   reels3 --> reel3n0["Last 30 Days · สรุปข้อมูลและกระแสจาก 30 วันล่าสุด"]:::r
@@ -436,7 +438,11 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [Graphify](https://github.com/Graphify-Labs/graphify) | สร้างกราฟความสัมพันธ์ของโค้ดและเอกสาร | skill/CLI · จำกัดขอบเขตไฟล์ |
 | [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) | สำรวจ codebase ผ่าน knowledge graph | plugin · ตรวจการส่งข้อมูลไป LLM |
 | [Diagram Design](https://github.com/cathrynlavery/diagram-design) | ไดอะแกรม HTML/SVG ไฟล์เดียว แก้ไขได้ ตาม CI; ต้นทางระบุ 54 ประเภท (27 ธ.ค. 2569) | skill · อ้างอิง ยังไม่ติดตั้ง · [คลิป AiLearning by Jui](https://www.youtube.com/shorts/spdLH2ULBQs) ยืนยันตรงต้นทาง |
+| [Gitingest](https://github.com/coderamp-labs/gitingest) | รวมโครงสร้างและเนื้อหาไฟล์ที่เลือกเป็นข้อความสำหรับ AI | เครื่องมือ CLI/เว็บ · อ้างอิง ไม่ได้ติดตั้ง · ใช้ CLI บนเครื่องสำหรับซอร์สที่ได้รับอนุญาต ตรวจไฟล์ลับก่อนส่งข้อมูล |
+| [GitDiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | สร้างไดอะแกรมสถาปัตยกรรมจากโครงสร้างและซอร์สของ Repo พร้อมลิงก์ไฟล์ | เครื่องมือเว็บ · อ้างอิง ไม่ได้ติดตั้ง · ตรวจความถูกต้องของผัง AI และไม่ส่งซอร์สที่เป็นความลับไปบริการภายนอก |
 | [REA](https://github.com/morluto/rea) | อ้างอิงการวิเคราะห์ซอฟต์แวร์ที่ได้รับอนุญาต | เครื่องมือ · ใช้ Explain App Source สำหรับอ่านซอร์สที่ได้รับอนุญาต; ไม่ติดตั้งหรือเปิดใช้ REA |
+
+ที่มา Gitingest และ GitDiagram: [คลิป Readme 1st](https://www.facebook.com/reel/2035669021049458/) · ตรวจต้นทาง 29 ธ.ค. 2569 · เครื่องมืออ้างอิงทั้งคู่ ไม่ใช่สกิลที่ติดตั้งแล้ว; เว็บ [Gitingest](https://gitingest.com/) และ [GitDiagram](https://gitdiagram.com/) ใช้กับ Repo สาธารณะที่มีสิทธิ์อ่าน ไม่ให้สิทธิ์ Repo ส่วนตัวหรือส่งข้อมูลลับโดยอัตโนมัติ.
 
 **แนวทางเรียก Diagram Design:** ระบุหัวข้อ ประเภทผัง (เช่น flowchart/architecture/sequence) ข้อมูลที่ต้องแสดง กลุ่มผู้อ่าน สัดส่วนภาพ จุดเน้น และรูปแบบส่งมอบ (HTML/SVG หรือ PNG ตามความต้องการ) ตรวจความถูกต้องของรายละเอียดและการอ่านบนมือถือก่อนส่งออก ไม่ใช่คำสั่ง ChatGPT ระบบ; ใช้ `/diagram-design` เมื่อ Agent ที่รองรับติดตั้งและเปิดใช้งานแล้ว.
 
