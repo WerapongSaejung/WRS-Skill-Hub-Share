@@ -158,6 +158,7 @@ flowchart LR
   reels0 --> reel0n0["Agency Agents · บทบาทผู้เชี่ยวชาญหลายฝ่าย"]:::r
   reels0 --> reel0n1["Agent Skills · วงจร spec/plan/build/test/review/ship"]:::r
   reels0 --> reel0n2["BMAD Method · วางแผน ออกแบบ และทดสอบระบบงานใหญ่"]:::r
+  reels0 --> wrshermes["Hermes Agent · Memory, Skills และ Computer Use"]:::t
   root --> reels1["ประหยัดโควตาและจำบริบท"]
   reels1 --> reel1n0["Headroom · บีบ logs และ tool outputs ก่อนเข้า LLM"]:::r
   reels1 --> reel1n1["Claude-Mem · เก็บบทเรียนและบริบทข้าม session"]:::r
@@ -434,6 +435,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 |---|---|---|
 | [Agency Agents](https://github.com/msitarzewski/agency-agents) | บทบาทผู้เชี่ยวชาญหลายฝ่าย | ชุด Agent profiles |
 | [Agent Skills](https://github.com/addyosmani/agent-skills) | วงจร spec/plan/build/test/review/ship | ชุด Skills · รอยืนยันตัวในคลิป |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent แบบ Open Source จาก Nous Research มี memory, skills และ Computer Use สำหรับควบคุมหน้าจอ เมาส์ และคีย์บอร์ดบน Windows, macOS, Linux | Agent runtime / เครื่องมือ · อ้างอิง ยังไม่ติดตั้ง · ค่าโมเดลขึ้นกับผู้ให้บริการ; ทดสอบในสภาพแวดล้อมแยก จำกัดสิทธิ์และเปิดการอนุมัติก่อนลงมือ · [Computer Use Docs](https://hermesagent.com/docs/user-guide/features/computer-use) · [คลิปโฟกัส AI](https://www.youtube.com/shorts/qQtWWj4UHzo) |
 | [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | วางแผน ออกแบบ และทดสอบระบบงานใหญ่ | framework / skills |
 
 ### ประหยัดโควตาและจำบริบท
