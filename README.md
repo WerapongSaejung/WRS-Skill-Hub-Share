@@ -164,6 +164,8 @@ flowchart LR
   root --> reels1["ประหยัดโควตาและจำบริบท"]
   reels1 --> reel1n0["Headroom · บีบ logs และ tool outputs ก่อนเข้า LLM"]:::r
   reels1 --> reel1n1["Claude-Mem · เก็บบทเรียนและบริบทข้าม session"]:::r
+  root --> privacyhub["AI Privacy & Security · ความเป็นส่วนตัว"]
+  privacyhub --> wrsprivacy["AI Privacy & Training Opt-out Checklist · ChatGPT, Gemini, Claude"]:::r
   root --> reels2["ทำความเข้าใจโค้ดและไดอะแกรม"]
   reels2 --> reel2n0["Graphify · สร้างกราฟความสัมพันธ์ของโค้ดและเอกสาร"]:::r
   reels2 --> reel2n1["Understand Anything · สำรวจ codebase ผ่าน knowledge graph"]:::r
@@ -447,6 +449,18 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 |---|---|---|
 | [Headroom](https://github.com/headroomlabs-ai/headroom) | บีบ logs และ tool outputs ก่อนเข้า LLM | เครื่องมือ proxy/SDK · ตรวจข้อมูลและ telemetry ก่อนใช้ |
 | [Claude-Mem](https://github.com/thedotmack/claude-mem) | เก็บบทเรียนและบริบทข้าม session | plugin · ตรวจ hooks, retention, sync และ privacy |
+
+### AI Privacy & Security — ความเป็นส่วนตัวและการฝึกโมเดล
+
+| รายการ | นิยาม | แหล่งอ้างอิง |
+|---|---|---|
+| **AI Privacy & Training Opt-out Checklist** | ตรวจการอนุญาตใช้แชทเพื่อฝึก AI บนมือถือสำหรับ ChatGPT, Gemini และ Claude; คู่มือ ไม่ใช่ Skill ติดตั้ง | [OpenAI](https://help.openai.com/th-th/articles/7730893-data-controls-in-chatgpt) · [Gemini iOS](https://support.google.com/gemini/answer/13278892?co=GENIE.Platform%3DiOS&hl=en) · [Gemini Android](https://support.google.com/gemini/answer/13278892?co=GENIE.Platform%3DAndroid&hl=en) · [Anthropic](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings) · [คลิป Bot Please Me](https://www.youtube.com/shorts/AJg9bJdDWpM) |
+
+- **ChatGPT:** Settings → Data Controls → ปิด Improve the model for everyone; ตรวจตัวเลือก Voice แยกหากมี
+- **Gemini:** Settings → Data & privacy → History → ปิดตัวเลือกใช้ Chat content รวมข้อความและไฟล์แนบ และ Audio/Gemini Live หากบัญชีแสดงตัวเลือกเหล่านี้ ตรวจ Keep Activity/History ตามคู่มือและเวอร์ชันแอป
+- **Claude:** Settings → Privacy → ปิด Help Improve our AI models
+
+ตรวจการตั้งค่าจริงตามชนิดบัญชีและสิทธิ์องค์กร การปิดฝึกโมเดลไม่ใช่การลบประวัติหรือข้อมูลทันที; นโยบายการเก็บข้อมูลเพื่อความปลอดภัยและข้อยกเว้นเมื่อส่ง feedback อาจยังมีผล ไม่อัปโหลดข้อมูลลับหรือเปลี่ยนการตั้งค่าบัญชีจากคลังนี้ ตรวจคู่มือ 29 ธ.ค. 2569
 
 ### ทำความเข้าใจโค้ดและไดอะแกรม
 
