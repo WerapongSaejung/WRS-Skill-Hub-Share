@@ -29,6 +29,7 @@ flowchart LR
   root --> knowledgehub["Knowledge Management · คลังความรู้"]
   knowledgehub --> kmapp["Obsidian · แอปอ่านและจัดโน้ต"]:::t
   knowledgehub --> kmwiki["LLM Wiki · แนวทางให้ AI ดูแลวิกิ"]:::r
+  knowledgehub --> wrsclaudeprojects["Claude Projects & Project Instructions · จัดบริบทและกติกาตามโปรเจกต์"]:::r
   knowledgehub --> kmskills["Obsidian Skills (7) · ชุดสกิลอ้างอิง"]:::r
   kmskills --> kmmarkdown["obsidian-markdown · โน้ตและลิงก์"]:::r
   kmskills --> kmbases["obsidian-bases · มุมมองและตัวกรอง"]:::r
@@ -159,6 +160,7 @@ flowchart LR
   reels0 --> reel0n1["Agent Skills · วงจร spec/plan/build/test/review/ship"]:::r
   reels0 --> reel0n2["BMAD Method · วางแผน ออกแบบ และทดสอบระบบงานใหญ่"]:::r
   reels0 --> wrshermes["Hermes Agent · Memory, Skills และ Computer Use"]:::t
+  reels0 --> wrsecc["ECC (Everything Claude Code) · Skills, Agents, Hooks และ Rules"]:::r
   root --> reels1["ประหยัดโควตาและจำบริบท"]
   reels1 --> reel1n0["Headroom · บีบ logs และ tool outputs ก่อนเข้า LLM"]:::r
   reels1 --> reel1n1["Claude-Mem · เก็บบทเรียนและบริบทข้าม session"]:::r
@@ -436,6 +438,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [Agency Agents](https://github.com/msitarzewski/agency-agents) | บทบาทผู้เชี่ยวชาญหลายฝ่าย | ชุด Agent profiles |
 | [Agent Skills](https://github.com/addyosmani/agent-skills) | วงจร spec/plan/build/test/review/ship | ชุด Skills · รอยืนยันตัวในคลิป |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent แบบ Open Source จาก Nous Research มี memory, skills และ Computer Use สำหรับควบคุมหน้าจอ เมาส์ และคีย์บอร์ดบน Windows, macOS, Linux | Agent runtime / เครื่องมือ · อ้างอิง ยังไม่ติดตั้ง · ค่าโมเดลขึ้นกับผู้ให้บริการ; ทดสอบในสภาพแวดล้อมแยก จำกัดสิทธิ์และเปิดการอนุมัติก่อนลงมือ · [Computer Use Docs](https://hermesagent.com/docs/user-guide/features/computer-use) · [คลิปโฟกัส AI](https://www.youtube.com/shorts/qQtWWj4UHzo) |
+| [ECC (Everything Claude Code)](https://github.com/affaan-m/ECC) | ชุด Agent Skills, agents, hooks, rules, MCP และแนวทางเพิ่มประสิทธิภาพงานโค้ด รองรับ Claude Code, Codex, Cursor และอื่น ๆ | ชุดสกิล/การตั้งค่า MIT · อ้างอิง ยังไม่ติดตั้ง · เลือกเฉพาะส่วนที่จำเป็น ตรวจ hooks, สิทธิ์ MCP และความซ้ำกับ Superpowers/Matt Pocock Skills ก่อนใช้ · [คลิป Readme 1st](https://www.youtube.com/shorts/hp9oBmHt-Tw) |
 | [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | วางแผน ออกแบบ และทดสอบระบบงานใหญ่ | framework / skills |
 
 ### ประหยัดโควตาและจำบริบท
@@ -517,6 +520,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [Obsidian](https://obsidian.md/) | แอปจัดโน้ต Markdown ใน Vault บนเครื่อง เชื่อมโน้ตและดูกราฟความสัมพันธ์ | แอป |
 | [LLM Wiki — Andrej Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | แนวทางให้ AI สร้างและบำรุงวิกิ Markdown จากแหล่งข้อมูลดิบอย่างต่อเนื่อง พร้อมสารบัญ แหล่งอ้างอิง และการตรวจความขัดแย้ง | แนวทาง ไม่ใช่แอปหรือสกิลติดตั้ง |
 | [Obsidian Skills](https://github.com/obsidianmd/obsidian-skills) | ชุดสกิลทางการสำหรับ Agent หลายตัว รวม Claude Code และ Codex; ลิงก์เก่า kepano/obsidian-skills เปลี่ยนไปยังต้นทางนี้ | ชุด 7 สกิลอ้างอิง |
+| [Claude Projects & Project Instructions](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) | แยกงานตามโปรเจกต์ กำหนดบทบาท/รูปแบบงานใน Project Instructions และเพิ่มเอกสารที่ได้รับอนุญาตไว้ใน Project Knowledge ให้ใช้ร่วมในแชทของโปรเจกต์ | ฟีเจอร์ Claude / แนวทาง ไม่ใช่ Skill · ตรวจการแชร์และ account memory ก่อนใส่ข้อมูลส่วนตัวหรือข้อมูลงาน · [คลิป Make the Cool](https://www.youtube.com/shorts/4aZD2cK1U6M) |
 
 ### Obsidian Skills — นิยาม 7 สกิล
 
