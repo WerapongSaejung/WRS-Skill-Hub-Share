@@ -52,6 +52,7 @@ flowchart LR
   sddguide --> sddkit["GitHub Spec Kit · constitution/spec/plan/tasks"]:::r
   sddguide --> sddopen["OpenSpec · proposal/specs/design/tasks"]:::r
   c3 --> claude56guide["Claude Code 5.6 Playbook · แนวทางตั้งค่าและตรวจงาน"]:::r
+  claude56guide --> claude56json["Claude 5.6 JSON Compatibility · ตรวจ schema, stop reason และ parse"]:::r
   c3 --> n7["Matt Pocock Skills (39)"]:::p
   c3 --> n8["Superpowers (15)"]:::p
   c3 --> n9["Ponytail (7)"]:::r
@@ -410,6 +411,17 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 - [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) — ตรวจคำสั่งเก่าและกฎซ้ำซ้อน เก็บข้อกำหนดเฉพาะโปรเจกต์ไว้ใน CLAUDE.md/AGENTS.md ใช้ checks และ CI ที่วัดผลได้ จำกัดสิทธิ์และแยกงานเสี่ยงออกจาก production
 - [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) — บอกเป้าหมายและเกณฑ์ผ่านให้ชัด ส่งภาพอ้างอิงที่มีสิทธิ์ กำหนดขอบเขตและงบเวลาทดสอบ ตรวจผลจริงก่อนรายงาน และรับ feedback เป็นรอบ
 - ใช้เป็นคู่มือประกอบ Core Skills; ตรวจแบบ read-only ก่อน แล้วเสนอรายการแก้ไขให้เจ้าของอนุมัติ ไม่เปลี่ยนสิทธิ์, hooks, CI, การตั้งค่า global หรือ repo อื่นอัตโนมัติ
+
+| รายการ | นิยาม | แหล่งอ้างอิง |
+|---|---|---|
+| **Claude 5.6 JSON Compatibility Checklist** | ตรวจความเข้ากันได้ของ JSON/Structured Outputs เมื่อเปลี่ยนรุ่นโมเดล ไม่ใช่ Skill ที่ติดตั้ง | [Sonnet 5.6 Migration Guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide) · [Structured Outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [คลิป HowsThisThing](https://www.youtube.com/shorts/By61X6LbsuQ) |
+
+- ใช้ SDK รุ่นที่รองรับโมเดลและ `output_config.format` แบบ JSON Schema; ตรวจ schema ที่รองรับ และอนุญาต `null` สำหรับข้อมูลที่อาจขาด
+- ตรวจ `stop_reason` ก่อนใช้ JSON: รับผลเมื่อ `end_turn` และเรียกเครื่องมือเฉพาะเมื่อ `tool_use`; หาก `schema_enforcement_failed` ให้ทิ้งผลและลองใหม่แบบจำกัดจำนวน
+- อ่าน JSON จาก `text` block สุดท้ายเมื่อใช้ Structured Outputs แบบดิบ อ่านค่าโดยชื่อ key ไม่พึ่งลำดับ field; ตรวจชนิดและข้อมูลบังคับด้วย validator และจัดการ parse error
+- เมื่อใช้ streaming ให้ไม่เรียกเครื่องมือจนได้รับ `content_block_stop`; ทดสอบกรณี JSON ผิดรูป ข้อมูลขาด การตอบถูกตัด และ tool call ไม่ครบใน staging ก่อนเปลี่ยน production
+
+*ตรวจคู่มือ 29 ธ.ค. 2569; รายการนี้เป็นแนวทางสำหรับ integration/API ไม่ใช่การอัปเกรดโมเดลหรือแก้โปรเจกต์โดยอัตโนมัติ*
 
 <a id="reel-toolkit"></a>
 ## Agent Toolkit — จากคลิป 26 ธ.ค. 2569
