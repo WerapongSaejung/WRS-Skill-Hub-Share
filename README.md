@@ -164,6 +164,8 @@ flowchart LR
   reels0 --> reel0n1["Agent Skills · วงจร spec/plan/build/test/review/ship"]:::r
   reels0 --> reel0n2["BMAD Method · วางแผน ออกแบบ และทดสอบระบบงานใหญ่"]:::r
   reels0 --> wrshermes["Hermes Agent · Memory, Skills และ Computer Use"]:::t
+  reels0 --> wrsskydive["Skydive · สั่งคอมด้วยเสียงและหน้าจอ"]:::t
+  reels0 --> wrsopensky["Opensky · Desktop Agent local/cloud"]:::t
   reels0 --> wrsecc["ECC (Everything Claude Code) · Skills, Agents, Hooks และ Rules"]:::r
   root --> reels1["ประหยัดโควตาและจำบริบท"]
   reels1 --> reel1n0["Headroom · บีบ logs และ tool outputs ก่อนเข้า LLM"]:::r
@@ -449,6 +451,8 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [Agency Agents](https://github.com/msitarzewski/agency-agents) | บทบาทผู้เชี่ยวชาญหลายฝ่าย | ชุด Agent profiles |
 | [Agent Skills](https://github.com/addyosmani/agent-skills) | วงจร spec/plan/build/test/review/ship | ชุด Skills · รอยืนยันตัวในคลิป |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent แบบ Open Source จาก Nous Research มี memory, skills และ Computer Use สำหรับควบคุมหน้าจอ เมาส์ และคีย์บอร์ดบน Windows, macOS, Linux | Agent runtime / เครื่องมือ · อ้างอิง ยังไม่ติดตั้ง · ค่าโมเดลขึ้นกับผู้ให้บริการ; ทดสอบในสภาพแวดล้อมแยก จำกัดสิทธิ์และเปิดการอนุมัติก่อนลงมือ · [Computer Use Docs](https://hermesagent.com/docs/user-guide/features/computer-use) · [คลิปโฟกัส AI](https://www.youtube.com/shorts/qQtWWj4UHzo) |
+| [Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) | Desktop Agent ของ OpenAI ช่วยดูหน้าจอและรับเสียงหรือข้อความ เพื่อทำงานผ่าน UI บนคอมพิวเตอร์ | อ้างอิง ยังไม่ติดตั้ง · สิทธิ์การใช้งานขึ้นกับบัญชี ภูมิภาค OS และแพ็กเกจ; โปรโมชัน Plus สำหรับบัญชีที่เข้าเงื่อนไข 1 ชั่วโมง/สัปดาห์ ถึง 3 ม.ค. 2570 เวลา 01:00 น. ไทย ตรวจเงื่อนไขล่าสุดก่อนใช้ เปิดสิทธิ์เฉพาะงานที่อนุญาต · [Holiday promo](https://help.openai.com/en/articles/20001753-skydive-holiday-promo) · [คลิป Readme 1st TH](https://www.youtube.com/shorts/xp3_KDsDfl8) |
+| [Opensky](https://github.com/opensky-desktop/opensky) | Desktop Agent โอเพนซอร์สอิสระสำหรับ Windows, Linux และ macOS Apple Silicon ใช้เสียงหรือข้อความควบคุม UI; เลือกโมเดล local หรือ cloud ได้ | อ้างอิง ยังไม่ติดตั้ง · ค่าโมเดล cloud ขึ้นกับผู้ให้บริการ; ตรวจ source, release, สิทธิ์หน้าจอ/ไมโครโฟนและปลายทางข้อมูลก่อนใช้; ทดลองในสภาพแวดล้อมแยกและอนุมัติการทำงานสำคัญ · [คลิป Readme 1st TH](https://www.youtube.com/shorts/xp3_KDsDfl8) |
 | [ECC (Everything Claude Code)](https://github.com/affaan-m/ECC) | ชุด Agent Skills, agents, hooks, rules, MCP และแนวทางเพิ่มประสิทธิภาพงานโค้ด รองรับ Claude Code, Codex, Cursor และอื่น ๆ | ชุดสกิล/การตั้งค่า MIT · อ้างอิง ยังไม่ติดตั้ง · เลือกเฉพาะส่วนที่จำเป็น ตรวจ hooks, สิทธิ์ MCP และความซ้ำกับ Superpowers/Matt Pocock Skills ก่อนใช้ · [คลิป Readme 1st](https://www.youtube.com/shorts/hp9oBmHt-Tw) |
 | [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | วางแผน ออกแบบ และทดสอบระบบงานใหญ่ | framework / skills |
 
