@@ -48,6 +48,8 @@ flowchart LR
   c2 --> n4["Supabase MCP"]:::t
   c2 --> n5["safe-anything"]:::t
   c2 --> n6["Context7"]:::t
+  c2 --> promptfootest["Promptfoo · ทดสอบ prompt และ AI agent"]:::t
+  c2 --> keploytest["Keploy · สร้าง API tests และ mocks"]:::t
   root --> c3["พัฒนาโค้ด"]
   c3 --> sddguide["Spec-Driven Development · สเปกก่อนเขียนโค้ด"]:::r
   sddguide --> sddkit["GitHub Spec Kit · constitution/spec/plan/tasks"]:::r
@@ -150,6 +152,7 @@ flowchart LR
   c9 --> n22["Sellbird · แอป"]:::r
   root --> c10["จัดการและ Sync สกิล"]
   c10 --> n23["Skill Hub · อ้างอิง / archived"]:::r
+  c10 --> skillsjanitor["skills-janitor · ตรวจ Skill ซ้ำและไม่ใช้"]:::t
   root --> c11["งานองค์กรและ Cowork"]
   c11 --> n24["Knowledge Work Plugins"]:::r
   root --> core["Core Skills · ทุกโปรเจกต์"]
@@ -164,8 +167,13 @@ flowchart LR
   root --> reels1["ประหยัดโควตาและจำบริบท"]
   reels1 --> reel1n0["Headroom · บีบ logs และ tool outputs ก่อนเข้า LLM"]:::r
   reels1 --> reel1n1["Claude-Mem · เก็บบทเรียนและบริบทข้าม session"]:::r
+  reels1 --> tokenoptimizer["token-optimizer · ตรวจต้นทุน token และ context"]:::t
+  reels1 --> squeeztool["squeez · ย่อ tool outputs"]:::t
+  reels1 --> claudecoderouter["claude-code-router · เลือกและสลับโมเดล"]:::t
   root --> privacyhub["AI Privacy & Security · ความเป็นส่วนตัว"]
   privacyhub --> wrsprivacy["AI Privacy & Training Opt-out Checklist · ChatGPT, Gemini, Claude"]:::r
+  privacyhub --> snykagentscan["Snyk Agent Scan · ตรวจความเสี่ยง Skill และ MCP"]:::t
+  privacyhub --> nvidiaskillspector["NVIDIA SkillSpector · ประเมินความเสี่ยง Skill ก่อนติดตั้ง"]:::t
   root --> reels2["ทำความเข้าใจโค้ดและไดอะแกรม"]
   reels2 --> reel2n0["Graphify · สร้างกราฟความสัมพันธ์ของโค้ดและเอกสาร"]:::r
   reels2 --> reel2n1["Understand Anything · สำรวจ codebase ผ่าน knowledge graph"]:::r
@@ -449,12 +457,17 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 |---|---|---|
 | [Headroom](https://github.com/headroomlabs-ai/headroom) | บีบ logs และ tool outputs ก่อนเข้า LLM | เครื่องมือ proxy/SDK · ตรวจข้อมูลและ telemetry ก่อนใช้ |
 | [Claude-Mem](https://github.com/thedotmack/claude-mem) | เก็บบทเรียนและบริบทข้าม session | plugin · ตรวจ hooks, retention, sync และ privacy |
+| [token-optimizer](https://github.com/alexgreensh/token-optimizer) | วัด token และ context overhead ตรวจ cache, Skill และ MCP ที่ไม่จำเป็น | อ้างอิง ยังไม่ติดตั้ง · PolyForm Noncommercial 1.0.0; ตรวจเงื่อนไขสิทธิ์ธุรกิจขนาดเล็กและการใช้เชิงพาณิชย์ก่อนใช้ ไม่คัดลอกโค้ด · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
+| [squeez](https://github.com/claudioemmanuel/squeez) | ย่อผลลัพธ์คำสั่งและเครื่องมือก่อนส่งเข้า context ของ Agent CLI ด้วย hooks | อ้างอิง ยังไม่ติดตั้ง · เก็บ logs ต้นฉบับและข้อผิดพลาดให้ครบ ตรวจ hooks ก่อนเปิดใช้; ผลประหยัดแตกต่างกันตามงาน · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
+| [claude-code-router](https://github.com/musistudio/claude-code-router) | กำหนดเส้นทางคำขอไปยังโมเดลหรือผู้ให้บริการต่าง ๆ ตามประเภทงาน | อ้างอิง ยังไม่ติดตั้ง · ตรวจการจัดเก็บข้อมูลยืนยันตัวตน ปลายทางข้อมูล ค่าใช้จ่าย และนโยบายก่อนใช้งาน · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
 
 ### AI Privacy & Security — ความเป็นส่วนตัวและการฝึกโมเดล
 
 | รายการ | นิยาม | แหล่งอ้างอิง |
 |---|---|---|
 | **AI Privacy & Training Opt-out Checklist** | ตรวจการอนุญาตใช้แชทเพื่อฝึก AI บนมือถือสำหรับ ChatGPT, Gemini และ Claude; คู่มือ ไม่ใช่ Skill ติดตั้ง | [OpenAI](https://help.openai.com/th-th/articles/7730893-data-controls-in-chatgpt) · [Gemini iOS](https://support.google.com/gemini/answer/13278892?co=GENIE.Platform%3DiOS&hl=en) · [Gemini Android](https://support.google.com/gemini/answer/13278892?co=GENIE.Platform%3DAndroid&hl=en) · [Anthropic](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings) · [คลิป Bot Please Me](https://www.youtube.com/shorts/AJg9bJdDWpM) |
+| **Snyk Agent Scan** | ตรวจความเสี่ยง Skill, MCP และ Agent configurations เช่น prompt injection และ supply chain; อ้างอิง ยังไม่ติดตั้ง · การสแกนอาจเปิด MCP หรือส่ง metadata และเนื้อหาไป API; ตรวจซอร์สแบบ static ก่อน และไม่ส่งข้อมูลจริงโดยไม่อนุมัติ | [ต้นทาง](https://github.com/snyk/agent-scan) · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
+| **NVIDIA SkillSpector** | ประเมินความเสี่ยงของ Skill ก่อนติดตั้งจากซอร์ส สิทธิ์ และพฤติกรรมที่น่าสงสัย; อ้างอิง ยังไม่ติดตั้ง · ตรวจผู้ให้บริการ LLM ที่ใช้วิเคราะห์ ตรวจซอร์สด้วยคนด้วย; คะแนนความเสี่ยงไม่ใช่หลักประกันความปลอดภัย | [ต้นทาง](https://github.com/NVIDIA/SkillSpector) · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
 
 - **ChatGPT:** Settings → Data Controls → ปิด Improve the model for everyone; ตรวจตัวเลือก Voice แยกหากมี
 - **Gemini:** Settings → Data & privacy → History → ปิดตัวเลือกใช้ Chat content รวมข้อความและไฟล์แนบ และ Audio/Gemini Live หากบัญชีแสดงตัวเลือกเหล่านี้ ตรวจ Keep Activity/History ตามคู่มือและเวอร์ชันแอป
@@ -578,6 +591,10 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 - รองรับการติดตั้งตาม README บน macOS และ shell; Windows native ยังไม่ยืนยัน อย่าใช้ `set ... all` กับคลังจริงก่อนสำรองข้อมูลและทดลองในโฟลเดอร์จำลอง เพราะ sync อาจแทนที่โฟลเดอร์สกิลเดิม และต้นทางระบุว่า uninstall ยังไม่ได้ทดสอบ
 - แนะนำเก็บเป็นแนวทางออกแบบก่อน ไม่เพิ่ม symlink หรือเปลี่ยนการตั้งค่า Agent จากคลังนี้
 
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [skills-janitor](https://github.com/khendzel/skills-janitor) | สำรวจ Skill, subagent และ MCP ที่ติดตั้ง หาองค์ประกอบซ้ำหรือไม่ใช้ และต้นทุนบริบท | อ้างอิง ยังไม่ติดตั้ง · เริ่มแบบอ่านอย่างเดียว ตรวจคำสั่ง /skill-doctor และ /doctor ที่มีใน Claude Code รุ่นใหม่; สำรองก่อนลบ · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
+
 <a id="knowledge-work-plugins"></a>
 ## Enterprise & Knowledge Work — งานองค์กรและ Claude Cowork
 
@@ -627,6 +644,11 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 
 - [Release Preflight](skills/release-preflight/SKILL.md) — **มีไฟล์ในคลัง** สำหรับตรวจซอร์สเชิงป้องกันและ smoke test ใน staging ที่ได้รับอนุญาต จาก [AI ฟรี EP.46](https://www.youtube.com/shorts/L2zrtkGWoGQ)
 - **อ้างอิงเครื่องมือ:** [Playwright MCP](https://github.com/microsoft/playwright-mcp) ทดสอบหน้าจอ · [Supabase MCP](https://supabase.com/docs/guides/ai-tools/mcp) ตรวจโปรเจกต์ทดสอบแบบอ่านอย่างเดียว · [safe-anything](https://github.com/erkamyaman/safe-anything) สแกนซอร์ส · [Context7](https://github.com/upstash/context7) เปิดเอกสารไลบรารี ไม่ได้เปิดหรือเชื่อม MCP จากคลังนี้
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [Promptfoo](https://github.com/promptfoo/promptfoo) | สร้างชุดประเมิน prompt, model และ agent รวมถึงการทดสอบความปลอดภัยในระบบที่ได้รับอนุญาต | อ้างอิง ยังไม่ติดตั้ง · ใช้ข้อมูลทดสอบสังเคราะห์ใน staging ของตนเอง ตรวจปลายทางข้อมูลและค่าใช้จ่าย · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
+| [Keploy](https://github.com/keploy/keploy) | สร้าง API integration tests และ mocks จาก request traces | อ้างอิง ยังไม่ติดตั้ง · ใช้เฉพาะสภาพแวดล้อมทดสอบ แยกข้อมูลจริงและปกปิดข้อมูลอ่อนไหวก่อนเก็บ traces · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
 
 <a id="creative"></a>
 ## เกม 2D และพิกเซลอาร์ต
