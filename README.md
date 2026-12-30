@@ -140,6 +140,7 @@ flowchart LR
   c6 --> n13["console-skill (11)"]:::r
   c6 --> n14["pixelcore · รอยืนยัน"]:::r
   c6 --> n15["awesome-gamedev-agent-skills (83)"]:::r
+  c6 --> clayengine["Clay Engine · Game engine 2D/3D แบบ code-first"]:::t
   root --> c7["สร้าง Game Assets"]
   c7 --> n16["pxl"]:::r
   c7 --> n17["vex"]:::r
@@ -665,6 +666,10 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 - เลือกตามงานจาก [สารบัญต้นทาง](https://github.com/gamedev-skills/awesome-gamedev-agent-skills#catalog): `router` เลือกสกิลตามเอนจินเดิม, `game-loop` ทำต้นแบบและทดสอบ, `game-docs` ดูแลเอกสารออกแบบ, `create-game-assets` จัดสไตล์ภาพ, `game-ai` ช่วยด้าน NPC และการหาเส้นทาง, `game-ui-ux` ดูแล HUD และ `performance-optimization` ช่วยวัดและปรับประสิทธิภาพ
 - สำหรับ RTS: เริ่มจาก GDD ที่ยืนยันแล้วและเลือกสกิลเฉพาะเอนจินที่โปรเจกต์ใช้จริง; การเล่นหลายคนและการทดสอบต้องมีกรณีตรวจเฉพาะโปรเจกต์ ไม่ถือว่าชุดนี้สร้างเกม RTS ให้เสร็จเอง คงข้อกำหนดเดิมและจำกัดรอบทดสอบก่อนใช้ Game Loop
 - วิธีอัปเดต: เก็บลิงก์ต้นทางและเลือกเฉพาะสกิลที่ผ่านการตรวจเมื่อจะใช้ ไม่เพิ่มปลั๊กอินหรือแก้การตั้งค่าโปรเจกต์จากคลังนี้
+
+| ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
+|---|---|---|
+| [Clay Engine](https://clayengine.com/) | เอนจินเกม Native 2D/3D แบบ code-first ให้ AI Agent ช่วยสร้างฉาก โมเดล แอนิเมชัน UI และ playtest; รองรับ Windows, macOS, Linux และ TypeScript ผ่าน API ของ Clay | อ้างอิง ยังไม่ติดตั้ง · ผู้พัฒนาระบุใช้ฟรีและไม่มีส่วนแบ่งยอดขาย แต่ตรวจ Terms และค่า AI แยกก่อนใช้งาน; เป็นเอนจินใหม่ ไม่รับประกันความเข้ากันได้กับโค้ด Three.js หรือโปรเจกต์เดิม ควรทดลองในโปรเจกต์แยก · [Docs](https://docs.clayengine.com/) · [Terms](https://clayengine.com/terms) · [คลิป Yo Lets AI](https://www.youtube.com/shorts/Yyk_dZDOkXY) |
 
 <a id="game-assets"></a>
 ### สร้าง Game Assets — ภาพ 2D/3D, วัสดุ และเสียง (uilianks)
