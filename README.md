@@ -58,6 +58,7 @@ flowchart LR
   sddguide --> sddkit["GitHub Spec Kit · constitution/spec/plan/tasks"]:::r
   sddguide --> sddopen["OpenSpec · proposal/specs/design/tasks"]:::r
   sddguide --> wrssixdocs["Six-Document Planning · PRD, TRD, App Flow, Design, Schema และ Plan"]:::r
+  sddguide --> wrsimprove["shadcn/improve · ตรวจ codebase และวางแผนปรับปรุง"]:::r
   c3 --> claude56guide["Claude Code 5.6 Playbook · แนวทางตั้งค่าและตรวจงาน"]:::r
   claude56guide --> claude56json["Claude 5.6 JSON Compatibility · ตรวจ schema, stop reason และ parse"]:::r
   c3 --> n7["Matt Pocock Skills (39)"]:::p
@@ -170,6 +171,7 @@ flowchart LR
   core --> impeccable["Impeccable · คุณภาพ UI/UX"]:::r
   root --> reels0["พัฒนาและจัดทีม Agent"]
   reels0 --> reel0n0["Agency Agents · บทบาทผู้เชี่ยวชาญหลายฝ่าย"]:::r
+  reels0 --> wrsagentnative["Agent-Native · Framework สำหรับ UI และ AI Agent"]:::r
   reels0 --> reel0n1["Agent Skills · วงจร spec/plan/build/test/review/ship"]:::r
   reels0 --> reel0n2["BMAD Method · วางแผน ออกแบบ และทดสอบระบบงานใหญ่"]:::r
   reels0 --> wrshermes["Hermes Agent · Memory, Skills และ Computer Use"]:::t
@@ -465,6 +467,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [GitHub Spec Kit](https://github.com/github/spec-kit) | ชุด CLI, workflow และสกิลสำหรับ constitution, specification, plan, tasks, implementation และตรวจผล; เหมาะกับการกำหนดกระบวนการและหลักฐานชัดเจน | อ้างอิง ยังไม่ติดตั้ง · [Ref Link](https://www.youtube.com/shorts/Lu6MnzUFfVA) |
 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | ชุด CLI และสกิลทำ specification แบบแบ่งราย change พร้อม proposal, specs, design และ tasks; ปรับแผนได้ก่อนลงมือและจัดเก็บการเปลี่ยนแปลงหลังตรวจเสร็จ | อ้างอิง ยังไม่ติดตั้ง · [Ref Link](https://www.youtube.com/shorts/Lu6MnzUFfVA) |
 | [Six-Document Planning Workflow](https://joojhome-ai.vercel.app/reels/six-docs/) | ก่อนเริ่มทำเว็บ ให้ร่าง PRD (ฟีเจอร์และเกณฑ์ตรวจรับ), Technical Requirements (เทคโนโลยีและเหตุผล), App Flow (เส้นทางผู้ใช้และกรณีผิดพลาด), Design Brief (สี ฟอนต์ เลย์เอาต์), Backend Schema (ข้อมูลและสิทธิ์), Implementation Plan (แผนลำดับงานและเกณฑ์เสร็จ) | แนวทาง Spec-Driven Development อ้างอิง · ติดป้ายข้อสมมติที่ต้องถามเจ้าของ ตรวจเอกสารให้สอดคล้องและอนุมัติก่อนเขียนโค้ด · [คลิปต้นทาง](https://www.facebook.com/reel/1459407955797344/) |
+| [shadcn/improve](https://github.com/shadcn/improve) | ให้โมเดลวิเคราะห์ codebase และสร้างแผน Markdown ใน plans/ พร้อมเกณฑ์ตรวจสอบและเงื่อนไขหยุด ส่งต่อให้ Agent อื่นดำเนินงาน; แยกการวางแผนจากการแก้โค้ด อนุมัติก่อน execute หรือสร้าง Issue | อ้างอิง · ยังไม่ติดตั้ง · [คู่มือ](https://github.com/shadcn/improve/blob/main/skills/improve/SKILL.md) · [Ref Link](https://www.facebook.com/share/r/19nncXFCNx/) |
 
 **แนะนำสำหรับ WRS Skill Hub:** เลือกเพียงหนึ่ง framework ต่อโปรเจกต์ ไม่ลงทั้งสองพร้อมกันโดยไม่มีเหตุผล; งานใหม่/งานที่ต้อง trace ข้อกำหนดชัดใช้ Spec Kit เป็นตัวเลือก, งานเดิมที่ปรับทีละฟีเจอร์พิจารณา OpenSpec. ใช้ร่วมกับ Matt Pocock Skills/Superpowers สำหรับแตกงานและ TDD, Task Observer สำหรับบทเรียน, Impeccable เฉพาะงาน UI, Release Preflight ก่อนปล่อย. ไม่แทนการอนุมัติ QA หรือการประเมินความเสี่ยง และไม่ติดตั้ง CLI, scripts, MCP, hooks, telemetry หรือเปลี่ยนโปรเจกต์จากการเพิ่มรายการอ้างอิงนี้. ตรวจคู่มือเวอร์ชันล่าสุดของต้นทางก่อนทดลองบน repo สำรอง.
 
@@ -498,6 +501,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
 |---|---|---|
 | [Agency Agents](https://github.com/msitarzewski/agency-agents) | บทบาทผู้เชี่ยวชาญหลายฝ่าย | ชุด Agent profiles · [Ref Link](https://www.facebook.com/reel/1630937184985779/) |
+| [Agent-Native](https://github.com/BuilderIO/agent-native) | Framework TypeScript/React ให้ UI และ AI Agent ใช้ Action, Data และ State ร่วมกัน กำหนดสิทธิ์และตรวจข้อมูลก่อนดำเนินการ; เหมาะศึกษาต้นแบบแอปที่ Agent ใช้งานได้ | อ้างอิง · ยังไม่ติดตั้ง · [คู่มือ](https://www.agent-native.com/docs/key-concepts/) · [Ref Link](https://www.facebook.com/share/r/1FczbzMT4V/) |
 | [Agent Skills](https://github.com/addyosmani/agent-skills) | วงจร spec/plan/build/test/review/ship | ชุด Skills · รอยืนยันตัวในคลิป |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent แบบ Open Source จาก Nous Research มี memory, skills และ Computer Use สำหรับควบคุมหน้าจอ เมาส์ และคีย์บอร์ดบน Windows, macOS, Linux | Agent runtime / เครื่องมือ · อ้างอิง ยังไม่ติดตั้ง · ค่าโมเดลขึ้นกับผู้ให้บริการ; ทดสอบในสภาพแวดล้อมแยก จำกัดสิทธิ์และเปิดการอนุมัติก่อนลงมือ · [Computer Use Docs](https://hermesagent.com/docs/user-guide/features/computer-use) · [คลิปโฟกัส AI](https://www.youtube.com/shorts/qQtWWj4UHzo) |
 | [Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) | Desktop Agent ของ OpenAI ช่วยดูหน้าจอและรับเสียงหรือข้อความ เพื่อทำงานผ่าน UI บนคอมพิวเตอร์ | อ้างอิง ยังไม่ติดตั้ง · สิทธิ์การใช้งานขึ้นกับบัญชี ภูมิภาค OS และแพ็กเกจ; โปรโมชัน Plus สำหรับบัญชีที่เข้าเงื่อนไข 1 ชั่วโมง/สัปดาห์ ถึง 3 ม.ค. 2570 เวลา 01:00 น. ไทย ตรวจเงื่อนไขล่าสุดก่อนใช้ เปิดสิทธิ์เฉพาะงานที่อนุญาต · [Holiday promo](https://help.openai.com/en/articles/20001753-skydive-holiday-promo) · [คลิป Readme 1st TH](https://www.youtube.com/shorts/xp3_KDsDfl8) |
