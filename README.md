@@ -54,6 +54,7 @@ flowchart LR
   c3 --> sddguide["Spec-Driven Development · สเปกก่อนเขียนโค้ด"]:::r
   sddguide --> sddkit["GitHub Spec Kit · constitution/spec/plan/tasks"]:::r
   sddguide --> sddopen["OpenSpec · proposal/specs/design/tasks"]:::r
+  sddguide --> wrssixdocs["Six-Document Planning · PRD, TRD, App Flow, Design, Schema และ Plan"]:::r
   c3 --> claude56guide["Claude Code 5.6 Playbook · แนวทางตั้งค่าและตรวจงาน"]:::r
   claude56guide --> claude56json["Claude 5.6 JSON Compatibility · ตรวจ schema, stop reason และ parse"]:::r
   c3 --> n7["Matt Pocock Skills (39)"]:::p
@@ -445,6 +446,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 |---|---|---|
 | [GitHub Spec Kit](https://github.com/github/spec-kit) | ชุด CLI, workflow และสกิลสำหรับ constitution, specification, plan, tasks, implementation และตรวจผล; เหมาะกับการกำหนดกระบวนการและหลักฐานชัดเจน | อ้างอิง ยังไม่ติดตั้ง |
 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | ชุด CLI และสกิลทำ specification แบบแบ่งราย change พร้อม proposal, specs, design และ tasks; ปรับแผนได้ก่อนลงมือและจัดเก็บการเปลี่ยนแปลงหลังตรวจเสร็จ | อ้างอิง ยังไม่ติดตั้ง |
+| [Six-Document Planning Workflow](https://joojhome-ai.vercel.app/reels/six-docs/) | ก่อนเริ่มทำเว็บ ให้ร่าง PRD (ฟีเจอร์และเกณฑ์ตรวจรับ), Technical Requirements (เทคโนโลยีและเหตุผล), App Flow (เส้นทางผู้ใช้และกรณีผิดพลาด), Design Brief (สี ฟอนต์ เลย์เอาต์), Backend Schema (ข้อมูลและสิทธิ์), Implementation Plan (แผนลำดับงานและเกณฑ์เสร็จ) | แนวทาง Spec-Driven Development อ้างอิง · ติดป้ายข้อสมมติที่ต้องถามเจ้าของ ตรวจเอกสารให้สอดคล้องและอนุมัติก่อนเขียนโค้ด · [คลิปต้นทาง](https://www.facebook.com/reel/1459407955797344/) |
 
 **แนะนำสำหรับ WRS Skill Hub:** เลือกเพียงหนึ่ง framework ต่อโปรเจกต์ ไม่ลงทั้งสองพร้อมกันโดยไม่มีเหตุผล; งานใหม่/งานที่ต้อง trace ข้อกำหนดชัดใช้ Spec Kit เป็นตัวเลือก, งานเดิมที่ปรับทีละฟีเจอร์พิจารณา OpenSpec. ใช้ร่วมกับ Matt Pocock Skills/Superpowers สำหรับแตกงานและ TDD, Task Observer สำหรับบทเรียน, Impeccable เฉพาะงาน UI, Release Preflight ก่อนปล่อย. ไม่แทนการอนุมัติ QA หรือการประเมินความเสี่ยง และไม่ติดตั้ง CLI, scripts, MCP, hooks, telemetry หรือเปลี่ยนโปรเจกต์จากการเพิ่มรายการอ้างอิงนี้. ตรวจคู่มือเวอร์ชันล่าสุดของต้นทางก่อนทดลองบน repo สำรอง.
 
