@@ -205,6 +205,13 @@ flowchart LR
   root --> reels4["สร้างสื่อและ UI"]
   reels4 --> reel4n0["VoiceStudio · สร้างเสียงพูดและถอดเสียงบนเครื่อง"]:::r
   reels4 --> wrsearshot["Earshot · วิเคราะห์เสียง ตรวจจังหวะ และสร้าง Sound Effects สำหรับเกมและวิดีโอ"]:::r
+  reels4 --> wrshuashumotion["huashu-motion · สร้างคลิปเปิดตัวสินค้าและเว็บด้วยแอนิเมชันจากโค้ด"]:::r
+  reels4 --> wrsrossarkmotion["rossark-motion · ทำ SVG มาสคอต ไอคอน โลโก้ และตัวละครให้เคลื่อนไหวใน React Native หรือ SwiftUI"]:::r
+  reels4 --> wrstakeone["take-one · เวิร์กโฟลว์สร้างคลิปจากบรีฟ ตั้งแต่บท ภาพ เสียง การตัดต่อ และรอบรีวิว"]:::r
+  reels4 --> wrsreanimate["reanimate · ศึกษาจังหวะและโครงสร้างแอนิเมชันจากสื่ออ้างอิงที่ได้รับอนุญาต และสร้างงาน HTML/GSAP พร้อมตรวจเฟรม"]:::r
+  reels4 --> wrsargo["Argo · สร้างวิดีโอเดโมเว็บแอปจาก Playwright พร้อมบันทึกจอ คำบรรยาย และเสียงพากย์"]:::r
+  reels4 --> wrsexplainroo["explainroo · สร้างวิดีโออธิบายและเดโมจากสคริปต์ มีเสียงบรรยาย จังหวะคำ และเรนเดอร์ MP4"]:::r
+  reels4 --> wrsvideodirector["video-director · แนวทางกำกับและตรวจคุณภาพวิดีโอแบบ code-rendered HTML/Canvas"]:::r
   reels4 --> reel4n1["HyperFrames · สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4"]:::r
   reels4 --> wrsmotiondesign["Motion Design · Timing, easing และ choreography"]:::r
   reels4 --> wrsremotion["Remotion Skills · วิดีโอจาก React แบบควบคุมเฟรม"]:::r
@@ -555,7 +562,14 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
 |---|---|---|
 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | สร้างเสียงพูดและถอดเสียงบนเครื่อง | แอป · ใช้เสียงที่ได้รับความยินยอมและตรวจสิทธิ์โมเดล |
-| [Earshot](https://github.com/Leonxlnx/earshot) | วิเคราะห์ไฟล์เสียง ตรวจจังหวะและความดังเทียบกับวิดีโอ สร้าง Sound Effects จากคำอธิบาย และออกแบบเสียงสำหรับ UI เกม และคลิป; ทำงานบน CPU ผ่าน CLI, MCP และ Claude Code plugin | เครื่องมือและ Skills อ้างอิง ยังไม่ติดตั้ง · ฟังก์ชันวิเคราะห์บางตัวต้องดาวน์โหลดโมเดลเพิ่ม; ใช้เสียงที่มีสิทธิ์และตรวจใบอนุญาตของ Asset · [คลิปต้นทาง](https://www.facebook.com/reel/1169649946030058/) |
+| [Earshot](https://github.com/Leonxlnx/earshot) | วิเคราะห์ไฟล์เสียง ตรวจจังหวะและความดังเทียบกับวิดีโอ สร้าง Sound Effects จากคำอธิบาย และออกแบบเสียงสำหรับ UI เกม และคลิป; ทำงานบน CPU ผ่าน CLI, MCP และ Claude Code plugin | เครื่องมือและ Skills อ้างอิง ยังไม่ติดตั้ง · ฟังก์ชันวิเคราะห์บางตัวต้องดาวน์โหลดโมเดลเพิ่ม; ใช้เสียงที่มีสิทธิ์และตรวจใบอนุญาตของ Asset · [คลิปต้นทาง](https://www.facebook.com/reel/1169649946030058/) · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
+| [huashu-motion](https://github.com/alchaincyf/huashu-motion) | สร้างคลิปเปิดตัวสินค้าและเว็บด้วยแอนิเมชันจากโค้ด | Skill อ้างอิง ยังไม่ติดตั้ง · ตรวจความถูกต้องของสินค้าและสิทธิ์ภาพ เสียง รวมถึงค่าเครื่องมือเสริม · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
+| [rossark-motion](https://github.com/rossark0/rossark-motion-skill) | ทำ SVG มาสคอต ไอคอน โลโก้ และตัวละครให้เคลื่อนไหวใน React Native หรือ SwiftUI | Skill อ้างอิง ยังไม่ติดตั้ง · ใช้ภาพที่มีสิทธิ์และวัดประสิทธิภาพบนอุปกรณ์จริง · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
+| [take-one](https://github.com/talsiach/take-one) | เวิร์กโฟลว์สร้างคลิปจากบรีฟ ตั้งแต่บท ภาพ เสียง การตัดต่อ และรอบรีวิว | Skill อ้างอิง ยังไม่ติดตั้ง · ให้เจ้าของตรวจบรีฟและผลลัพธ์ ตรวจสิทธิ์สื่อและค่าโมเดล · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
+| [reanimate](https://github.com/kunguma-vishnu/reanimate) | ศึกษาจังหวะและโครงสร้างแอนิเมชันจากสื่ออ้างอิงที่ได้รับอนุญาต และสร้างงาน HTML/GSAP พร้อมตรวจเฟรม | Skill อ้างอิง ยังไม่ติดตั้ง · ไม่คัดลอกงานหรือแอนิเมชันที่ไม่มีสิทธิ์; ใช้สื่อของตนเองหรือมีใบอนุญาต · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
+| [Argo](https://github.com/shreyaskarnik/argo) | สร้างวิดีโอเดโมเว็บแอปจาก Playwright พร้อมบันทึกจอ คำบรรยาย และเสียงพากย์ | Skill อ้างอิง ยังไม่ติดตั้ง · ใช้แอปที่ได้รับอนุญาตและข้อมูลจำลอง ไม่บันทึกข้อมูลลับ · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
+| [explainroo](https://github.com/vincentsch/explainroo) | สร้างวิดีโออธิบายและเดโมจากสคริปต์ มีเสียงบรรยาย จังหวะคำ และเรนเดอร์ MP4 | Skill อ้างอิง ยังไม่ติดตั้ง · ตรวจข้อเท็จจริง ภาษา สิทธิ์เสียงและสื่อ · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
+| [video-director](https://github.com/win4r/video-director) | แนวทางกำกับและตรวจคุณภาพวิดีโอแบบ code-rendered HTML/Canvas | Skill อ้างอิง ยังไม่ติดตั้ง · ใช้เกณฑ์คุณภาพ ตรวจตัวอย่างก่อนเรนเดอร์จริง · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก |
 | [Motion Design](https://github.com/LottieFiles/motion-design-skill) | หลัก timing, easing, choreography และ micro-interactions ใช้กับหลายไลบรารีแอนิเมชัน | Skill อ้างอิง · ตรวจความอ่านง่ายและ reduced motion · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
 | [Remotion Skills](https://github.com/remotion-dev/skills) | แนวทางสร้างวิดีโอจาก React แบบควบคุมเฟรม จังหวะ ข้อความและสื่อ | ชุด Skills อ้างอิง · ตรวจสิทธิ์สื่อและเงื่อนไข Remotion ก่อนใช้ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
