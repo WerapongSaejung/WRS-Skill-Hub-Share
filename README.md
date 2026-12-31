@@ -216,6 +216,16 @@ flowchart LR
   root --> extras1["ออกแบบ UI และเอกสาร"]
   extras1 --> extra1n0["Taste Skill · จัด art direction และตรวจเว็บให้มีเอกลักษณ์"]:::r
   extras1 --> wrsfrontenddesign["frontend-design · ออกแบบ UI สี ฟอนต์และเลย์เอาต์"]:::r
+  extras1 --> wrswondelaiux["Wondelai UX Design Skills (9) · รีวิว UI/UX อิงแนวคิดดีไซน์"]:::r
+  wrswondelaiux --> wrswondelaiux0["refactoring-ui · จัดลำดับสายตา ระยะห่าง สี และคอนทราสต์"]:::r
+  wrswondelaiux --> wrswondelaiux1["ux-heuristics · ตรวจการนำทางและลดภาระการตัดสินใจของผู้ใช้"]:::r
+  wrswondelaiux --> wrswondelaiux2["design-everyday-things · ตรวจความชัดเจนของการควบคุมและ feedback หลังใช้งาน"]:::r
+  wrswondelaiux --> wrswondelaiux3["hooked-ux · ทบทวนเหตุผลที่ผู้ใช้กลับมาใช้ โดยไม่ใช้รูปแบบบังคับหรือหลอกลวง"]:::r
+  wrswondelaiux --> wrswondelaiux4["microinteractions · ออกแบบสถานะและการตอบสนองของปุ่ม ฟอร์ม และการโหลด"]:::r
+  wrswondelaiux --> wrswondelaiux5["lean-ux · ตั้งสมมติฐาน ทดลองต้นแบบ และทบทวนข้อมูลผู้ใช้"]:::r
+  wrswondelaiux --> wrswondelaiux6["web-typography · ตรวจการอ่าน ฟอนต์ ขนาดตัวอักษร และลำดับหัวข้อ"]:::r
+  wrswondelaiux --> wrswondelaiux7["ios-hig-design · ทบทวนความสอดคล้องของ UI กับแนวทางแพลตฟอร์ม Apple"]:::r
+  wrswondelaiux --> wrswondelaiux8["steve-jobs-design-review · ทบทวนความเรียบง่าย ความสอดคล้อง และคุณค่าของผลิตภัณฑ์"]:::r
   extras1 --> extra1n1["UI UX Pro Max · เลือกสี ฟอนต์ layouts และ design system"]:::r
   extras1 --> extra1n2["Archify · สร้างไดอะแกรมแบบโต้ตอบจากคำอธิบาย"]:::r
   extras1 --> extra1n3["PPT Master · สร้าง PPTX ที่แก้ไขวัตถุได้จากเอกสาร"]:::r
@@ -561,6 +571,16 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 |---|---|---|
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | จัด art direction และตรวจเว็บให้มีเอกลักษณ์ | skill · ใช้คู่กับ CI และ Impeccable |
 | [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | สร้าง UI ที่มีเอกลักษณ์ด้วยระบบสี ฟอนต์ เลย์เอาต์และการทบทวนตาม brief | Skill ทางการของ Anthropic อ้างอิง · ใช้คู่ CI และ Impeccable · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
+| [Wondelai UX Design Skills (9)](https://github.com/wondelai/skills) | ชุดอ้างอิงการรีวิวเว็บและแอปจากแนวคิดดีไซน์ 9 แหล่งในคลิป; เลือกใช้คู่ Impeccable ตามงาน | ชุด Skills อ้างอิง ยังไม่ติดตั้ง · ตรวจสิทธิ์และใช้แนวคิด ไม่ทำสำเนาหนังสือ · [คลิปต้นทาง](https://www.facebook.com/reel/4263856577248708/) |
+| [Wondelai: refactoring-ui](https://github.com/wondelai/skills/tree/main/refactoring-ui) | จัดลำดับสายตา ระยะห่าง สี และคอนทราสต์ (แนวคิดจาก Refactoring UI) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility |
+| [Wondelai: ux-heuristics](https://github.com/wondelai/skills/tree/main/ux-heuristics) | ตรวจการนำทางและลดภาระการตัดสินใจของผู้ใช้ (แนวคิดจาก Don't Make Me Think) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility |
+| [Wondelai: design-everyday-things](https://github.com/wondelai/skills/tree/main/design-everyday-things) | ตรวจความชัดเจนของการควบคุมและ feedback หลังใช้งาน (แนวคิดจาก The Design of Everyday Things) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility |
+| [Wondelai: hooked-ux](https://github.com/wondelai/skills/tree/main/hooked-ux) | ทบทวนเหตุผลที่ผู้ใช้กลับมาใช้ โดยไม่ใช้รูปแบบบังคับหรือหลอกลวง (แนวคิดจาก Hooked) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility |
+| [Wondelai: microinteractions](https://github.com/wondelai/skills/tree/main/microinteractions) | ออกแบบสถานะและการตอบสนองของปุ่ม ฟอร์ม และการโหลด (แนวคิดจาก Microinteractions) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility |
+| [Wondelai: lean-ux](https://github.com/wondelai/skills/tree/main/lean-ux) | ตั้งสมมติฐาน ทดลองต้นแบบ และทบทวนข้อมูลผู้ใช้ (แนวคิดจาก Lean UX) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility |
+| [Wondelai: web-typography](https://github.com/wondelai/skills/tree/main/web-typography) | ตรวจการอ่าน ฟอนต์ ขนาดตัวอักษร และลำดับหัวข้อ (แนวคิดจาก On Web Typography) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility |
+| [Wondelai: ios-hig-design](https://github.com/wondelai/skills/tree/main/ios-hig-design) | ทบทวนความสอดคล้องของ UI กับแนวทางแพลตฟอร์ม Apple (แนวคิดจาก Apple Human Interface Guidelines) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility |
+| [Wondelai: steve-jobs-design-review](https://github.com/wondelai/skills/tree/main/steve-jobs-design-review) | ทบทวนความเรียบง่าย ความสอดคล้อง และคุณค่าของผลิตภัณฑ์ (แนวคิดจาก Steve Jobs Design Review) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | เลือกสี ฟอนต์ layouts และ design system | skill |
 | [Archify](https://github.com/tt-a1i/archify) | สร้างไดอะแกรมแบบโต้ตอบจากคำอธิบาย | skill · ตรวจความถูกต้องของแผนภาพ |
 | [PPT Master](https://github.com/hugohe3/ppt-master) | สร้าง PPTX ที่แก้ไขวัตถุได้จากเอกสาร | skill/workflow · ตรวจ dependencies และแม่แบบ CI |
