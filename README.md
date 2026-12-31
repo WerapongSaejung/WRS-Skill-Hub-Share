@@ -90,6 +90,11 @@ flowchart LR
   photog1 --> photog1n5["/fitnessposter · โปสเตอร์ฟิตเนส"]:::r
   root --> learningprompts["Learning & Visualization · Prompt สำหรับเรียนรู้"]
   learningprompts --> interactivelearn["/interactivevisualizelearning · แบบจำลองโต้ตอบ"]:::r
+  learningprompts --> wrsquizme["/quizme · สร้างข้อสอบฝึกทำ"]:::r
+  learningprompts --> wrsstickynote["/stickynote · สรุปโน้ตช่วยจำ"]:::r
+  learningprompts --> wrsquestionpredictor["/questionpredictor · คาดแนวข้อสอบ"]:::r
+  learningprompts --> wrsstorymode["/storymode · อธิบายเป็นเรื่องเล่า"]:::r
+  learningprompts --> wrsstudyguide["/studyguide · แผนอ่านหนังสือ"]:::r
   imageprompts --> photog2["Couple Photography"]
   photog2 --> photog2n0["Walking candid · คู่รักเดินแคนดิด"]:::r
   photog2 --> photog2n1["Digicam flash · ภาพแฟลชดิจิแคม"]:::r
@@ -442,6 +447,11 @@ flowchart LR
 **อ้างอิง Prompt ไม่ใช่ Skill ที่ติดตั้ง** · ที่มา [ลี่ลองให้ — Your Tech Mate](https://www.facebook.com/reel/2200478564235643/) · ตัวอย่าง Prompt เขียนขึ้นใหม่ ไม่รับรองว่าจะเรียนเร็วขึ้นตามตัวเลขที่คลิปกล่าว
 
 - `/interactivevisualizelearning` — เรียนรู้ด้วยภาพและตัวควบคุมแบบโต้ตอบ : อธิบาย [หัวข้อ] ตามระดับของผู้เรียน ทำภาพแผนผังหรือแบบจำลองที่ปรับตัวแปรได้ แสดงผลและเหตุผลเมื่อเปลี่ยนค่า แยกสมมติฐานจากข้อเท็จจริง ปิดด้วยคำถามทบทวน 3 ข้อ และเฉลยเมื่อผู้เรียนตอบ
+- `/quizme` — สร้างข้อสอบฝึกทำ: สร้างแบบทดสอบจาก [บทเรียน] ตามระดับผู้เรียนและจำนวนข้อที่ระบุ ให้ตอบก่อนเฉลยพร้อมอธิบายเหตุผล · [Ref Link](https://www.facebook.com/reel/1832100574611038/?fs=e&fs=e)
+- `/stickynote` — สรุปโน้ตช่วยจำ: สรุป [เนื้อหา] เป็นโน้ตสั้นแยกประเด็นสำคัญ คำจำกัดความ และตัวอย่าง ไม่ใส่ข้อมูลเกินต้นฉบับ · [Ref Link](https://www.facebook.com/reel/1832100574611038/?fs=e&fs=e)
+- `/questionpredictor` — คาดแนวข้อสอบ: จาก [ขอบเขตบทเรียน/ตัวอย่างข้อสอบที่ได้รับอนุญาต] สร้างแนวคำถามฝึกและเหตุผลที่ควรทบทวน ไม่อ้างว่าทำนายข้อสอบจริงได้ · [Ref Link](https://www.facebook.com/reel/1832100574611038/?fs=e&fs=e)
+- `/storymode` — อธิบายเป็นเรื่องเล่า: เปลี่ยน [หัวข้อ] เป็นเรื่องสั้นที่จำง่าย โดยแยกการเปรียบเทียบออกจากข้อเท็จจริงและตรวจความถูกต้อง · [Ref Link](https://www.facebook.com/reel/1832100574611038/?fs=e&fs=e)
+- `/studyguide` — แผนอ่านหนังสือ: จัดแผนตาม [วิชา/หัวข้อ/วันสอบ/เวลาว่าง] แบ่งเป้าหมายย่อย เวลาทบทวนและแบบทดสอบสั้น ปรับตามผลการเรียน · [Ref Link](https://www.facebook.com/reel/1832100574611038/?fs=e&fs=e)
 - `/blueprint` (มีใน [Image Prompt Recipes](#image-prompt-recipes) แล้ว) — ประยุกต์กับการเรียนรู้โดยขอแผนภาพขั้นตอน เช่น คู่มือประกอบคอมพิวเตอร์ ใช้ต้นฉบับที่เชื่อถือได้และตรวจข้อความกับลำดับขั้นตอนก่อนนำไปสอน
 
 <a id="api-integration"></a>
