@@ -208,6 +208,7 @@ flowchart LR
   reels4 --> reel4n2["Shaders · เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI"]:::r
   root --> extras0["งานเขียนและการตลาด"]
   extras0 --> extra0n0["Humanizer · เกลาภาษาให้กระชับเป็นธรรมชาติ"]:::r
+  extras0 --> wrsclaudepromptrecipes["Claude Prompt Recipes · วิจารณ์ตรงประเด็น สร้าง Artifact เกลาภาษา และลงลึก"]:::r
   extras0 --> extra0n1["Marketing Skills · SEO, CRO, copywriting และวัดผลการตลาด"]:::r
   extras0 --> wrssocialmedia["Social Media Skills (17) · งานเขียน ค้นคว้า และวิเคราะห์โพสต์"]:::r
   extras0 --> wrsyoutubestarter["YouTube Channel Starter Prompts · วางช่อง คลิป ปก และวิเคราะห์ผล"]:::r
@@ -548,6 +549,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
 |---|---|---|
 | [Humanizer](https://github.com/blader/humanizer) | เกลาภาษาให้กระชับเป็นธรรมชาติ | skill · รักษาข้อเท็จจริงและความหมาย |
+| [Claude Prompt Recipes](https://www.facebook.com/reel/1101554666044352/) | ตัวอย่างชื่อ Prompt 4 แบบจากคลิป: /godmode ขอคำวิจารณ์ตรงประเด็น, /artifact ขอสร้างงานโต้ตอบ, /ghost เกลาภาษาเป็นธรรมชาติ, /L99 ขอวิเคราะห์เชิงลึก | Prompt อ้างอิง ไม่ใช่คำสั่งลับหรือโหมดพิเศษทางการ; ไม่ปลดข้อจำกัด ไม่รับประกันความถูกต้องหรือการผ่านเครื่องมือตรวจ AI · ข้อ 5 ไม่เปิดเผย ไม่แต่งเติม · [คู่มือ Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) |
 | [Marketing Skills](https://github.com/coreyhaines31/marketingskills) | SEO, CRO, copywriting และวัดผลการตลาด | ชุด skills |
 | [Social Media Skills (17)](https://github.com/charlie947/social-media-skills) | ชุด 17 Skills ของ Charlie Hills สำหรับ Voice Builder, ร่างโพสต์ LinkedIn, ค้นคว้าหัวข้อ, วิเคราะห์ผล, สคริปต์ Reel และ Prompt ภาพ | ชุด Skills อ้างอิง · ใช้เฉพาะตัวอย่างงานเขียนและข้อมูลที่เจ้าของอนุญาต ตรวจข้อเท็จจริงก่อนเผยแพร่ · [คลิปต้นทาง](https://www.facebook.com/reel/1135126372317931/) |
 | [YouTube Channel Starter Prompts](https://school.ii23.dev/articles/claude-channel-starter-prompts) | แนวทาง 5 ขั้น: เลือกหัวข้อช่อง วาง 30 ไอเดียคลิป ร่างสคริปต์ ออกแบบปก และทบทวนยอดวิว/Retention จากข้อมูลจริงหลังเผยแพร่ | Prompt Workflow อ้างอิง ไม่ใช่ Skill ติดตั้ง · ตรวจความต้องการตลาดและข้อเท็จจริง ใช้ตัวเลขจริง ไม่สรุปจากตัวอย่างน้อย |
