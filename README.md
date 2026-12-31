@@ -208,6 +208,7 @@ flowchart LR
   reels4 --> wrsmanim["Manim Skill · กราฟและสมการเคลื่อนไหว"]:::r
   reels4 --> wrsmcpblender["MCP for Blender · ควบคุมงานโมเดลและฉาก 3D"]:::t
   reels4 --> wrsexplainervideo["Explainer Video · สร้างวิดีโออธิบาย 2D/3D จากโค้ดและเรนเดอร์ MP4"]:::r
+  reels4 --> wrslemoopuscar["Lemo-Opuscar · 99 สไตล์วิดีโอจากโค้ด"]:::r
   reels4 --> wrsvideoedit["Claude Video Editing · ตัวอย่างคำสั่งตัดต่อวิดีโอ 5 แบบ"]:::r
   reels4 --> reel4n2["Shaders · เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI"]:::r
   root --> extras0["งานเขียนและการตลาด"]
@@ -554,6 +555,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [Manim Skill](https://github.com/Yusuke710/manim-skill) | สร้างวิดีโออธิบายคณิตศาสตร์ กราฟ สมการ และอัลกอริทึมด้วย Manim พร้อมซับ/เสียงพูดที่เลือกได้ | Skill อ้างอิง · ต้องเตรียม Python และ dependencies; ใช้เสียงที่มีสิทธิ์ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
 | [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | MCP เชื่อม Claude Code หรือ Codex กับ Blender เพื่อช่วยสร้างโมเดล จัดฉาก แสง วัสดุ และตรวจภาพเรนเดอร์ | อ้างอิง ยังไม่ติดตั้ง · เป็นเครื่องมือของชุมชน ไม่ใช่ของ Blender Foundation; ตรวจสิทธิ์การแก้ไฟล์และการเชื่อมต่อก่อนใช้ · [คลิปต้นทาง](https://www.facebook.com/reel/1508463991431370/) · [คู่มือจากคลิป](https://store.heyjune.dev/posts/free-animation-tools) |
 | [Explainer Video](https://github.com/doorlessai/explainer-video) | สร้างวิดีโออธิบาย 2D/3D ด้วย Three.js/WebGL/Canvas จากโค้ดแก้ไขได้ มีเทมเพลต 132 แบบ ณ เวลาตรวจสอบ และเรนเดอร์ MP4 บนเครื่อง | skill อ้างอิง · ต้องมี Node.js, Python, FFmpeg, Chrome; ตรวจสิทธิ์สื่อและค่าใช้จ่ายบริการเสริม · [คลิปต้นทาง](https://youtube.com/shorts/LQOncCF5cxI) |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | คลังสไตล์สร้างวิดีโอด้วยโค้ดสำหรับ Claude Code มี 99 รูปแบบใน 15 หมวด ณ เวลาตรวจสอบ พร้อมตัวอย่างและคู่มือแต่ละสไตล์ | อ้างอิง ยังไม่ติดตั้ง · ตรวจเงื่อนไข CC BY-NC 4.0 สำหรับคู่มือและสไตล์ รวมถึงสิทธิ์ของภาพ เสียง และสื่อที่ใช้; ไม่คัดลอกทั้งชุด · [Gallery ภาษาอังกฤษ](https://lemomo-ai.github.io/lemo-opuscar/) · [คลิปต้นทาง](https://www.facebook.com/reel/964418526495437/) |
 | [Claude Video Editing Prompt Recipes](https://www.facebook.com/reel/29560348243648480/) | ชุดตัวอย่างคำสั่ง 5 แบบ: /despace ตัดช่วงเงียบ, /captions ใส่ซับ, /animations ใส่แอนิเมชัน, /zooms ซูม, /colorgrade ปรับสี | prompt อ้างอิงจาก Qi AI & Tech · ไม่ยืนยันว่าเป็น Skill หรือคำสั่งที่ติดตั้งได้จริง; ชุดเพิ่มเติมจากผู้สร้างยังไม่ได้รับ |
 | [Shaders](https://github.com/shader-effects-inc/shaders) | เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI | library/skill · ตรวจ compatibility และ performance |
 
