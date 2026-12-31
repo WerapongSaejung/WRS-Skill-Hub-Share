@@ -156,6 +156,7 @@ flowchart LR
   c10 --> n23["Skill Hub · อ้างอิง / archived"]:::r
   c10 --> skillsjanitor["skills-janitor · ตรวจ Skill ซ้ำและไม่ใช้"]:::t
   c10 --> wrsaitmpl["Claude Code Templates (AITMPL) · ค้นหา Skills, Agents, Hooks และ MCP"]:::r
+  c10 --> wrsskillcreator["skill-creator · สร้าง ทดสอบ และปรับปรุง Skill"]:::r
   root --> c11["งานองค์กรและ Cowork"]
   c11 --> n24["Knowledge Work Plugins"]:::r
   root --> core["Core Skills · ทุกโปรเจกต์"]
@@ -198,14 +199,21 @@ flowchart LR
   reels4 --> reel4n0["VoiceStudio · สร้างเสียงพูดและถอดเสียงบนเครื่อง"]:::r
   reels4 --> wrsearshot["Earshot · วิเคราะห์เสียง ตรวจจังหวะ และสร้าง Sound Effects สำหรับเกมและวิดีโอ"]:::r
   reels4 --> reel4n1["HyperFrames · สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4"]:::r
+  reels4 --> wrsmotiondesign["Motion Design · Timing, easing และ choreography"]:::r
+  reels4 --> wrsremotion["Remotion Skills · วิดีโอจาก React แบบควบคุมเฟรม"]:::r
+  reels4 --> wrsgsap["GSAP Skills · Timeline และแอนิเมชันเว็บ"]:::r
+  reels4 --> wrsmanim["Manim Skill · กราฟและสมการเคลื่อนไหว"]:::r
   reels4 --> wrsexplainervideo["Explainer Video · สร้างวิดีโออธิบาย 2D/3D จากโค้ดและเรนเดอร์ MP4"]:::r
   reels4 --> wrsvideoedit["Claude Video Editing · ตัวอย่างคำสั่งตัดต่อวิดีโอ 5 แบบ"]:::r
   reels4 --> reel4n2["Shaders · เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI"]:::r
   root --> extras0["งานเขียนและการตลาด"]
   extras0 --> extra0n0["Humanizer · เกลาภาษาให้กระชับเป็นธรรมชาติ"]:::r
   extras0 --> extra0n1["Marketing Skills · SEO, CRO, copywriting และวัดผลการตลาด"]:::r
+  extras0 --> wrssocialmedia["Social Media Skills (17) · งานเขียน ค้นคว้า และวิเคราะห์โพสต์"]:::r
+  extras0 --> wrsyoutubestarter["YouTube Channel Starter Prompts · วางช่อง คลิป ปก และวิเคราะห์ผล"]:::r
   root --> extras1["ออกแบบ UI และเอกสาร"]
   extras1 --> extra1n0["Taste Skill · จัด art direction และตรวจเว็บให้มีเอกลักษณ์"]:::r
+  extras1 --> wrsfrontenddesign["frontend-design · ออกแบบ UI สี ฟอนต์และเลย์เอาต์"]:::r
   extras1 --> extra1n1["UI UX Pro Max · เลือกสี ฟอนต์ layouts และ design system"]:::r
   extras1 --> extra1n2["Archify · สร้างไดอะแกรมแบบโต้ตอบจากคำอธิบาย"]:::r
   extras1 --> extra1n3["PPT Master · สร้าง PPTX ที่แก้ไขวัตถุได้จากเอกสาร"]:::r
@@ -523,6 +531,10 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | สร้างเสียงพูดและถอดเสียงบนเครื่อง | แอป · ใช้เสียงที่ได้รับความยินยอมและตรวจสิทธิ์โมเดล |
 | [Earshot](https://github.com/Leonxlnx/earshot) | วิเคราะห์ไฟล์เสียง ตรวจจังหวะและความดังเทียบกับวิดีโอ สร้าง Sound Effects จากคำอธิบาย และออกแบบเสียงสำหรับ UI เกม และคลิป; ทำงานบน CPU ผ่าน CLI, MCP และ Claude Code plugin | เครื่องมือและ Skills อ้างอิง ยังไม่ติดตั้ง · ฟังก์ชันวิเคราะห์บางตัวต้องดาวน์โหลดโมเดลเพิ่ม; ใช้เสียงที่มีสิทธิ์และตรวจใบอนุญาตของ Asset · [คลิปต้นทาง](https://www.facebook.com/reel/1169649946030058/) |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก |
+| [Motion Design](https://github.com/LottieFiles/motion-design-skill) | หลัก timing, easing, choreography และ micro-interactions ใช้กับหลายไลบรารีแอนิเมชัน | Skill อ้างอิง · ตรวจความอ่านง่ายและ reduced motion · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
+| [Remotion Skills](https://github.com/remotion-dev/skills) | แนวทางสร้างวิดีโอจาก React แบบควบคุมเฟรม จังหวะ ข้อความและสื่อ | ชุด Skills อ้างอิง · ตรวจสิทธิ์สื่อและเงื่อนไข Remotion ก่อนใช้ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
+| [GSAP Skills](https://github.com/greensock/gsap-skills) | หลักการแอนิเมชัน JavaScript ด้วย timeline, easing, ScrollTrigger และปลั๊กอิน | ชุด Skills ทางการอ้างอิง · ตรวจความเข้ากันได้และประสิทธิภาพ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
+| [Manim Skill](https://github.com/Yusuke710/manim-skill) | สร้างวิดีโออธิบายคณิตศาสตร์ กราฟ สมการ และอัลกอริทึมด้วย Manim พร้อมซับ/เสียงพูดที่เลือกได้ | Skill อ้างอิง · ต้องเตรียม Python และ dependencies; ใช้เสียงที่มีสิทธิ์ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
 | [Explainer Video](https://github.com/doorlessai/explainer-video) | สร้างวิดีโออธิบาย 2D/3D ด้วย Three.js/WebGL/Canvas จากโค้ดแก้ไขได้ มีเทมเพลต 132 แบบ ณ เวลาตรวจสอบ และเรนเดอร์ MP4 บนเครื่อง | skill อ้างอิง · ต้องมี Node.js, Python, FFmpeg, Chrome; ตรวจสิทธิ์สื่อและค่าใช้จ่ายบริการเสริม · [คลิปต้นทาง](https://youtube.com/shorts/LQOncCF5cxI) |
 | [Claude Video Editing Prompt Recipes](https://www.facebook.com/reel/29560348243648480/) | ชุดตัวอย่างคำสั่ง 5 แบบ: /despace ตัดช่วงเงียบ, /captions ใส่ซับ, /animations ใส่แอนิเมชัน, /zooms ซูม, /colorgrade ปรับสี | prompt อ้างอิงจาก Qi AI & Tech · ไม่ยืนยันว่าเป็น Skill หรือคำสั่งที่ติดตั้งได้จริง; ชุดเพิ่มเติมจากผู้สร้างยังไม่ได้รับ |
 | [Shaders](https://github.com/shader-effects-inc/shaders) | เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI | library/skill · ตรวจ compatibility และ performance |
@@ -537,12 +549,15 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 |---|---|---|
 | [Humanizer](https://github.com/blader/humanizer) | เกลาภาษาให้กระชับเป็นธรรมชาติ | skill · รักษาข้อเท็จจริงและความหมาย |
 | [Marketing Skills](https://github.com/coreyhaines31/marketingskills) | SEO, CRO, copywriting และวัดผลการตลาด | ชุด skills |
+| [Social Media Skills (17)](https://github.com/charlie947/social-media-skills) | ชุด 17 Skills ของ Charlie Hills สำหรับ Voice Builder, ร่างโพสต์ LinkedIn, ค้นคว้าหัวข้อ, วิเคราะห์ผล, สคริปต์ Reel และ Prompt ภาพ | ชุด Skills อ้างอิง · ใช้เฉพาะตัวอย่างงานเขียนและข้อมูลที่เจ้าของอนุญาต ตรวจข้อเท็จจริงก่อนเผยแพร่ · [คลิปต้นทาง](https://www.facebook.com/reel/1135126372317931/) |
+| [YouTube Channel Starter Prompts](https://school.ii23.dev/articles/claude-channel-starter-prompts) | แนวทาง 5 ขั้น: เลือกหัวข้อช่อง วาง 30 ไอเดียคลิป ร่างสคริปต์ ออกแบบปก และทบทวนยอดวิว/Retention จากข้อมูลจริงหลังเผยแพร่ | Prompt Workflow อ้างอิง ไม่ใช่ Skill ติดตั้ง · ตรวจความต้องการตลาดและข้อเท็จจริง ใช้ตัวเลขจริง ไม่สรุปจากตัวอย่างน้อย |
 
 ### ออกแบบ UI และเอกสาร
 
 | ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
 |---|---|---|
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | จัด art direction และตรวจเว็บให้มีเอกลักษณ์ | skill · ใช้คู่กับ CI และ Impeccable |
+| [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | สร้าง UI ที่มีเอกลักษณ์ด้วยระบบสี ฟอนต์ เลย์เอาต์และการทบทวนตาม brief | Skill ทางการของ Anthropic อ้างอิง · ใช้คู่ CI และ Impeccable · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | เลือกสี ฟอนต์ layouts และ design system | skill |
 | [Archify](https://github.com/tt-a1i/archify) | สร้างไดอะแกรมแบบโต้ตอบจากคำอธิบาย | skill · ตรวจความถูกต้องของแผนภาพ |
 | [PPT Master](https://github.com/hugohe3/ppt-master) | สร้าง PPTX ที่แก้ไขวัตถุได้จากเอกสาร | skill/workflow · ตรวจ dependencies และแม่แบบ CI |
@@ -616,6 +631,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 |---|---|---|
 | [skills-janitor](https://github.com/khendzel/skills-janitor) | สำรวจ Skill, subagent และ MCP ที่ติดตั้ง หาองค์ประกอบซ้ำหรือไม่ใช้ และต้นทุนบริบท | อ้างอิง ยังไม่ติดตั้ง · เริ่มแบบอ่านอย่างเดียว ตรวจคำสั่ง /skill-doctor และ /doctor ที่มีใน Claude Code รุ่นใหม่; สำรองก่อนลบ · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
 | [Claude Code Templates (AITMPL)](https://www.aitmpl.com/) | สารบัญ Open Source สำหรับค้นหา Skills, Subagents, Commands, Hooks, MCP และ Settings ของ Claude Code; ตรวจดูไฟล์ก่อนเลือกติดตั้ง | แหล่งค้นหาและ CLI อ้างอิง ยังไม่ติดตั้ง · ตรวจซอร์ส สิทธิ์ และผลกระทบต่อการตั้งค่าก่อนใช้ · [GitHub](https://github.com/davila7/claude-code-templates) · [คลิปต้นทาง](https://www.facebook.com/reel/1510185614282417/) |
+| [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | สร้าง ปรับปรุง ทดสอบ และประเมิน Skill รวมถึงความแม่นยำในการเรียกใช้ | Skill ทางการของ Anthropic อ้างอิง · ทบทวนผลทดสอบก่อนนำไปใช้จริง · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
 
 <a id="knowledge-work-plugins"></a>
 ## Enterprise & Knowledge Work — งานองค์กรและ Claude Cowork
