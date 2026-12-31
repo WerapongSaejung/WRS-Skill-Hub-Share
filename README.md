@@ -177,6 +177,7 @@ flowchart LR
   privacyhub --> wrsprivacy["AI Privacy & Training Opt-out Checklist · ChatGPT, Gemini, Claude"]:::r
   privacyhub --> snykagentscan["Snyk Agent Scan · ตรวจความเสี่ยง Skill และ MCP"]:::t
   privacyhub --> nvidiaskillspector["NVIDIA SkillSpector · ประเมินความเสี่ยง Skill ก่อนติดตั้ง"]:::t
+  privacyhub --> wrsdarkmoon["DarkMoon · เครื่องมือประเมินความปลอดภัยด้วย AI สำหรับระบบที่ได้รับอนุญาต"]:::t
   root --> reels2["ทำความเข้าใจโค้ดและไดอะแกรม"]
   reels2 --> reel2n0["Graphify · สร้างกราฟความสัมพันธ์ของโค้ดและเอกสาร"]:::r
   reels2 --> reel2n1["Understand Anything · สำรวจ codebase ผ่าน knowledge graph"]:::r
@@ -192,6 +193,7 @@ flowchart LR
   reels4 --> reel4n0["VoiceStudio · สร้างเสียงพูดและถอดเสียงบนเครื่อง"]:::r
   reels4 --> reel4n1["HyperFrames · สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4"]:::r
   reels4 --> wrsexplainervideo["Explainer Video · สร้างวิดีโออธิบาย 2D/3D จากโค้ดและเรนเดอร์ MP4"]:::r
+  reels4 --> wrsvideoedit["Claude Video Editing · ตัวอย่างคำสั่งตัดต่อวิดีโอ 5 แบบ"]:::r
   reels4 --> reel4n2["Shaders · เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI"]:::r
   root --> extras0["งานเขียนและการตลาด"]
   extras0 --> extra0n0["Humanizer · เกลาภาษาให้กระชับเป็นธรรมชาติ"]:::r
@@ -474,6 +476,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | **AI Privacy & Training Opt-out Checklist** | ตรวจการอนุญาตใช้แชทเพื่อฝึก AI บนมือถือสำหรับ ChatGPT, Gemini และ Claude; คู่มือ ไม่ใช่ Skill ติดตั้ง | [OpenAI](https://help.openai.com/th-th/articles/7730893-data-controls-in-chatgpt) · [Gemini iOS](https://support.google.com/gemini/answer/13278892?co=GENIE.Platform%3DiOS&hl=en) · [Gemini Android](https://support.google.com/gemini/answer/13278892?co=GENIE.Platform%3DAndroid&hl=en) · [Anthropic](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings) · [คลิป Bot Please Me](https://www.youtube.com/shorts/AJg9bJdDWpM) |
 | **Snyk Agent Scan** | ตรวจความเสี่ยง Skill, MCP และ Agent configurations เช่น prompt injection และ supply chain; อ้างอิง ยังไม่ติดตั้ง · การสแกนอาจเปิด MCP หรือส่ง metadata และเนื้อหาไป API; ตรวจซอร์สแบบ static ก่อน และไม่ส่งข้อมูลจริงโดยไม่อนุมัติ | [ต้นทาง](https://github.com/snyk/agent-scan) · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
 | **NVIDIA SkillSpector** | ประเมินความเสี่ยงของ Skill ก่อนติดตั้งจากซอร์ส สิทธิ์ และพฤติกรรมที่น่าสงสัย; อ้างอิง ยังไม่ติดตั้ง · ตรวจผู้ให้บริการ LLM ที่ใช้วิเคราะห์ ตรวจซอร์สด้วยคนด้วย; คะแนนความเสี่ยงไม่ใช่หลักประกันความปลอดภัย | [ต้นทาง](https://github.com/NVIDIA/SkillSpector) · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
+| **DarkMoon** | แพลตฟอร์มประเมินความปลอดภัยแบบอัตโนมัติด้วย AI 50 agents; เครื่องมืออ้างอิง ไม่ติดตั้งหรือรัน · ใช้เฉพาะระบบที่มีสิทธิ์และขอบเขตอนุญาตเป็นลายลักษณ์อักษร ในสภาพแวดล้อมทดสอบแยก; ตรวจความเสี่ยงและสัญญาอนุญาต AGPL-3.0 ก่อนใช้ | [ต้นทาง](https://github.com/ASCIT31/Dark-Moon) · [คลิปต้นทาง](https://www.facebook.com/reel/2170280513584178/) |
 
 - **ChatGPT:** Settings → Data Controls → ปิด Improve the model for everyone; ตรวจตัวเลือก Voice แยกหากมี
 - **Gemini:** Settings → Data & privacy → History → ปิดตัวเลือกใช้ Chat content รวมข้อความและไฟล์แนบ และ Audio/Gemini Live หากบัญชีแสดงตัวเลือกเหล่านี้ ตรวจ Keep Activity/History ตามคู่มือและเวอร์ชันแอป
@@ -511,6 +514,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | สร้างเสียงพูดและถอดเสียงบนเครื่อง | แอป · ใช้เสียงที่ได้รับความยินยอมและตรวจสิทธิ์โมเดล |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก |
 | [Explainer Video](https://github.com/doorlessai/explainer-video) | สร้างวิดีโออธิบาย 2D/3D ด้วย Three.js/WebGL/Canvas จากโค้ดแก้ไขได้ มีเทมเพลต 132 แบบ ณ เวลาตรวจสอบ และเรนเดอร์ MP4 บนเครื่อง | skill อ้างอิง · ต้องมี Node.js, Python, FFmpeg, Chrome; ตรวจสิทธิ์สื่อและค่าใช้จ่ายบริการเสริม · [คลิปต้นทาง](https://youtube.com/shorts/LQOncCF5cxI) |
+| [Claude Video Editing Prompt Recipes](https://www.facebook.com/reel/29560348243648480/) | ชุดตัวอย่างคำสั่ง 5 แบบ: /despace ตัดช่วงเงียบ, /captions ใส่ซับ, /animations ใส่แอนิเมชัน, /zooms ซูม, /colorgrade ปรับสี | prompt อ้างอิงจาก Qi AI & Tech · ไม่ยืนยันว่าเป็น Skill หรือคำสั่งที่ติดตั้งได้จริง; ชุดเพิ่มเติมจากผู้สร้างยังไม่ได้รับ |
 | [Shaders](https://github.com/shader-effects-inc/shaders) | เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI | library/skill · ตรวจ compatibility และ performance |
 
 รายการเดิมที่พบซ้ำ: [Matt Pocock Skills, Ponytail, Caveman](#development) ไม่เพิ่มซ้ำ · Agent Skills ของ Addy Osmani เป็นแหล่งที่ตรงกับคำอธิบาย แต่ยังไม่เห็นชื่อเจ้าของในคลิป จึงติดป้ายรอยืนยัน
