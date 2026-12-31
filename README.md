@@ -154,6 +154,7 @@ flowchart LR
   root --> c10["จัดการและ Sync สกิล"]
   c10 --> n23["Skill Hub · อ้างอิง / archived"]:::r
   c10 --> skillsjanitor["skills-janitor · ตรวจ Skill ซ้ำและไม่ใช้"]:::t
+  c10 --> wrsaitmpl["Claude Code Templates (AITMPL) · ค้นหา Skills, Agents, Hooks และ MCP"]:::r
   root --> c11["งานองค์กรและ Cowork"]
   c11 --> n24["Knowledge Work Plugins"]:::r
   root --> core["Core Skills · ทุกโปรเจกต์"]
@@ -605,6 +606,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
 |---|---|---|
 | [skills-janitor](https://github.com/khendzel/skills-janitor) | สำรวจ Skill, subagent และ MCP ที่ติดตั้ง หาองค์ประกอบซ้ำหรือไม่ใช้ และต้นทุนบริบท | อ้างอิง ยังไม่ติดตั้ง · เริ่มแบบอ่านอย่างเดียว ตรวจคำสั่ง /skill-doctor และ /doctor ที่มีใน Claude Code รุ่นใหม่; สำรองก่อนลบ · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
+| [Claude Code Templates (AITMPL)](https://www.aitmpl.com/) | สารบัญ Open Source สำหรับค้นหา Skills, Subagents, Commands, Hooks, MCP และ Settings ของ Claude Code; ตรวจดูไฟล์ก่อนเลือกติดตั้ง | แหล่งค้นหาและ CLI อ้างอิง ยังไม่ติดตั้ง · ตรวจซอร์ส สิทธิ์ และผลกระทบต่อการตั้งค่าก่อนใช้ · [GitHub](https://github.com/davila7/claude-code-templates) · [คลิปต้นทาง](https://www.facebook.com/reel/1510185614282417/) |
 
 <a id="knowledge-work-plugins"></a>
 ## Enterprise & Knowledge Work — งานองค์กรและ Claude Cowork
