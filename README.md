@@ -46,7 +46,7 @@ flowchart LR
   c1 --> n1["explain-app-source"]:::f
   root --> c2["ตรวจแอปก่อนปล่อย"]
   c2 --> n2["release-preflight"]:::f
-  c2 --> n3["Playwright MCP"]:::t
+  c2 --> n3["Playwright MCP / Playwright · ทดสอบเว็บและบันทึกเดโม"]:::t
   c2 --> n4["Supabase MCP"]:::t
   c2 --> n5["safe-anything"]:::t
   c2 --> n6["Context7"]:::t
@@ -219,6 +219,8 @@ flowchart LR
   reels4 --> wrsremotion["Remotion Skills · วิดีโอจาก React แบบควบคุมเฟรม"]:::r
   reels4 --> wrsgsap["GSAP Skills · Timeline และแอนิเมชันเว็บ"]:::r
   reels4 --> wrsmanim["Manim Skill · กราฟและสมการเคลื่อนไหว"]:::r
+  reels4 --> wrsffmpeg["FFmpeg · ตัดต่อและเรนเดอร์ไฟล์วิดีโอ"]:::t
+  reels4 --> wrsmoviepy["MoviePy · ตัดต่อวิดีโอด้วย Python"]:::t
   reels4 --> wrsmcpblender["MCP for Blender · ควบคุมงานโมเดลและฉาก 3D"]:::t
   reels4 --> wrsnueahouse["Nuea AI Blender House Skill · โมเดลบ้าน 3D ใน Blender"]:::r
   reels4 --> wrscadcraft["CADCraft · เขียนแบบ CAD ด้วย AI"]:::r
@@ -578,9 +580,11 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [video-director](https://github.com/win4r/video-director) | แนวทางกำกับและตรวจคุณภาพวิดีโอแบบ code-rendered HTML/Canvas | Skill อ้างอิง ยังไม่ติดตั้ง · ใช้เกณฑ์คุณภาพ ตรวจตัวอย่างก่อนเรนเดอร์จริง · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก |
 | [Motion Design](https://github.com/LottieFiles/motion-design-skill) | หลัก timing, easing, choreography และ micro-interactions ใช้กับหลายไลบรารีแอนิเมชัน | Skill อ้างอิง · ตรวจความอ่านง่ายและ reduced motion · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
-| [Remotion Skills](https://github.com/remotion-dev/skills) | แนวทางสร้างวิดีโอจาก React แบบควบคุมเฟรม จังหวะ ข้อความและสื่อ | ชุด Skills อ้างอิง · ตรวจสิทธิ์สื่อและเงื่อนไข Remotion ก่อนใช้ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
-| [GSAP Skills](https://github.com/greensock/gsap-skills) | หลักการแอนิเมชัน JavaScript ด้วย timeline, easing, ScrollTrigger และปลั๊กอิน | ชุด Skills ทางการอ้างอิง · ตรวจความเข้ากันได้และประสิทธิภาพ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
-| [Manim Skill](https://github.com/Yusuke710/manim-skill) | สร้างวิดีโออธิบายคณิตศาสตร์ กราฟ สมการ และอัลกอริทึมด้วย Manim พร้อมซับ/เสียงพูดที่เลือกได้ | Skill อ้างอิง · ต้องเตรียม Python และ dependencies; ใช้เสียงที่มีสิทธิ์ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
+| [Remotion Skills](https://github.com/remotion-dev/skills) | แนวทางสร้างวิดีโอจาก React แบบควบคุมเฟรม จังหวะ ข้อความและสื่อ | ชุด Skills อ้างอิง · ตรวจสิทธิ์สื่อและเงื่อนไข Remotion ก่อนใช้ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) · [Ref Link](https://www.facebook.com/reel/29501601579471516/?fs=e&fs=e) |
+| [GSAP Skills](https://github.com/greensock/gsap-skills) | หลักการแอนิเมชัน JavaScript ด้วย timeline, easing, ScrollTrigger และปลั๊กอิน | ชุด Skills ทางการอ้างอิง · ตรวจความเข้ากันได้และประสิทธิภาพ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) · [Ref Link](https://www.facebook.com/reel/29501601579471516/?fs=e&fs=e) |
+| [Manim Skill](https://github.com/Yusuke710/manim-skill) | สร้างวิดีโออธิบายคณิตศาสตร์ กราฟ สมการ และอัลกอริทึมด้วย Manim พร้อมซับ/เสียงพูดที่เลือกได้ | Skill อ้างอิง · ต้องเตรียม Python และ dependencies; ใช้เสียงที่มีสิทธิ์ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) · [Ref Link](https://www.facebook.com/reel/29501601579471516/?fs=e&fs=e) |
+| [FFmpeg](https://ffmpeg.org/) | เครื่องมือ CLI ประมวลผลเสียงและวิดีโอ เช่น ตัดช่วง รวมคลิป แปลงฟอร์แมต ใส่ซับ และเข้ารหัส MP4; ตรวจการติดตั้ง ฟอนต์ และสิทธิ์สื่อก่อนใช้ | เครื่องมืออ้างอิง · ยังไม่ติดตั้ง · [คู่มือ](https://ffmpeg.org/documentation.html) · [Ref Link](https://www.facebook.com/reel/29501601579471516/?fs=e&fs=e) |
+| [MoviePy](https://github.com/Zulko/moviepy) | ไลบรารี Python สำหรับตัดและประกอบคลิป ภาพ ข้อความ และเสียง พร้อมส่งออกวิดีโอ; ต้องตรวจ Python, FFmpeg และ dependencies ตามเวอร์ชัน | เครื่องมืออ้างอิง · ยังไม่ติดตั้ง · [คู่มือ](https://zulko.github.io/moviepy/) · [Ref Link](https://www.facebook.com/reel/29501601579471516/?fs=e&fs=e) |
 | [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | MCP เชื่อม Claude Code หรือ Codex กับ Blender เพื่อช่วยสร้างโมเดล จัดฉาก แสง วัสดุ และตรวจภาพเรนเดอร์ | อ้างอิง ยังไม่ติดตั้ง · เป็นเครื่องมือของชุมชน ไม่ใช่ของ Blender Foundation; ตรวจสิทธิ์การแก้ไฟล์และการเชื่อมต่อก่อนใช้ · [คลิปต้นทาง](https://www.facebook.com/reel/1508463991431370/) · [คู่มือจากคลิป](https://store.heyjune.dev/posts/free-animation-tools) · [Ref Link](https://www.facebook.com/share/r/1AEeVdQVEF/) |
 | [Nuea AI Blender House Skill](https://github.com/HaNorthRich/nuea-ai-blender-house-skill) | Skill สำหรับ Claude สร้างโมเดลบ้านใน Blender ผ่าน MCP ตามลำดับงาน พร้อมบันทึกปริมาณเพื่อเตรียม BOQ; ผู้สร้างระบุว่ารุ่น 2.0 รองรับบ้านสองชั้น ส่วน DraftCAD เป็น Skill เฉพาะผู้เรียนคอร์ส ไม่ได้แจกสาธารณะ; แบบและการคำนวณต้องผ่านสถาปนิกและวิศวกรก่อนก่อสร้างหรือยื่นขออนุญาต | อ้างอิง · ยังไม่ติดตั้ง · [ต้นทาง/คู่มือ](https://skill.nueaai.com) · [Ref Link](https://youtube.com/shorts/OUVirY_mJGM?si=Pln-ztDO42F-xmXt) |
 | [CADCraft](https://github.com/storytold/cadcraft) | เครื่องมือ CAD โอเพนซอร์สในกลุ่ม Crafting Apps สำหรับสร้างและแก้แบบ 2D พร้อมมิติและเลเยอร์ ผ่าน MCP/CLI; ตรวจความถูกต้องของแบบและความเข้ากันได้ของ DXF/DWG ก่อนใช้งานจริง | อ้างอิง · ยังไม่ติดตั้ง · [ต้นทาง/คู่มือ](https://github.com/storytold/cadcraft/blob/main/README.md) · [Ref Link](https://youtube.com/shorts/OUVirY_mJGM?si=Pln-ztDO42F-xmXt) |
@@ -747,7 +751,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 ## ตรวจแอปก่อนปล่อย
 
 - [Release Preflight](skills/release-preflight/SKILL.md) — **มีไฟล์ในคลัง** สำหรับตรวจซอร์สเชิงป้องกันและ smoke test ใน staging ที่ได้รับอนุญาต จาก [AI ฟรี EP.46](https://www.youtube.com/shorts/L2zrtkGWoGQ)
-- **อ้างอิงเครื่องมือ:** [Playwright MCP](https://github.com/microsoft/playwright-mcp) ทดสอบหน้าจอ · [Supabase MCP](https://supabase.com/docs/guides/ai-tools/mcp) ตรวจโปรเจกต์ทดสอบแบบอ่านอย่างเดียว · [safe-anything](https://github.com/erkamyaman/safe-anything) สแกนซอร์ส · [Context7](https://github.com/upstash/context7) เปิดเอกสารไลบรารี ไม่ได้เปิดหรือเชื่อม MCP จากคลังนี้
+- **อ้างอิงเครื่องมือ:** [Playwright MCP](https://github.com/microsoft/playwright-mcp) ทดสอบหน้าจอ · [Playwright library](https://github.com/microsoft/playwright) บันทึกเดโมเว็บและเฟรมสำหรับงานวิดีโอ · [Ref Link](https://www.facebook.com/reel/29501601579471516/?fs=e&fs=e) · [Supabase MCP](https://supabase.com/docs/guides/ai-tools/mcp) ตรวจโปรเจกต์ทดสอบแบบอ่านอย่างเดียว · [safe-anything](https://github.com/erkamyaman/safe-anything) สแกนซอร์ส · [Context7](https://github.com/upstash/context7) เปิดเอกสารไลบรารี ไม่ได้เปิดหรือเชื่อม MCP จากคลังนี้
 
 | ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
 |---|---|---|
