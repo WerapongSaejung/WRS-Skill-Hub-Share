@@ -220,6 +220,15 @@ flowchart LR
   reels4 --> wrsexplainroo["explainroo · สร้างวิดีโออธิบายและเดโมจากสคริปต์ มีเสียงบรรยาย จังหวะคำ และเรนเดอร์ MP4"]:::r
   reels4 --> wrsvideodirector["video-director · แนวทางกำกับและตรวจคุณภาพวิดีโอแบบ code-rendered HTML/Canvas"]:::r
   reels4 --> reel4n1["HyperFrames · สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4"]:::r
+  reels4 --> wrsghostedit["Ghost Editor · ตัดต่อคลิปพูดหน้ากล้อง"]:::r
+  reels4 --> wrsffmpegskill["FFmpeg Skill · Agent ควบคุม FFmpeg"]:::r
+  reels4 --> wrsclaudeshorts["Claude Shorts · วิดีโอยาวเป็นคลิปสั้น"]:::r
+  reels4 --> wrsreelmimic["ReelMimic · สร้างแอนิเมชัน 2D จากแนวทางอ้างอิง"]:::r
+  reels4 --> wrsiartmotion["Motion Skills · ชุดสกิล Motion Graphics"]:::r
+  reels4 --> wrsytmedia["yt-dlp · นำเข้าสื่อที่มีสิทธิ์"]:::t
+  reels4 --> wrswhisperasr["Whisper · ถอดเสียงเป็นข้อความ"]:::t
+  reels4 --> wrsthreejsskills["Three.js Skills · สร้างฉาก 3D ด้วย Three.js"]:::r
+  reels4 --> wrsawesomeclaudevideo["Awesome Claude Video Skills · สารบัญเครื่องมือวิดีโอ AI"]:::r
   reels4 --> wrsmotiondesign["Motion Design · Timing, easing และ choreography"]:::r
   reels4 --> wrsremotion["Remotion Skills · วิดีโอจาก React แบบควบคุมเฟรม"]:::r
   reels4 --> wrsgsap["GSAP Skills · Timeline และแอนิเมชันเว็บ"]:::r
@@ -588,7 +597,16 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [Argo](https://github.com/shreyaskarnik/argo) | สร้างวิดีโอเดโมเว็บแอปจาก Playwright พร้อมบันทึกจอ คำบรรยาย และเสียงพากย์ | Skill อ้างอิง ยังไม่ติดตั้ง · ใช้แอปที่ได้รับอนุญาตและข้อมูลจำลอง ไม่บันทึกข้อมูลลับ · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
 | [explainroo](https://github.com/vincentsch/explainroo) | สร้างวิดีโออธิบายและเดโมจากสคริปต์ มีเสียงบรรยาย จังหวะคำ และเรนเดอร์ MP4 | Skill อ้างอิง ยังไม่ติดตั้ง · ตรวจข้อเท็จจริง ภาษา สิทธิ์เสียงและสื่อ · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
 | [video-director](https://github.com/win4r/video-director) | แนวทางกำกับและตรวจคุณภาพวิดีโอแบบ code-rendered HTML/Canvas | Skill อ้างอิง ยังไม่ติดตั้ง · ใช้เกณฑ์คุณภาพ ตรวจตัวอย่างก่อนเรนเดอร์จริง · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
-| [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [Ghost Editor](https://github.com/kurbaitaev/ghost-editor) | Skill/เครื่องมือ AI ตัดคลิปพูด เลือกช่วงที่เหมาะสม ใส่ซับและกราฟิก พร้อมตรวจผล; ต้นทางเน้น macOS Apple Silicon ตรวจความเข้ากันได้และค่า API ก่อนใช้ | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Skill สำหรับ Agent สั่ง FFmpeg ตัดต่อ ปรับขนาด ใส่คำบรรยายและตรวจไฟล์ผลลัพธ์ในเครื่อง; แยกจากตัวโปรแกรม FFmpeg ที่มีในคลังแล้ว | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | คัดช่วงเด่นจากวิดีโอยาว ทำคลิปแนวตั้ง ใส่ซับและตรวจจังหวะตัด; ใช้สื่อที่ได้รับอนุญาต ตรวจ OS และ dependencies ก่อนใช้ | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [ReelMimic](https://github.com/edenfunf/reelmimic) | วิเคราะห์รูปแบบจังหวะและการเล่าเรื่องจากวิดีโอที่ได้รับอนุญาต เพื่อสร้างแอนิเมชัน 2D ใหม่ด้วย Claude Code หรือ Codex; ไม่คัดลอกงานหรือเพลงที่ไม่มีสิทธิ์ ไม่โพสต์อัตโนมัติ | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [Motion Skills](https://github.com/iart-ai/motion-skills) | ชุด Skills สำหรับกราฟิกเคลื่อนไหว ตัวอักษร กราฟข้อมูล และวิดีโออธิบาย; แยกจาก Remotion/Manim Skills ที่มีอยู่ ตรวจสิทธิ์และ dependencies ก่อนติดตั้ง | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | เครื่องมือ CLI สำหรับดาวน์โหลดวิดีโอ เสียง หรือซับที่ผู้ใช้มีสิทธิ์และบริการอนุญาตเท่านั้น; ไม่ใช้ดึงเพลงที่มีลิขสิทธิ์หรือหลบเลี่ยงข้อจำกัดการเข้าถึง | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [Whisper](https://github.com/openai/whisper) | โมเดลรู้จำเสียงและถอดเสียงหลายภาษา เหมาะจัดทำซับและค้นช่วงคำพูด; รักษาความลับของไฟล์เสียงและตรวจความถูกต้องของผลถอดเสียง | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | ชุด Skills สำหรับสร้างฉาก กล้อง แสง วัสดุ shader และ asset 3D ด้วย Three.js; ตรวจเวอร์ชัน API ก่อนนำไปใช้ | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | สารบัญ repos และ Skills ด้านตัดต่อ วิดีโออธิบาย แอนิเมชัน และงานสร้างสื่อ; ระดับความปลอดภัยที่ผู้รวบรวมระบุไม่ใช่หลักประกัน ตรวจ license, source และ permissions เองก่อนติดตั้ง | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
 | [Motion Design](https://github.com/LottieFiles/motion-design-skill) | หลัก timing, easing, choreography และ micro-interactions ใช้กับหลายไลบรารีแอนิเมชัน | Skill อ้างอิง · ตรวจความอ่านง่ายและ reduced motion · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
 | [Remotion Skills](https://github.com/remotion-dev/skills) | แนวทางสร้างวิดีโอจาก React แบบควบคุมเฟรม จังหวะ ข้อความและสื่อ | ชุด Skills อ้างอิง · ตรวจสิทธิ์สื่อและเงื่อนไข Remotion ก่อนใช้ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) · [Ref Link](https://www.facebook.com/reel/29501601579471516/?fs=e&fs=e) |
 | [GSAP Skills](https://github.com/greensock/gsap-skills) | หลักการแอนิเมชัน JavaScript ด้วย timeline, easing, ScrollTrigger และปลั๊กอิน | ชุด Skills ทางการอ้างอิง · ตรวจความเข้ากันได้และประสิทธิภาพ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) · [Ref Link](https://www.facebook.com/reel/29501601579471516/?fs=e&fs=e) |
