@@ -185,6 +185,7 @@ flowchart LR
   privacyhub --> wrsdarkmoon["DarkMoon · เครื่องมือประเมินความปลอดภัยด้วย AI สำหรับระบบที่ได้รับอนุญาต"]:::t
   privacyhub --> wrsosinthunter["OsintHunter 2.0 · ตรวจสอบแหล่งข้อมูลและหลักฐานภาพ/เอกสาร"]:::t
   privacyhub --> wrshexstrike["HexStrike AI · MCP สำหรับประเมินความปลอดภัยที่ได้รับอนุญาต"]:::t
+  privacyhub --> wrscyberstrike["CyberStrike · ประเมินความปลอดภัยและรายงานช่องโหว่"]:::t
   root --> reels2["ทำความเข้าใจโค้ดและไดอะแกรม"]
   reels2 --> reel2n0["Graphify · สร้างกราฟความสัมพันธ์ของโค้ดและเอกสาร"]:::r
   reels2 --> reel2n1["Understand Anything · สำรวจ codebase ผ่าน knowledge graph"]:::r
@@ -507,6 +508,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | **DarkMoon** | แพลตฟอร์มประเมินความปลอดภัยแบบอัตโนมัติด้วย AI 50 agents; เครื่องมืออ้างอิง ไม่ติดตั้งหรือรัน · ใช้เฉพาะระบบที่มีสิทธิ์และขอบเขตอนุญาตเป็นลายลักษณ์อักษร ในสภาพแวดล้อมทดสอบแยก; ตรวจความเสี่ยงและสัญญาอนุญาต AGPL-3.0 ก่อนใช้ | [ต้นทาง](https://github.com/ASCIT31/Dark-Moon) · [คลิปต้นทาง](https://www.facebook.com/reel/2170280513584178/) |
 | **OsintHunter 2.0** | เครื่องมือ OSINT แบบ Local-first สำหรับตรวจสอบแหล่งข้อมูลและหลักฐานภาพ/เอกสาร จัดความสัมพันธ์ข้อมูลและรายงาน | อ้างอิง ยังไม่ติดตั้ง · ใช้เฉพาะงานตรวจสอบที่มีสิทธิ์และวัตถุประสงค์ชัดเจน ไม่ใช้ติดตามบุคคล ละเมิดความเป็นส่วนตัวหรือรวบรวมข้อมูลเกินจำเป็น; ตรวจหลักฐานอย่างอิสระ | [ต้นทาง](https://github.com/letox4/OsintHunter) · [คลิปต้นทาง](https://www.facebook.com/reel/28776706685337016/) |
 | **HexStrike AI** | MCP Server เชื่อม AI Agent กับเครื่องมือประเมินความปลอดภัยกว่า 150 รายการ | อ้างอิง ยังไม่ติดตั้งหรือรัน · ใช้เฉพาะระบบที่ได้รับอนุญาตเป็นลายลักษณ์อักษรและสภาพแวดล้อมทดสอบแยก; ไม่เปิดสิทธิ์ทำงานอัตโนมัติกับระบบจริง | [ต้นทาง](https://github.com/0x4m4/hexstrike-ai) · [คลิปต้นทาง](https://www.facebook.com/reel/1858399105717187/) |
+| **CyberStrike** | เครื่องมือ AI สำหรับประเมินความปลอดภัยและจัดทำรายงานช่องโหว่ รองรับ Claude, GPT และ Gemini | อ้างอิง ยังไม่ติดตั้งหรือรัน · ใช้เฉพาะระบบที่ได้รับอนุญาตเป็นลายลักษณ์อักษรและสภาพแวดล้อมทดสอบแยก; ตรวจสิทธิ์ ขอบเขต และเงื่อนไข AGPL-3.0 ก่อนใช้ | [ต้นทาง](https://github.com/CyberStrikeus/CyberStrike) · [คลิปต้นทาง](https://www.facebook.com/reel/1472151821097416/) |
 
 - **ChatGPT:** Settings → Data Controls → ปิด Improve the model for everyone; ตรวจตัวเลือก Voice แยกหากมี
 - **Gemini:** Settings → Data & privacy → History → ปิดตัวเลือกใช้ Chat content รวมข้อความและไฟล์แนบ และ Audio/Gemini Live หากบัญชีแสดงตัวเลือกเหล่านี้ ตรวจ Keep Activity/History ตามคู่มือและเวอร์ชันแอป
