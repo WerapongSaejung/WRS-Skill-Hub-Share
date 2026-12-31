@@ -206,6 +206,7 @@ flowchart LR
   reels4 --> wrsremotion["Remotion Skills · วิดีโอจาก React แบบควบคุมเฟรม"]:::r
   reels4 --> wrsgsap["GSAP Skills · Timeline และแอนิเมชันเว็บ"]:::r
   reels4 --> wrsmanim["Manim Skill · กราฟและสมการเคลื่อนไหว"]:::r
+  reels4 --> wrsmcpblender["MCP for Blender · ควบคุมงานโมเดลและฉาก 3D"]:::t
   reels4 --> wrsexplainervideo["Explainer Video · สร้างวิดีโออธิบาย 2D/3D จากโค้ดและเรนเดอร์ MP4"]:::r
   reels4 --> wrsvideoedit["Claude Video Editing · ตัวอย่างคำสั่งตัดต่อวิดีโอ 5 แบบ"]:::r
   reels4 --> reel4n2["Shaders · เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI"]:::r
@@ -551,6 +552,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [Remotion Skills](https://github.com/remotion-dev/skills) | แนวทางสร้างวิดีโอจาก React แบบควบคุมเฟรม จังหวะ ข้อความและสื่อ | ชุด Skills อ้างอิง · ตรวจสิทธิ์สื่อและเงื่อนไข Remotion ก่อนใช้ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
 | [GSAP Skills](https://github.com/greensock/gsap-skills) | หลักการแอนิเมชัน JavaScript ด้วย timeline, easing, ScrollTrigger และปลั๊กอิน | ชุด Skills ทางการอ้างอิง · ตรวจความเข้ากันได้และประสิทธิภาพ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
 | [Manim Skill](https://github.com/Yusuke710/manim-skill) | สร้างวิดีโออธิบายคณิตศาสตร์ กราฟ สมการ และอัลกอริทึมด้วย Manim พร้อมซับ/เสียงพูดที่เลือกได้ | Skill อ้างอิง · ต้องเตรียม Python และ dependencies; ใช้เสียงที่มีสิทธิ์ · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
+| [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | MCP เชื่อม Claude Code หรือ Codex กับ Blender เพื่อช่วยสร้างโมเดล จัดฉาก แสง วัสดุ และตรวจภาพเรนเดอร์ | อ้างอิง ยังไม่ติดตั้ง · เป็นเครื่องมือของชุมชน ไม่ใช่ของ Blender Foundation; ตรวจสิทธิ์การแก้ไฟล์และการเชื่อมต่อก่อนใช้ · [คลิปต้นทาง](https://www.facebook.com/reel/1508463991431370/) · [คู่มือจากคลิป](https://store.heyjune.dev/posts/free-animation-tools) |
 | [Explainer Video](https://github.com/doorlessai/explainer-video) | สร้างวิดีโออธิบาย 2D/3D ด้วย Three.js/WebGL/Canvas จากโค้ดแก้ไขได้ มีเทมเพลต 132 แบบ ณ เวลาตรวจสอบ และเรนเดอร์ MP4 บนเครื่อง | skill อ้างอิง · ต้องมี Node.js, Python, FFmpeg, Chrome; ตรวจสิทธิ์สื่อและค่าใช้จ่ายบริการเสริม · [คลิปต้นทาง](https://youtube.com/shorts/LQOncCF5cxI) |
 | [Claude Video Editing Prompt Recipes](https://www.facebook.com/reel/29560348243648480/) | ชุดตัวอย่างคำสั่ง 5 แบบ: /despace ตัดช่วงเงียบ, /captions ใส่ซับ, /animations ใส่แอนิเมชัน, /zooms ซูม, /colorgrade ปรับสี | prompt อ้างอิงจาก Qi AI & Tech · ไม่ยืนยันว่าเป็น Skill หรือคำสั่งที่ติดตั้งได้จริง; ชุดเพิ่มเติมจากผู้สร้างยังไม่ได้รับ |
 | [Shaders](https://github.com/shader-effects-inc/shaders) | เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI | library/skill · ตรวจ compatibility และ performance |
