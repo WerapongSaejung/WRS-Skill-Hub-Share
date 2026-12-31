@@ -157,6 +157,7 @@ flowchart LR
   c10 --> skillsjanitor["skills-janitor · ตรวจ Skill ซ้ำและไม่ใช้"]:::t
   c10 --> wrsaitmpl["Claude Code Templates (AITMPL) · ค้นหา Skills, Agents, Hooks และ MCP"]:::r
   c10 --> wrsskillcreator["skill-creator · สร้าง ทดสอบ และปรับปรุง Skill"]:::r
+  c10 --> wrsclaudevideo["claude-video (Watch) · อ่านภาพและ Transcript พร้อมเวลา เพื่อสรุปเป็น Skill"]:::r
   root --> c11["งานองค์กรและ Cowork"]
   c11 --> n24["Knowledge Work Plugins"]:::r
   root --> core["Core Skills · ทุกโปรเจกต์"]
@@ -634,6 +635,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [skills-janitor](https://github.com/khendzel/skills-janitor) | สำรวจ Skill, subagent และ MCP ที่ติดตั้ง หาองค์ประกอบซ้ำหรือไม่ใช้ และต้นทุนบริบท | อ้างอิง ยังไม่ติดตั้ง · เริ่มแบบอ่านอย่างเดียว ตรวจคำสั่ง /skill-doctor และ /doctor ที่มีใน Claude Code รุ่นใหม่; สำรองก่อนลบ · [คลิป Dotpan](https://www.facebook.com/reel/1747149056350697) |
 | [Claude Code Templates (AITMPL)](https://www.aitmpl.com/) | สารบัญ Open Source สำหรับค้นหา Skills, Subagents, Commands, Hooks, MCP และ Settings ของ Claude Code; ตรวจดูไฟล์ก่อนเลือกติดตั้ง | แหล่งค้นหาและ CLI อ้างอิง ยังไม่ติดตั้ง · ตรวจซอร์ส สิทธิ์ และผลกระทบต่อการตั้งค่าก่อนใช้ · [GitHub](https://github.com/davila7/claude-code-templates) · [คลิปต้นทาง](https://www.facebook.com/reel/1510185614282417/) |
 | [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | สร้าง ปรับปรุง ทดสอบ และประเมิน Skill รวมถึงความแม่นยำในการเรียกใช้ | Skill ทางการของ Anthropic อ้างอิง · ทบทวนผลทดสอบก่อนนำไปใช้จริง · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
+| [claude-video (Watch)](https://github.com/bradautomates/claude-video) | เครื่องมืออ่านวิดีโอจากภาพและ Transcript พร้อมเวลา ให้ Agent สรุปความรู้ที่ได้รับอนุญาตเป็น SKILL.md ใช้ซ้ำได้; รองรับ Claude Code และ Codex ตามต้นทางล่าสุด | Skill/Plugin อ้างอิง ยังไม่ติดตั้ง · ใช้โหมด local สำหรับสื่อที่มีสิทธิ์และตรวจการส่งข้อมูลภายนอก; สรุปเฉพาะสิ่งที่มีหลักฐาน ตรวจความถูกต้องและสิทธิ์ก่อนเผยแพร่ Skill · [คู่มือภาษาไทย](https://joojhome-ai.vercel.app/reels/youtube-skill/) · [คลิปต้นทาง](https://www.facebook.com/reel/1124403240422186/) |
 
 <a id="knowledge-work-plugins"></a>
 ## Enterprise & Knowledge Work — งานองค์กรและ Claude Cowork
