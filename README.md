@@ -141,6 +141,7 @@ flowchart LR
   c6 --> n14["pixelcore · รอยืนยัน"]:::r
   c6 --> n15["awesome-gamedev-agent-skills (83)"]:::r
   c6 --> clayengine["Clay Engine · Game engine 2D/3D แบบ code-first"]:::t
+  c6 --> wrsspriteforge["Agent Sprite Forge · Pixel Art, Sprite animation, แผนที่และเกม HTML"]:::r
   root --> c7["สร้าง Game Assets"]
   c7 --> n16["pxl"]:::r
   c7 --> n17["vex"]:::r
@@ -190,6 +191,7 @@ flowchart LR
   reels3 --> reel3n0["Last 30 Days · สรุปข้อมูลและกระแสจาก 30 วันล่าสุด"]:::r
   reels3 --> reel3n1["Agent Reach · ค้นและอ่านเนื้อหาสาธารณะที่เข้าถึงได้"]:::r
   reels3 --> reel3n2["Laya · จัดประเภทข้อความ ให้คะแนน หรือตัดสินแบบ yes/no"]:::r
+  reels3 --> wrsdaytrader["Day Trader Skill · ค้นคว้าหุ้นและจำลองการเทรด (Finance/Trading)"]:::r
   root --> reels4["สร้างสื่อและ UI"]
   reels4 --> reel4n0["VoiceStudio · สร้างเสียงพูดและถอดเสียงบนเครื่อง"]:::r
   reels4 --> reel4n1["HyperFrames · สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4"]:::r
@@ -507,6 +509,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [Last 30 Days](https://github.com/mvanhorn/last30days-skill) | สรุปข้อมูลและกระแสจาก 30 วันล่าสุด | skill · ตรวจแหล่งและวันที่ |
 | [Agent Reach](https://github.com/Panniantong/Agent-Reach) | ค้นและอ่านเนื้อหาสาธารณะที่เข้าถึงได้ | CLI · ไม่ข้ามสิทธิ์หรือส่ง credentials |
 | [Laya](https://github.com/NandhaKishorM/laya) | จัดประเภทข้อความ ให้คะแนน หรือตัดสินแบบ yes/no | decision engine · ทดสอบกับข้อมูลจำลองก่อน |
+| [Day Trader Skill](https://github.com/Jakeschincariol/day-trader-skill) | ชุด 11 Skills สำหรับค้นคว้าหุ้น ข่าว งบการเงิน การแจ้งเตือนราคา การวางแผน การจำลองย้อนหลัง และการประเมินความเสี่ยง (Finance/Trading) | อ้างอิงสำหรับศึกษาและ paper trading เท่านั้น · ไม่ติดตั้ง ไม่เชื่อมโบรกเกอร์หรือส่งคำสั่งซื้อขายจริง; ผลย้อนหลังไม่รับประกันผลในอนาคต · [คลิปต้นทาง](https://www.facebook.com/reel/1900408511132743/) |
 
 ### สร้างสื่อและ UI
 
@@ -682,6 +685,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
 |---|---|---|
 | [Clay Engine](https://clayengine.com/) | เอนจินเกม Native 2D/3D แบบ code-first ให้ AI Agent ช่วยสร้างฉาก โมเดล แอนิเมชัน UI และ playtest; รองรับ Windows, macOS, Linux และ TypeScript ผ่าน API ของ Clay | อ้างอิง ยังไม่ติดตั้ง · ผู้พัฒนาระบุใช้ฟรีและไม่มีส่วนแบ่งยอดขาย แต่ตรวจ Terms และค่า AI แยกก่อนใช้งาน; เป็นเอนจินใหม่ ไม่รับประกันความเข้ากันได้กับโค้ด Three.js หรือโปรเจกต์เดิม ควรทดลองในโปรเจกต์แยก · [Docs](https://docs.clayengine.com/) · [Terms](https://clayengine.com/terms) · [คลิป Yo Lets AI](https://www.youtube.com/shorts/Yyk_dZDOkXY) |
+| [Agent Sprite Forge](https://github.com/0x0funky/agent-sprite-forge) | ชุด Skills สร้าง Pixel Art, ตัวละคร Sprite animation และแผนที่; สามารถสร้างเกม HTML แบบ HD-2D, Side-Scroller และ Top-Down พร้อมส่งออก Asset ไป Godot 4, Aseprite และ Tiled | อ้างอิง ยังไม่ติดตั้ง · HD-2D และ Side-Scroller บางโหมดต้องมี Blender 4.2+; วิดีโอต้องมี FFmpeg ตามต้นทาง; ตรวจสิทธิ์ Asset และค่าโมเดลก่อนใช้ ไม่ใช่เอนจินเกมเต็มรูปแบบ · [คลิปต้นทาง](https://www.facebook.com/reel/1886643959328500/) |
 
 <a id="game-assets"></a>
 ### สร้าง Game Assets — ภาพ 2D/3D, วัสดุ และเสียง (uilianks)
