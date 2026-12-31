@@ -196,6 +196,7 @@ flowchart LR
   reels3 --> wrsdaytrader["Day Trader Skill · ค้นคว้าหุ้นและจำลองการเทรด (Finance/Trading)"]:::r
   root --> reels4["สร้างสื่อและ UI"]
   reels4 --> reel4n0["VoiceStudio · สร้างเสียงพูดและถอดเสียงบนเครื่อง"]:::r
+  reels4 --> wrsearshot["Earshot · วิเคราะห์เสียง ตรวจจังหวะ และสร้าง Sound Effects สำหรับเกมและวิดีโอ"]:::r
   reels4 --> reel4n1["HyperFrames · สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4"]:::r
   reels4 --> wrsexplainervideo["Explainer Video · สร้างวิดีโออธิบาย 2D/3D จากโค้ดและเรนเดอร์ MP4"]:::r
   reels4 --> wrsvideoedit["Claude Video Editing · ตัวอย่างคำสั่งตัดต่อวิดีโอ 5 แบบ"]:::r
@@ -520,6 +521,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
 |---|---|---|
 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | สร้างเสียงพูดและถอดเสียงบนเครื่อง | แอป · ใช้เสียงที่ได้รับความยินยอมและตรวจสิทธิ์โมเดล |
+| [Earshot](https://github.com/Leonxlnx/earshot) | วิเคราะห์ไฟล์เสียง ตรวจจังหวะและความดังเทียบกับวิดีโอ สร้าง Sound Effects จากคำอธิบาย และออกแบบเสียงสำหรับ UI เกม และคลิป; ทำงานบน CPU ผ่าน CLI, MCP และ Claude Code plugin | เครื่องมือและ Skills อ้างอิง ยังไม่ติดตั้ง · ฟังก์ชันวิเคราะห์บางตัวต้องดาวน์โหลดโมเดลเพิ่ม; ใช้เสียงที่มีสิทธิ์และตรวจใบอนุญาตของ Asset · [คลิปต้นทาง](https://www.facebook.com/reel/1169649946030058/) |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก |
 | [Explainer Video](https://github.com/doorlessai/explainer-video) | สร้างวิดีโออธิบาย 2D/3D ด้วย Three.js/WebGL/Canvas จากโค้ดแก้ไขได้ มีเทมเพลต 132 แบบ ณ เวลาตรวจสอบ และเรนเดอร์ MP4 บนเครื่อง | skill อ้างอิง · ต้องมี Node.js, Python, FFmpeg, Chrome; ตรวจสิทธิ์สื่อและค่าใช้จ่ายบริการเสริม · [คลิปต้นทาง](https://youtube.com/shorts/LQOncCF5cxI) |
 | [Claude Video Editing Prompt Recipes](https://www.facebook.com/reel/29560348243648480/) | ชุดตัวอย่างคำสั่ง 5 แบบ: /despace ตัดช่วงเงียบ, /captions ใส่ซับ, /animations ใส่แอนิเมชัน, /zooms ซูม, /colorgrade ปรับสี | prompt อ้างอิงจาก Qi AI & Tech · ไม่ยืนยันว่าเป็น Skill หรือคำสั่งที่ติดตั้งได้จริง; ชุดเพิ่มเติมจากผู้สร้างยังไม่ได้รับ |
