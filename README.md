@@ -191,6 +191,7 @@ flowchart LR
   root --> reels4["สร้างสื่อและ UI"]
   reels4 --> reel4n0["VoiceStudio · สร้างเสียงพูดและถอดเสียงบนเครื่อง"]:::r
   reels4 --> reel4n1["HyperFrames · สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4"]:::r
+  reels4 --> wrsexplainervideo["Explainer Video · สร้างวิดีโออธิบาย 2D/3D จากโค้ดและเรนเดอร์ MP4"]:::r
   reels4 --> reel4n2["Shaders · เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI"]:::r
   root --> extras0["งานเขียนและการตลาด"]
   extras0 --> extra0n0["Humanizer · เกลาภาษาให้กระชับเป็นธรรมชาติ"]:::r
@@ -509,6 +510,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 |---|---|---|
 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | สร้างเสียงพูดและถอดเสียงบนเครื่อง | แอป · ใช้เสียงที่ได้รับความยินยอมและตรวจสิทธิ์โมเดล |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก |
+| [Explainer Video](https://github.com/doorlessai/explainer-video) | สร้างวิดีโออธิบาย 2D/3D ด้วย Three.js/WebGL/Canvas จากโค้ดแก้ไขได้ มีเทมเพลต 132 แบบ ณ เวลาตรวจสอบ และเรนเดอร์ MP4 บนเครื่อง | skill อ้างอิง · ต้องมี Node.js, Python, FFmpeg, Chrome; ตรวจสิทธิ์สื่อและค่าใช้จ่ายบริการเสริม · [คลิปต้นทาง](https://youtube.com/shorts/LQOncCF5cxI) |
 | [Shaders](https://github.com/shader-effects-inc/shaders) | เอฟเฟกต์ภาพ WebGPU สำหรับเว็บและ UI | library/skill · ตรวจ compatibility และ performance |
 
 รายการเดิมที่พบซ้ำ: [Matt Pocock Skills, Ponytail, Caveman](#development) ไม่เพิ่มซ้ำ · Agent Skills ของ Addy Osmani เป็นแหล่งที่ตรงกับคำอธิบาย แต่ยังไม่เห็นชื่อเจ้าของในคลิป จึงติดป้ายรอยืนยัน
