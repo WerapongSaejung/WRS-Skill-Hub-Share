@@ -221,9 +221,11 @@ flowchart LR
   reels4 --> wrsexplainroo["explainroo · สร้างวิดีโออธิบายและเดโมจากสคริปต์ มีเสียงบรรยาย จังหวะคำ และเรนเดอร์ MP4"]:::r
   reels4 --> wrsvideodirector["video-director · แนวทางกำกับและตรวจคุณภาพวิดีโอแบบ code-rendered HTML/Canvas"]:::r
   reels4 --> reel4n1["HyperFrames · สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4"]:::r
-  reels4 --> wrsghostedit["Ghost Editor · ตัดต่อคลิปพูดหน้ากล้อง"]:::r
-  reels4 --> wrsffmpegskill["FFmpeg Skill · Agent ควบคุม FFmpeg"]:::r
-  reels4 --> wrsclaudeshorts["Claude Shorts · วิดีโอยาวเป็นคลิปสั้น"]:::r
+  reels4 --> wrsghostedit["Ghost Editor · ตัดต่อคลิปพูดหน้ากล้อง (2 คลิป)"]:::r
+  reels4 --> wrsffmpegskill["FFmpeg Skill · Agent ควบคุม FFmpeg (2 คลิป)"]:::r
+  reels4 --> wrsclaudeshorts["Claude Shorts · วิดีโอยาวเป็นคลิปสั้น (2 คลิป)"]:::r
+  reels4 --> wrshiggsfield["Higgsfield Skills · สร้างภาพและวิดีโอ AI"]:::r
+  reels4 --> wrsopenmontage["OpenMontage · ระบบผลิตวิดีโอด้วย Agent"]:::t
   reels4 --> wrsreelmimic["ReelMimic · สร้างแอนิเมชัน 2D จากแนวทางอ้างอิง"]:::r
   reels4 --> wrsiartmotion["Motion Skills · ชุดสกิล Motion Graphics"]:::r
   reels4 --> wrsytmedia["yt-dlp · นำเข้าสื่อที่มีสิทธิ์"]:::t
@@ -254,6 +256,11 @@ flowchart LR
   root --> extras1["ออกแบบ UI และเอกสาร"]
   extras1 --> extra1n0["Taste Skill · จัด art direction และตรวจเว็บให้มีเอกลักษณ์"]:::r
   extras1 --> wrsfrontenddesign["frontend-design · ออกแบบ UI สี ฟอนต์และเลย์เอาต์"]:::r
+  extras1 --> wrsunslop["Unslop · ตรวจและเกลา UI ที่ดูเป็น AI"]:::r
+  extras1 --> wrshallmark["Hallmark · ออกแบบและ audit เว็บ"]:::r
+  extras1 --> wrsatropos["Atropos · 3D parallax hover"]:::t
+  extras1 --> wrsreactbits["React Bits · React components เคลื่อนไหว"]:::t
+  extras1 --> wrsmotionsites["MotionSites · เทมเพลตเว็บเคลื่อนไหว"]:::t
   extras1 --> wrsastryx["Astryx · Design System ของ Meta สำหรับ React และ StyleX"]:::t
   extras1 --> wrswondelaiux["Wondelai UX Design Skills (9) · รีวิว UI/UX อิงแนวคิดดีไซน์"]:::r
   wrswondelaiux --> wrswondelaiux0["refactoring-ui · จัดลำดับสายตา ระยะห่าง สี และคอนทราสต์"]:::r
@@ -603,9 +610,11 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [explainroo](https://github.com/vincentsch/explainroo) | สร้างวิดีโออธิบายและเดโมจากสคริปต์ มีเสียงบรรยาย จังหวะคำ และเรนเดอร์ MP4 | Skill อ้างอิง ยังไม่ติดตั้ง · ตรวจข้อเท็จจริง ภาษา สิทธิ์เสียงและสื่อ · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
 | [video-director](https://github.com/win4r/video-director) | แนวทางกำกับและตรวจคุณภาพวิดีโอแบบ code-rendered HTML/Canvas | Skill อ้างอิง ยังไม่ติดตั้ง · ใช้เกณฑ์คุณภาพ ตรวจตัวอย่างก่อนเรนเดอร์จริง · [Ref Link](https://www.facebook.com/share/v/1KWvdDaYWm/) |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | สร้างและแก้ไขวิดีโอ HTML/CSS แล้วเรนเดอร์ MP4 | framework/skills · ตรวจบริการภายนอก · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
-| [Ghost Editor](https://github.com/kurbaitaev/ghost-editor) | Skill/เครื่องมือ AI ตัดคลิปพูด เลือกช่วงที่เหมาะสม ใส่ซับและกราฟิก พร้อมตรวจผล; ต้นทางเน้น macOS Apple Silicon ตรวจความเข้ากันได้และค่า API ก่อนใช้ | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
-| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Skill สำหรับ Agent สั่ง FFmpeg ตัดต่อ ปรับขนาด ใส่คำบรรยายและตรวจไฟล์ผลลัพธ์ในเครื่อง; แยกจากตัวโปรแกรม FFmpeg ที่มีในคลังแล้ว | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
-| [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | คัดช่วงเด่นจากวิดีโอยาว ทำคลิปแนวตั้ง ใส่ซับและตรวจจังหวะตัด; ใช้สื่อที่ได้รับอนุญาต ตรวจ OS และ dependencies ก่อนใช้ | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
+| [Ghost Editor](https://github.com/kurbaitaev/ghost-editor) | Skill/เครื่องมือ AI ตัดคลิปพูด เลือกช่วงที่เหมาะสม ใส่ซับและกราฟิก พร้อมตรวจผล; ต้นทางเน้น macOS Apple Silicon ตรวจความเข้ากันได้และค่า API ก่อนใช้ | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) · [Ref Link · LazyProductive](https://www.facebook.com/reel/2579711142548201/?fs=e&fs=e) |
+| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Skill สำหรับ Agent สั่ง FFmpeg ตัดต่อ ปรับขนาด ใส่คำบรรยายและตรวจไฟล์ผลลัพธ์ในเครื่อง; แยกจากตัวโปรแกรม FFmpeg ที่มีในคลังแล้ว | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) · [Ref Link · LazyProductive](https://www.facebook.com/reel/2579711142548201/?fs=e&fs=e) |
+| [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | คัดช่วงเด่นจากวิดีโอยาว ทำคลิปแนวตั้ง ใส่ซับและตรวจจังหวะตัด; ใช้สื่อที่ได้รับอนุญาต ตรวจ OS และ dependencies ก่อนใช้ | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) · [Ref Link · LazyProductive](https://www.facebook.com/reel/2579711142548201/?fs=e&fs=e) |
+| [Higgsfield Skills](https://github.com/higgsfield-ai/skills) | ชุด Skills ทางการของ Higgsfield ใช้กับ Agent เพื่อสร้างภาพ วิดีโอ explainer และ motion จากบรีฟ | อ้างอิง · ยังไม่ติดตั้ง · ยังไม่ยืนยัน repo ที่ผู้สร้างคลิปแจก; ใช้บัญชีและเครดิตตามบริการ; [CLI](https://higgsfield.ai/cli) · [Ref Link](https://www.facebook.com/reel/2579711142548201/?fs=e&fs=e) |
+| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | ระบบ Open Source สำหรับวางแผน สคริปต์ storyboard แอนิเมชัน ตัดต่อและเรนเดอร์วิดีโอ; ใช้โครงสร้างสื่ออ้างอิงที่ได้รับอนุญาตเพื่อสร้างงานใหม่ | อ้างอิง · ยังไม่ติดตั้ง · AGPL-3.0 ตรวจ license, dependencies และค่าโมเดล; ไม่คัดลอกผลงานหรือเพลงที่ไม่มีสิทธิ์ · [Ref Link](https://www.facebook.com/reel/2579711142548201/?fs=e&fs=e) |
 | [ReelMimic](https://github.com/edenfunf/reelmimic) | วิเคราะห์รูปแบบจังหวะและการเล่าเรื่องจากวิดีโอที่ได้รับอนุญาต เพื่อสร้างแอนิเมชัน 2D ใหม่ด้วย Claude Code หรือ Codex; ไม่คัดลอกงานหรือเพลงที่ไม่มีสิทธิ์ ไม่โพสต์อัตโนมัติ | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
 | [Motion Skills](https://github.com/iart-ai/motion-skills) | ชุด Skills สำหรับกราฟิกเคลื่อนไหว ตัวอักษร กราฟข้อมูล และวิดีโออธิบาย; แยกจาก Remotion/Manim Skills ที่มีอยู่ ตรวจสิทธิ์และ dependencies ก่อนติดตั้ง | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | เครื่องมือ CLI สำหรับดาวน์โหลดวิดีโอ เสียง หรือซับที่ผู้ใช้มีสิทธิ์และบริการอนุญาตเท่านั้น; ไม่ใช้ดึงเพลงที่มีลิขสิทธิ์หรือหลบเลี่ยงข้อจำกัดการเข้าถึง | อ้างอิง · ยังไม่ติดตั้ง · [Ref Link](https://www.facebook.com/reel/2034450317249789/?fs=e&fs=e) |
@@ -648,6 +657,11 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 |---|---|---|
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | จัด art direction และตรวจเว็บให้มีเอกลักษณ์ | skill · ใช้คู่กับ CI และ Impeccable |
 | [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | สร้าง UI ที่มีเอกลักษณ์ด้วยระบบสี ฟอนต์ เลย์เอาต์และการทบทวนตาม brief | Skill ทางการของ Anthropic อ้างอิง · ใช้คู่ CI และ Impeccable · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
+| [Unslop](https://github.com/heydamir/unslop) | Skill ของ Damir Sokolovsky (@heydamir) ตรวจปัญหา UI เสนอทิศทางก่อนแก้ระยะห่าง สี ตัวอักษรและเลย์เอาต์; CC BY 4.0 ให้เครดิตผู้สร้างและลิงก์ต้นทาง | อ้างอิง · ยังไม่ติดตั้ง · ตรวจเว็บเดิมคู่กับ Impeccable; ไม่แต่งรีวิวหรือคะแนนที่ไม่มีข้อมูลจริง · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
+| [Hallmark](https://github.com/Nutlope/hallmark) | Skill ของ Nutlope/Together AI สำหรับ Claude Code, Codex และ Cursor สร้างหรือปรับ UI ด้วยธีมและเกณฑ์ตรวจในเบราว์เซอร์; MIT | อ้างอิง · ยังไม่ติดตั้ง · คะแนนผ่านเกณฑ์ไม่ใช่การรับรองความสวยหรือ usability; ห้ามสร้างข้อมูลร้านหรือรีวิวเท็จ · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
+| [Atropos](https://atroposjs.com/) | ไลบรารี JavaScript สำหรับเอฟเฟกต์ 3D parallax บนเมาส์และสัมผัส รองรับ React และ Web Components | อ้างอิง · ยังไม่ติดตั้ง · ใช้เฉพาะจุดที่เหมาะสม ตรวจ reduced motion และมือถือ · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
+| [React Bits](https://github.com/DavidHDev/react-bits) | คลังตัวอย่าง React components และ backgrounds พร้อมโค้ดปรับแต่งได้ เลือก CSS/Tailwind และ JS/TS | อ้างอิง · ยังไม่ติดตั้ง · มี free และ Pro; ตรวจเงื่อนไขการใช้และแจกจ่าย components; [คู่มือ](https://reactbits.dev/get-started/introduction) · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
+| [MotionSites](https://motionsites.ai/) | คลังตัวอย่างเว็บไซต์และ prompt สำหรับ motion-rich UI เลือกดูตัวอย่างและเทมเพลตฟรีหรือเสียเงิน | อ้างอิง · ยังไม่ติดตั้ง · ตรวจ license และปรับให้เข้ากับ CI; ไม่คัดลอกข้อมูลแบรนด์หรือเนื้อหาที่ไม่ได้รับสิทธิ์ · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
 | [Astryx](https://github.com/meta/astryx) | Design System ของ Meta สำหรับ React และ StyleX พร้อม UI components, themes, accessibility และเครื่องมือสำหรับ Agent | อ้างอิง ยังไม่ติดตั้ง · ทดสอบความเข้ากันได้ของเฟรมเวิร์กและ CI ก่อนนำเข้า · [Ref Link](https://www.facebook.com/share/r/1GhL4cg75c/) |
 | [Wondelai UX Design Skills (9)](https://github.com/wondelai/skills) | ชุดอ้างอิงการรีวิวเว็บและแอปจากแนวคิดดีไซน์ 9 แหล่งในคลิป; เลือกใช้คู่ Impeccable ตามงาน | ชุด Skills อ้างอิง ยังไม่ติดตั้ง · ตรวจสิทธิ์และใช้แนวคิด ไม่ทำสำเนาหนังสือ · [คลิปต้นทาง](https://www.facebook.com/reel/4263856577248708/) |
 | [Wondelai: refactoring-ui](https://github.com/wondelai/skills/tree/main/refactoring-ui) | จัดลำดับสายตา ระยะห่าง สี และคอนทราสต์ (แนวคิดจาก Refactoring UI) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility · [Ref Link](https://www.facebook.com/reel/4263856577248708/) |
