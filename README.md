@@ -88,7 +88,8 @@ flowchart LR
   photog1 --> photog1n3["/dreamcar · ภาพคู่รถในฝัน"]:::r
   photog1 --> photog1n4["/tattoopreview · ลองรอยสัก"]:::r
   photog1 --> photog1n5["/fitnessposter · โปสเตอร์ฟิตเนส"]:::r
-  root --> learningprompts["Learning & Visualization · Prompt สำหรับเรียนรู้"]
+  root --> learningprompts["Learning & Visualization · สื่อการเรียนรู้"]
+  learningprompts --> wrsillustrate["Illustrate · Interactive 3D Cutaway"]:::r
   learningprompts --> interactivelearn["/interactivevisualizelearning · แบบจำลองโต้ตอบ"]:::r
   learningprompts --> wrsquizme["/quizme · สร้างข้อสอบฝึกทำ"]:::r
   learningprompts --> wrsstickynote["/stickynote · สรุปโน้ตช่วยจำ"]:::r
@@ -451,7 +452,11 @@ flowchart LR
 | `/christmassale` | โปสเตอร์โปรโมชันคริสต์มาส | สร้างภาพโฆษณาธีมคริสต์มาส ใช้ต้นคริสต์มาส ของขวัญ แสงเทศกาลตาม CI โดยไม่เปลี่ยนสินค้า ใช้ราคาและคำกล่าวอ้างเฉพาะที่ผู้ใช้ยืนยัน · [Ref Link](https://www.facebook.com/reel/1666086581669205/) |
 
 <a id="learning-prompts"></a>
-## Learning & Visualization — Prompt สำหรับเรียนรู้
+## Learning & Visualization — สื่อการเรียนรู้และ Prompt
+
+- [Illustrate](https://github.com/boraiks/illustrate) — **Skill อ้างอิง · MIT · ยังไม่ติดตั้ง** สร้างภาพตัดขวาง 3D แบบโต้ตอบของเครื่องจักร สิ่งของหรือกายวิภาคใน HTML ไฟล์เดียว เปิดออฟไลน์ได้ หมุนโมเดล เลื่อนระดับการตัดขวาง ดูป้ายกำกับและขั้นตอน ใช้ Python 3 และ Chrome/Edge สำหรับตรวจภาพตามคู่มือ; ทดสอบกับ Claude Code เป็นหลัก ใช้เพื่อการเรียนรู้ ไม่ใช่แบบวิศวกรรมหรือการแพทย์ที่รับรองแล้ว · [SKILL.md](https://github.com/boraiks/illustrate/blob/main/SKILL.md) · [ตัวอย่าง](https://boraiks.github.io/illustrate/) · [Ref Link](https://youtube.com/shorts/NsTVjdCbK00?si=q2iXy1LvQAx9rxP8)
+
+### Prompt สำหรับเรียนรู้
 
 **อ้างอิง Prompt ไม่ใช่ Skill ที่ติดตั้ง** · ที่มา [ลี่ลองให้ — Your Tech Mate](https://www.facebook.com/reel/2200478564235643/) · ตัวอย่าง Prompt เขียนขึ้นใหม่ ไม่รับรองว่าจะเรียนเร็วขึ้นตามตัวเลขที่คลิปกล่าว
 
