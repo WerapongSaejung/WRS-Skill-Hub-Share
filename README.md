@@ -254,14 +254,15 @@ flowchart LR
   extras0 --> wrsfbworkflow["AI Video & Facebook Workflow · แนวทางวิเคราะห์หัวข้อ วางแผน สร้างและตรวจคลิป เตรียมร่างโพสต์ Facebook"]:::r
   extras0 --> wrsyoutubestarter["YouTube Channel Starter Prompts · วางช่อง คลิป ปก และวิเคราะห์ผล"]:::r
   root --> extras1["ออกแบบ UI และเอกสาร"]
-  extras1 --> extra1n0["Taste Skill · จัด art direction และตรวจเว็บให้มีเอกลักษณ์"]:::r
+  extras1 --> extra1n0["Taste Skill · จัด art direction และตรวจเว็บให้มีเอกลักษณ์ · มี Ref Link"]:::r
+  extras1 --> wrsvercelwebguidelines["Vercel Web Design Guidelines · UI audit และ accessibility"]:::r
   extras1 --> wrsfrontenddesign["frontend-design · ออกแบบ UI สี ฟอนต์และเลย์เอาต์"]:::r
   extras1 --> wrsunslop["Unslop · ตรวจและเกลา UI ที่ดูเป็น AI"]:::r
   extras1 --> wrshallmark["Hallmark · ออกแบบและ audit เว็บ"]:::r
   extras1 --> wrsatropos["Atropos · 3D parallax hover"]:::t
   extras1 --> wrsreactbits["React Bits · React components เคลื่อนไหว"]:::t
   extras1 --> wrsmotionsites["MotionSites · เทมเพลตเว็บเคลื่อนไหว"]:::t
-  extras1 --> wrsastryx["Astryx · Design System ของ Meta สำหรับ React และ StyleX"]:::t
+  extras1 --> wrsastryx["Astryx · Design System ของ Meta สำหรับ React และ StyleX · มี Ref Link"]:::t
   extras1 --> wrswondelaiux["Wondelai UX Design Skills (9) · รีวิว UI/UX อิงแนวคิดดีไซน์"]:::r
   wrswondelaiux --> wrswondelaiux0["refactoring-ui · จัดลำดับสายตา ระยะห่าง สี และคอนทราสต์"]:::r
   wrswondelaiux --> wrswondelaiux1["ux-heuristics · ตรวจการนำทางและลดภาระการตัดสินใจของผู้ใช้"]:::r
@@ -272,7 +273,7 @@ flowchart LR
   wrswondelaiux --> wrswondelaiux6["web-typography · ตรวจการอ่าน ฟอนต์ ขนาดตัวอักษร และลำดับหัวข้อ"]:::r
   wrswondelaiux --> wrswondelaiux7["ios-hig-design · ทบทวนความสอดคล้องของ UI กับแนวทางแพลตฟอร์ม Apple"]:::r
   wrswondelaiux --> wrswondelaiux8["steve-jobs-design-review · ทบทวนความเรียบง่าย ความสอดคล้อง และคุณค่าของผลิตภัณฑ์"]:::r
-  extras1 --> extra1n1["UI UX Pro Max · เลือกสี ฟอนต์ layouts และ design system"]:::r
+  extras1 --> extra1n1["UI UX Pro Max · เลือกสี ฟอนต์ layouts และ design system · คลิปตรงหัวข้อ ยังไม่ยืนยันชื่อ"]:::r
   extras1 --> extra1n2["Archify · สร้างไดอะแกรมแบบโต้ตอบจากคำอธิบาย"]:::r
   extras1 --> extra1n3["PPT Master · สร้าง PPTX ที่แก้ไขวัตถุได้จากเอกสาร"]:::r
   extras1 --> extra1n4["Anthropic Skills · ตัวอย่าง skills สำหรับ Word, PDF, PowerPoint และ Excel"]:::r
@@ -655,14 +656,15 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 
 | ชื่อ | นิยาม | ประเภทและข้อควรระวัง |
 |---|---|---|
-| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | จัด art direction และตรวจเว็บให้มีเอกลักษณ์ | skill · ใช้คู่กับ CI และ Impeccable |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | จัด art direction และตรวจเว็บให้มีเอกลักษณ์ | skill · ใช้คู่กับ CI และ Impeccable · [Ref Link](https://www.facebook.com/reel/1046432594444548/?fs=e&fs=e) |
+| [Vercel Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) | Skill ทางการสำหรับตรวจ UI code ตาม Web Interface Guidelines เช่น accessibility, focus, ฟอร์ม, responsive, typography, motion และ performance; รายงานจุดที่ต้องแก้พร้อมอ้างอิงไฟล์และบรรทัด | อ้างอิง · ยังไม่ติดตั้ง · ใช้ควบคู่การทดสอบหน้าจอและผู้ใช้จริง · [เอกสาร](https://vercel.com/docs/agent-resources/skills) · [Ref Link](https://www.facebook.com/reel/1046432594444548/?fs=e&fs=e) |
 | [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | สร้าง UI ที่มีเอกลักษณ์ด้วยระบบสี ฟอนต์ เลย์เอาต์และการทบทวนตาม brief | Skill ทางการของ Anthropic อ้างอิง · ใช้คู่ CI และ Impeccable · [คลิปต้นทาง](https://www.facebook.com/reel/1738318034670503/) |
 | [Unslop](https://github.com/heydamir/unslop) | Skill ของ Damir Sokolovsky (@heydamir) ตรวจปัญหา UI เสนอทิศทางก่อนแก้ระยะห่าง สี ตัวอักษรและเลย์เอาต์; CC BY 4.0 ให้เครดิตผู้สร้างและลิงก์ต้นทาง | อ้างอิง · ยังไม่ติดตั้ง · ตรวจเว็บเดิมคู่กับ Impeccable; ไม่แต่งรีวิวหรือคะแนนที่ไม่มีข้อมูลจริง · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
 | [Hallmark](https://github.com/Nutlope/hallmark) | Skill ของ Nutlope/Together AI สำหรับ Claude Code, Codex และ Cursor สร้างหรือปรับ UI ด้วยธีมและเกณฑ์ตรวจในเบราว์เซอร์; MIT | อ้างอิง · ยังไม่ติดตั้ง · คะแนนผ่านเกณฑ์ไม่ใช่การรับรองความสวยหรือ usability; ห้ามสร้างข้อมูลร้านหรือรีวิวเท็จ · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
 | [Atropos](https://atroposjs.com/) | ไลบรารี JavaScript สำหรับเอฟเฟกต์ 3D parallax บนเมาส์และสัมผัส รองรับ React และ Web Components | อ้างอิง · ยังไม่ติดตั้ง · ใช้เฉพาะจุดที่เหมาะสม ตรวจ reduced motion และมือถือ · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
 | [React Bits](https://github.com/DavidHDev/react-bits) | คลังตัวอย่าง React components และ backgrounds พร้อมโค้ดปรับแต่งได้ เลือก CSS/Tailwind และ JS/TS | อ้างอิง · ยังไม่ติดตั้ง · มี free และ Pro; ตรวจเงื่อนไขการใช้และแจกจ่าย components; [คู่มือ](https://reactbits.dev/get-started/introduction) · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
 | [MotionSites](https://motionsites.ai/) | คลังตัวอย่างเว็บไซต์และ prompt สำหรับ motion-rich UI เลือกดูตัวอย่างและเทมเพลตฟรีหรือเสียเงิน | อ้างอิง · ยังไม่ติดตั้ง · ตรวจ license และปรับให้เข้ากับ CI; ไม่คัดลอกข้อมูลแบรนด์หรือเนื้อหาที่ไม่ได้รับสิทธิ์ · [Ref Link](https://www.facebook.com/reel/1652148286233393/?fs=e&fs=e) |
-| [Astryx](https://github.com/meta/astryx) | Design System ของ Meta สำหรับ React และ StyleX พร้อม UI components, themes, accessibility และเครื่องมือสำหรับ Agent | อ้างอิง ยังไม่ติดตั้ง · ทดสอบความเข้ากันได้ของเฟรมเวิร์กและ CI ก่อนนำเข้า · [Ref Link](https://www.facebook.com/share/r/1GhL4cg75c/) |
+| [Astryx](https://github.com/meta/astryx) | Design System ของ Meta สำหรับ React และ StyleX พร้อม UI components, themes, accessibility และเครื่องมือสำหรับ Agent | อ้างอิง ยังไม่ติดตั้ง · ทดสอบความเข้ากันได้ของเฟรมเวิร์กและ CI ก่อนนำเข้า · [Ref Link](https://www.facebook.com/share/r/1GhL4cg75c/) · [Ref Link](https://www.facebook.com/reel/1046432594444548/?fs=e&fs=e) |
 | [Wondelai UX Design Skills (9)](https://github.com/wondelai/skills) | ชุดอ้างอิงการรีวิวเว็บและแอปจากแนวคิดดีไซน์ 9 แหล่งในคลิป; เลือกใช้คู่ Impeccable ตามงาน | ชุด Skills อ้างอิง ยังไม่ติดตั้ง · ตรวจสิทธิ์และใช้แนวคิด ไม่ทำสำเนาหนังสือ · [คลิปต้นทาง](https://www.facebook.com/reel/4263856577248708/) |
 | [Wondelai: refactoring-ui](https://github.com/wondelai/skills/tree/main/refactoring-ui) | จัดลำดับสายตา ระยะห่าง สี และคอนทราสต์ (แนวคิดจาก Refactoring UI) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility · [Ref Link](https://www.facebook.com/reel/4263856577248708/) |
 | [Wondelai: ux-heuristics](https://github.com/wondelai/skills/tree/main/ux-heuristics) | ตรวจการนำทางและลดภาระการตัดสินใจของผู้ใช้ (แนวคิดจาก Don't Make Me Think) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility · [Ref Link](https://www.facebook.com/reel/4263856577248708/) |
@@ -673,7 +675,7 @@ SDD เป็นวิธีทำงาน ไม่ใช่ SKILL.md เด�
 | [Wondelai: web-typography](https://github.com/wondelai/skills/tree/main/web-typography) | ตรวจการอ่าน ฟอนต์ ขนาดตัวอักษร และลำดับหัวข้อ (แนวคิดจาก On Web Typography) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility · [Ref Link](https://www.facebook.com/reel/4263856577248708/) |
 | [Wondelai: ios-hig-design](https://github.com/wondelai/skills/tree/main/ios-hig-design) | ทบทวนความสอดคล้องของ UI กับแนวทางแพลตฟอร์ม Apple (แนวคิดจาก Apple Human Interface Guidelines) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility · [Ref Link](https://www.facebook.com/reel/4263856577248708/) |
 | [Wondelai: steve-jobs-design-review](https://github.com/wondelai/skills/tree/main/steve-jobs-design-review) | ทบทวนความเรียบง่าย ความสอดคล้อง และคุณค่าของผลิตภัณฑ์ (แนวคิดจาก Steve Jobs Design Review) | UX Skill อ้างอิง · ทดสอบกับผู้ใช้จริงและตรวจ accessibility · [Ref Link](https://www.facebook.com/reel/4263856577248708/) |
-| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | เลือกสี ฟอนต์ layouts และ design system | skill |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | เลือกสี ฟอนต์ layouts และ design system | skill · [Ref Link](https://www.facebook.com/reel/1046432594444548/?fs=e&fs=e) · ตรงกับคำอธิบายในคลิป แต่ยังไม่เห็นชื่อช่วงต้นชัด |
 | [Archify](https://github.com/tt-a1i/archify) | สร้างไดอะแกรมแบบโต้ตอบจากคำอธิบาย | skill · ตรวจความถูกต้องของแผนภาพ |
 | [PPT Master](https://github.com/hugohe3/ppt-master) | สร้าง PPTX ที่แก้ไขวัตถุได้จากเอกสาร | skill/workflow · ตรวจ dependencies และแม่แบบ CI |
 | [Anthropic Skills](https://github.com/anthropics/skills) | ตัวอย่าง skills สำหรับ Word, PDF, PowerPoint และ Excel | ชุด skills · แยกจาก Cowork plugins; ตรวจ license รายสกิล |
